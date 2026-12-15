@@ -353,7 +353,7 @@
     }
   },
   "env": {
-    "bar": "<b>Version d'intégration pour les tests.</b> Pas pour un usage opérationnel : les couches et valeurs affichées ici ne sont pas validées et peuvent être erronées. La version officielle n'est pas encore publiée.",
+    "bar": "<b>Version d'intégration pour les tests.</b> Pas pour un usage opérationnel. Veuillez utiliser la version officielle <a href=\"https://swisseobrowser.swisstopo.admin.ch/\">https://swisseobrowser.swisstopo.admin.ch/</a>",
     "hideThisMessage": "Masquer ce message"
   },
   "errors": {

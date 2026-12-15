@@ -8,7 +8,7 @@ body:
     attributes:
       label: Link to the view (permalink)
       description: Filled in by the viewer. Otherwise press *Copy link* at the top left of the map and paste it here.
-      placeholder: "https://swisstopo.github.io/topo-swisseobrowser/?…"
+      placeholder: "https://swisseobrowser.swisstopo.admin.ch/?…"
     validations:
       required: true
   - type: textarea

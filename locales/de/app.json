@@ -349,7 +349,7 @@
     }
   },
   "env": {
-    "bar": "<b>Integrationsversion zum Testen.</b> Nicht für den operationellen Einsatz: Die hier gezeigten Ebenen und Werte sind nicht validiert und können falsch sein. Die offizielle Version ist noch nicht veröffentlicht.",
+    "bar": "<b>Integrationsversion zum Testen.</b> Nicht für den operationellen Einsatz. Bitte verwenden Sie die offizielle Version <a href=\"https://swisseobrowser.swisstopo.admin.ch/\">https://swisseobrowser.swisstopo.admin.ch/</a>",
     "hideThisMessage": "Diese Meldung ausblenden"
   },
   "errors": {

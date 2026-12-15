@@ -3,9 +3,10 @@
 A minimal, browser-only viewer for swisstopo's **swissEO** satellite products, modelled on the
 [Copernicus Browser](https://browser.dataspace.copernicus.eu/) workflow.
 
-**Integration version (for testing): <https://swisstopo.github.io/topo-swisseobrowser/>**
-It carries a red bar at the top and is **not for operational use**. The production version will be
-`swisseobrowser.swisstopo.admin.ch`; it is not yet communicated and not yet reachable.
+**Official version: <https://swisseobrowser.swisstopo.admin.ch/>**
+
+Integration version (for testing): <https://swisstopo.github.io/topo-swisseobrowser/>. It carries a red bar at
+the top, is **not for operational use** and shows layers that are still being verified.
 
 [![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask%20about%20this%20repo-003F6B)](https://deepwiki.com/swisstopo/topo-swisseobrowser)
 **Search and ask questions about this repository:** [DeepWiki](https://deepwiki.com/swisstopo/topo-swisseobrowser)
@@ -1005,7 +1006,7 @@ step.
 
 ## Running it
 
-Use the live version at <https://swisstopo.github.io/topo-swisseobrowser/>, or run it locally by serving the
+Use the official version at <https://swisseobrowser.swisstopo.admin.ch/>, or run it locally by serving the
 folder with any static web server:
 
 ```bash
@@ -1146,8 +1147,8 @@ Three things differ between the two environments:
 
 - **The red bar at the top.** The page and the help page decide at load time from the host name: every
   environment except production carries it, which includes GitHub Pages, a local server and a copy opened
-  as a file. The production hosts are the list in the small script in the head of both files; at go-live
-  the CloudFront host can be dropped from it, and the sentence can name the production address.
+  as a file. The production hosts are the list in the small script in the head of both files; the
+  CloudFront host can be dropped from it. The bar links to the production address.
 - **Search engines.** The committed files look like production, and the Pages deploy replaces the
   `robots:marker` comment with `<meta name="robots" content="noindex, nofollow">`, so only integration is
   kept out of search results. A failure of that step can at worst let the integration version be indexed,
