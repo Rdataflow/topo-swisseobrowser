@@ -160,7 +160,8 @@
     "daysWindow_other": "finestra di {{count}} giorni",
     "winCompared": "confrontata con {{from}} – {{to}}: {{n}}",
     "winRange": "{{from}} – {{to}}",
-    "window": "Finestra {{from}} – {{to}} ({{days}} giorni): {{n}}"
+    "window": "Finestra {{from}} – {{to}} ({{days}} giorni): {{n}}",
+    "comparedWithDay": "confrontato con il {{day}}"
   },
   "dialogs": {
     "export": {
@@ -392,7 +393,8 @@
     "vhiForest": "VHI foresta",
     "vhiVegetation": "VHI vegetazione",
     "vsRef": "rispetto al riferimento intorno al {{date}}",
-    "vsWindow": "(finestra di {{days}} giorni) rispetto a {{from}} – {{to}}"
+    "vsWindow": "(finestra di {{days}} giorni) rispetto a {{from}} – {{to}}",
+    "vsRefDay": "rispetto al riferimento {{date}}"
   },
   "external": {
     "chooseOrSearchA": "Scegliere o cercare un servizio (fornitori di geo.admin.ch)",
@@ -651,7 +653,17 @@
     "windowHelpMax": "NDVI più alto delle acquisizioni chiare, confrontato con la stessa finestra un anno prima",
     "windowHelpMedian": "NDVI mediano delle acquisizioni chiare, confrontato con la stessa finestra un anno prima",
     "windowInfo": "{{now}}: {{n}}; un anno prima, {{ref}}: {{m}}. La prima visualizzazione le legge tutte e richiede un po' di tempo.",
-    "windowTitle": "Giorni fino alla data"
+    "windowTitle": "Giorni fino alla data",
+    "fillGaps": "Riempire le lacune con date vicine (±20 giorni)",
+    "fillGapsHelp": "Per pixel la prima limpida di fino a sei acquisizioni, le più limpide per prime, invece di un solo giorno di riferimento",
+    "refExact": "Riferimento: solo il {{day}}. I pixel nuvolosi restano vuoti. Data vuota = scelta intorno allo stesso giorno di un anno prima.",
+    "refFar": "Riferimento: {{day}}. Nessun giorno entro ±10 giorni dal {{date}} ha al massimo il 5 % della vista (o dell'area di interesse) nuvoloso o senza dati, perciò si usa il giorno più limpido entro ±20 giorni ({{pct}} % nuvoloso o senza dati). I pixel nuvolosi restano vuoti.",
+    "refMoved": "Riferimento: {{day}}, il giorno più vicino con dati nella vista (o nell'area di interesse), poiché il {{date}} non ne ha in quel punto. I pixel nuvolosi restano vuoti.",
+    "refNear": "Riferimento: {{day}}, il giorno più vicino entro ±10 giorni dal {{date}} in cui al massimo il 5 % della vista (o dell'area di interesse) è nuvoloso o senza dati (qui {{pct}} %). I pixel nuvolosi restano vuoti.",
+    "refNoData": "Riferimento: {{day}}, il giorno con dati più vicino al {{date}}; la vista non ha dati S2-SR.",
+    "refAutoBtn": "Automatico",
+    "refAutoTitle": "Scegliere automaticamente il giorno di riferimento intorno allo stesso giorno di un anno prima",
+    "refAutoField": "Scelto automaticamente; scegliere una data per usare un altro giorno di riferimento"
   },
   "layerList": {
     "addCompare": "Aggiungi al confronto",
@@ -672,7 +684,7 @@
       "subtitle": "Dalle bande B11, B08, B02"
     },
     "analyst": {
-      "description": "# Differenza di NDVI rispetto a una data di riferimento\n\nMetodo del NDVI Analyst di Raffael Bienz (Cantone di Argovia): la differenza di NDVI tra due date (la più recente meno la precedente), dalla riflettanza swissEO S2-SR con i valori negativi posti a 0, mascherata sul bosco di swissTLM3D. I cambiamenti sono i pixel con un calo dell'NDVI sotto la soglia (predefinita −0.08); un filtro di maggioranza 3 × 3 rimuove gli effetti di bordo. *Cambiamento rilevato* mostra il risultato binario. Le statistiche di un'area di interesse indicano la superficie forestale e la superficie colpita in ha e %, con e senza rimozione degli effetti di bordo, come lo script originale.\n\nMaggiori informazioni [qui](https://github.com/RaffiBienz/ndvi_analyst).",
+      "description": "# Differenza di NDVI rispetto a una data di riferimento\n\nMetodo del NDVI Analyst di Raffael Bienz (Cantone di Argovia): la differenza di NDVI tra due date (la più recente meno la precedente), dalla riflettanza swissEO S2-SR con i valori negativi posti a 0, mascherata sul bosco di swissTLM3D. Entrambi i lati sono singoli giorni: la data scelta e un giorno di riferimento, la data di riferimento scelta oppure, per impostazione predefinita, il giorno più vicino entro ±10 giorni dallo stesso giorno di un anno prima in cui al massimo il 5 % della vista (o dell'area di interesse) è nuvoloso o senza dati; senza un tale giorno, il giorno più limpido entro ±20 giorni. I pixel nuvolosi del riferimento restano vuoti; *Riempire le lacune con date vicine* li riempie invece con fino a sei giorni entro ±20 giorni. I cambiamenti sono i pixel con un calo dell'NDVI sotto la soglia (predefinita −0.08); un filtro di maggioranza 3 × 3 rimuove gli effetti di bordo. *Cambiamento rilevato* mostra il risultato binario. Le statistiche di un'area di interesse indicano la superficie forestale e la superficie colpita in ha e %, con e senza rimozione degli effetti di bordo, come lo script originale.\n\nMaggiori informazioni [qui](https://github.com/RaffiBienz/ndvi_analyst).",
       "name": "Differenza di NDVI rispetto a una data di riferimento",
       "subtitle": "Variazione dell'NDVI tra due date nel bosco, con rilevamento dei cambiamenti"
     },
@@ -733,7 +745,7 @@
       "subtitle": "Normalized Difference Drought Index (Gu et al. 2007)"
     },
     "nddichg": {
-      "description": "# Variazione dell'NDDI rispetto all'anno precedente\n\nDifferenza tra l'NDDI della data selezionata e l'NDDI di un anno prima, come nel notebook openEO sulla siccità, che confronta un anno siccitoso con un anno di riferimento. I valori positivi (rosso) indicano condizioni più secche rispetto a un anno fa, quelli negativi (blu) più umide. L'NDWI è calcolato per impostazione predefinita da NIR e SWIR (Gu et al. 2007); l'NDWI verde del notebook è selezionabile ma satura. Il riferimento usa le acquisizioni entro ±20 giorni dallo stesso giorno di un anno prima (o da una data di riferimento a scelta), le più limpide per prime; ogni pixel prende la prima con dati limpidi. A differenza del notebook, che fa la media da maggio a luglio, si confrontano singole date, perciò nubi e ombre di nubi sono mascherate su entrambi i lati per impostazione predefinita.\n\nMaggiori informazioni [qui](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb).",
+      "description": "# Variazione dell'NDDI rispetto all'anno precedente\n\nDifferenza tra l'NDDI della data selezionata e l'NDDI di un anno prima, come nel notebook openEO sulla siccità, che confronta un anno siccitoso con un anno di riferimento. I valori positivi (rosso) indicano condizioni più secche rispetto a un anno fa, quelli negativi (blu) più umide. L'NDWI è calcolato per impostazione predefinita da NIR e SWIR (Gu et al. 2007); l'NDWI verde del notebook è selezionabile ma satura. Il riferimento usa le acquisizioni entro ±20 giorni dallo stesso giorno di un anno prima (o da una data di riferimento a scelta), le più limpide per prime; ogni pixel prende la prima con dati limpidi. Se *Riempire le lacune con date vicine* è disattivato, si usa un solo giorno di riferimento, scelto come per la differenza di NDVI rispetto a una data di riferimento. A differenza del notebook, che fa la media da maggio a luglio, si confrontano singole date, perciò nubi e ombre di nubi sono mascherate su entrambi i lati per impostazione predefinita.\n\nMaggiori informazioni [qui](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb).",
       "name": "Variazione dell'NDDI rispetto all'anno precedente",
       "subtitle": "NDDI della data meno l'NDDI di un anno prima"
     },
@@ -1147,7 +1159,8 @@
     "noBothWin": "Nessun pixel con un'osservazione chiara in entrambe le finestre.",
     "noTsWindow": "Le serie temporali non sono disponibili per i compositi di finestra. Usa il NDVI per una serie temporale.",
     "validBothWin": "Validi in entrambe le finestre",
-    "winHead": "{{comp}} di {{now}} ({{n}}) rispetto a {{ref}} ({{m}}) · si confrontano le celle con un'osservazione chiara in entrambe le finestre."
+    "winHead": "{{comp}} di {{now}} ({{n}}) rispetto a {{ref}} ({{m}}) · si confrontano le celle con un'osservazione chiara in entrambe le finestre.",
+    "diffHeadDay": "{{date}} rispetto al riferimento {{ref}} · si confrontano le celle valide da entrambe le parti (nubi e ombre mascherate come scelto sopra)."
   },
   "status": {
     "catalogueFailed": "Richiesta al catalogo non riuscita: {{msg}}",

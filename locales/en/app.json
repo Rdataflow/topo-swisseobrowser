@@ -141,6 +141,7 @@
     "acquisitions_other": "{{count}} acquisitions",
     "cloud": "(cloud {{pct}} %)",
     "comparedWith": "compared with the clearest acquisitions around {{date}} ({{dates}})",
+    "comparedWithDay": "compared with {{day}}",
     "daysWindow_one": "{{count}}-day window",
     "daysWindow_other": "{{count}}-day window",
     "nearest": ": the product nearest to {{date}} ({{note}})",
@@ -388,6 +389,7 @@
     "vhiForest": "VHI forest",
     "vhiVegetation": "VHI vegetation",
     "vsRef": "vs. reference around {{date}}",
+    "vsRefDay": "vs. reference {{date}}",
     "vsWindow": "({{days}}-day window) vs. {{from}} to {{to}}"
   },
   "external": {
@@ -603,6 +605,8 @@
     "display": "Display",
     "displayHelp": "NDVI difference, or the change detected with the threshold after edge-effect removal",
     "effects": "Effects and advanced options",
+    "fillGaps": "Fill gaps from nearby dates (±20 days)",
+    "fillGapsHelp": "Per pixel the first clear one of up to six days, clearest first, instead of one reference day",
     "gain": "Gain",
     "gamma": "Gamma",
     "green": "Green",
@@ -623,8 +627,16 @@
     "opacity": "Opacity",
     "optimized": "Optimized",
     "red": "Red",
+    "refAutoBtn": "Automatic",
+    "refAutoField": "Chosen automatically; pick a date to use another reference day",
+    "refAutoTitle": "Choose the reference day automatically around the same day one year earlier",
+    "refExact": "Reference: {{day}} only. Cloudy pixels stay empty. Empty date = chosen around the same day one year earlier.",
     "refFailed": "Reference lookup failed: {{msg}}",
+    "refFar": "Reference: {{day}}. No day within ±10 days of {{date}} has at most 5 % of the view (or of the area of interest) cloudy or without data, so the clearest day within ±20 days is used ({{pct}} % cloudy or without data). Cloudy pixels stay empty.",
     "refLooking": "Looking up the reference…",
+    "refMoved": "Reference: {{day}}, the nearest day with data in the view (or the area of interest), as {{date}} has none there. Cloudy pixels stay empty.",
+    "refNear": "Reference: {{day}}, the nearest day within ±10 days of {{date}} on which at most 5 % of the view (or of the area of interest) is cloudy or without data ({{pct}} % here). Cloudy pixels stay empty.",
+    "refNoData": "Reference: {{day}}, the day with data nearest to {{date}}; the view has no S2-SR data.",
     "refNone": "No S2-SR acquisition within ±20 days of {{date}}.",
     "refOwn": "Reference: acquisitions within ±20 days of {{date}}, this date first, then clearest first ({{dates}}); per pixel the first one with clear data is used. Empty date = the same day one year earlier.",
     "refYear": "Reference: acquisitions within ±20 days of {{date}}, clearest first ({{dates}}); per pixel the first one with clear data is used. Empty date = the same day one year earlier.",
@@ -666,7 +678,7 @@
       "subtitle": "Based on bands B11, B08, B02"
     },
     "analyst": {
-      "description": "# NDVI difference to a reference date\n\nMethod of the NDVI Analyst by Raffael Bienz (Canton of Aargau): the NDVI difference between two dates (later minus earlier), using swissEO S2-SR reflectance with negative values set to 0, masked to the swissTLM3D forest. Changes are pixels with an NDVI drop below the threshold (default −0.08); a 3 × 3 majority filter removes edge effects. *Detected change* shows the binary result. The statistics of an area of interest report the forest area and the affected area in ha and %, with and without edge-effect removal, like the original script.\n\nMore info [here](https://github.com/RaffiBienz/ndvi_analyst).",
+      "description": "# NDVI difference to a reference date\n\nMethod of the NDVI Analyst by Raffael Bienz (Canton of Aargau): the NDVI difference between two dates (later minus earlier), using swissEO S2-SR reflectance with negative values set to 0, masked to the swissTLM3D forest. Both sides are single days: the selected date and one reference day, either the date you choose or, by default, the nearest day within ±10 days of the same day one year earlier on which at most 5 % of the view (or of the area of interest) is cloudy or without data; without such a day the clearest day within ±20 days. Cloudy pixels of the reference stay empty; *Fill gaps from nearby dates* fills them from up to six days within ±20 days instead. Changes are pixels with an NDVI drop below the threshold (default −0.08); a 3 × 3 majority filter removes edge effects. *Detected change* shows the binary result. The statistics of an area of interest report the forest area and the affected area in ha and %, with and without edge-effect removal, like the original script.\n\nMore info [here](https://github.com/RaffiBienz/ndvi_analyst).",
       "name": "NDVI difference to a reference date",
       "subtitle": "NDVI change between two dates in forest, with change detection"
     },
@@ -732,7 +744,7 @@
       "subtitle": "Normalized Difference Drought Index (Gu et al. 2007)"
     },
     "nddichg": {
-      "description": "# NDDI change vs. previous year\n\nDifference between the NDDI of the selected date and the NDDI one year earlier, as in the openEO drought notebook, which compares a drought year with a baseline year. Positive values (red) mean drier conditions than a year ago, negative values (blue) wetter. The NDWI is computed from NIR and SWIR (Gu et al. 2007) by default; the notebook's green NDWI is selectable but saturates. The reference uses the acquisitions within ±20 days of the same day one year earlier (or of a reference date you choose), clearest first; each pixel takes the first one with clear data. Unlike the notebook, which averages May–July, single dates are compared, so clouds and cloud shadows are masked on both sides by default.\n\nMore info [here](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb).",
+      "description": "# NDDI change vs. previous year\n\nDifference between the NDDI of the selected date and the NDDI one year earlier, as in the openEO drought notebook, which compares a drought year with a baseline year. Positive values (red) mean drier conditions than a year ago, negative values (blue) wetter. The NDWI is computed from NIR and SWIR (Gu et al. 2007) by default; the notebook's green NDWI is selectable but saturates. The reference uses the acquisitions within ±20 days of the same day one year earlier (or of a reference date you choose), clearest first; each pixel takes the first one with clear data. With *Fill gaps from nearby dates* switched off, one reference day is used, chosen as for the NDVI difference to a reference date. Unlike the notebook, which averages May–July, single dates are compared, so clouds and cloud shadows are masked on both sides by default.\n\nMore info [here](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb).",
       "name": "NDDI change vs. previous year",
       "subtitle": "NDDI of the date minus NDDI one year earlier"
     },
@@ -1091,6 +1103,7 @@
     "computing10Progress": "Computing at full resolution: {{p}}",
     "dataDay": "{{day}} (data nearest to {{date}})",
     "diffHead": "{{date}} vs. the reference around {{ref}} ({{dates}}, per cell the first clear one) · cells valid on both sides are compared (clouds and shadows masked as chosen above).",
+    "diffHeadDay": "{{date}} vs. the reference {{ref}} · cells valid on both sides are compared (clouds and shadows masked as chosen above).",
     "downloadCsv": "Download CSV",
     "excludeIllum": "Exclude low illumination (solar incidence ≥ {{thr}}°)",
     "failed": "Reading failed: {{msg}}",

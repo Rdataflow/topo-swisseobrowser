@@ -3601,8 +3601,8 @@ const LAYERS = [
     sw:"linear-gradient(135deg,#2166ac,#f7f7f7,#b2182b)", fg:"#1a0a0a",
     sub:"NDDI of the date minus NDDI one year earlier",
     desc:"Change of the drought index between the selected date and the same time one year earlier.",
-    formula:"NDDI(date) − NDDI(reference), each NDDI clipped to −1…1\nreference = per pixel the first clear one of the acquisitions within ±20 days of the same day one year earlier (or of the chosen reference date), clearest first",
-    fn:nddi },
+    formula:"NDDI(date) − NDDI(reference), each NDDI clipped to −1…1\nreference = per pixel the first clear one of the acquisitions within ±20 days of the same day one year earlier (or of the chosen reference date), clearest first; with Fill gaps off one day as for the NDVI difference",
+    def:{ fill:true }, fn:nddi },
 
   { id:"analyst", group:"Indices", name:"NDVI difference to a reference date", type:"diff2", source:"s2", bands:["b08","b04"], fn:nd,
     ramp:R_NDVIDIFF, min:-0.3, max:0.3, lim:[-1, 1], modal:true, unit:"ΔNDVI",
@@ -3610,7 +3610,7 @@ const LAYERS = [
     sw:"linear-gradient(135deg,#b71c1c,#f5f5f5,#004d40)", fg:"#1a1206",
     sub:"NDVI change between two dates in forest, with change detection",
     desc:"NDVI difference between the selected date and a reference date, masked to forest.",
-    formula:"NDVI = (ρ(B08) − ρ(B04)) / (ρ(B08) + ρ(B04)), ρ < 0 → 0\nΔNDVI = NDVI(date) − NDVI(reference)\nchange = ΔNDVI < threshold (−0.08), then 3 × 3 majority filter (edge-effect removal)" },
+    formula:"NDVI = (ρ(B08) − ρ(B04)) / (ρ(B08) + ρ(B04)), ρ < 0 → 0\nΔNDVI = NDVI(date) − NDVI(reference)\nreference = one day: the chosen reference date, or the nearest day within ±10 days of the same day one year earlier with ≤ 5 % of the view (or area of interest) cloudy or without data, else the clearest day within ±20 days; Fill gaps: per pixel the first clear one of up to six days within ±20 days\nchange = ΔNDVI < threshold (−0.08), then 3 × 3 majority filter (edge-effect removal)" },
 
   // BETA, computed in the page: NDVI composites of a window of 7, 16, 30 or 60 days ending on the date, minus the same window one year earlier
   { id:"ndvidiff22", group:"Indices", name:"swissEO NDVIdiff v200_MVC BETA", type:"wincomp", comp:"max", source:"s2", bands:["b08","b04"], fn:nd,
@@ -3676,7 +3676,7 @@ const COP_META = {
   discoch: { thumb: "swisseo-discoch.png", more: DOI_DISCOCH,
     cop: "# DiscoCH probability of leaf discoloration\n\n**Beta version, not an official product.** Probability of early leaf discoloration for beech-dominated forests in Switzerland at 10 m, every 5 days from June to September 2026, as predicted by the **DiscoCH** model of WSL (Bloom et al. 2026) from Sentinel-2 time series: from 0 % (dark green) to 100 % (yellow).\n\nPredictions are limited to the modelled European beech distribution (Wüest et al. 2021), areas with a broadleaf proportion above 75 % (Waser et al. 2021), areas with high Sentinel-2 time series continuity and areas with a low likelihood of recent (2025/2026) forest management or disturbance. Everything else has no data.\n\nThe product is retrospective: each date uses all observations of the season within the interpolation kernel, also later ones. The map of the same year nearest to the selected date is shown; a year without maps shows none. Zoomed out, the forest looks wider than it is, because a coarse pixel is drawn when any of its 10 m pixels has a value.\n\n**Credit:** WSL, Swiss Federal Institute for Forest, Snow and Landscape Research, licensed CC BY 4.0. Publication: [doi:10.1016/j.jag.2026.105394](https://doi.org/10.1016/j.jag.2026.105394). Data: [STAC catalogue of WSL](https://browser.moregeo.it/external/zhc-c.s3.cloud.switch.ch/discoch/discoch-retro/collection.json)." },
   nddi: { thumb: "swisseo-nddi.png", cop: "# Normalized Difference Drought Index (NDDI)\n\nThe NDDI (Gu et al. 2007) combines vegetation greenness (NDVI) and vegetation water content (NDWI): NDDI = (NDVI − NDWI) / (NDVI + NDWI). Vegetation under drought stress has less water and less green, which raises the NDDI (red). By default the NDWI is computed from NIR and SWIR (B08, B11), as in the original paper; values are clipped to −1…1.\n\nThe openEO drought notebook uses the Awesome Spectral Indices formula with an NDWI from green and NIR (B03, B08), selectable as *Green*. With it NDVI + NDWI is close to zero over vegetation, and almost every pixel ends up at −1 or +1 (99.8 % in a test over Aarau, independent of the reflectance offset), so the map is saturated.\n\nMore info [here](https://doi.org/10.1029/2006GL029127) and in the [openEO notebook](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb)." },
-  nddichg: { thumb: "swisseo-nddichg.png", cop: "# NDDI change vs. previous year\n\nDifference between the NDDI of the selected date and the NDDI one year earlier, as in the openEO drought notebook, which compares a drought year with a baseline year. Positive values (red) mean drier conditions than a year ago, negative values (blue) wetter. The NDWI is computed from NIR and SWIR (Gu et al. 2007) by default; the notebook's green NDWI is selectable but saturates. The reference uses the acquisitions within ±20 days of the same day one year earlier (or of a reference date you choose), clearest first; each pixel takes the first one with clear data. Unlike the notebook, which averages May–July, single dates are compared, so clouds and cloud shadows are masked on both sides by default.\n\nMore info [here](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb)." },
+  nddichg: { thumb: "swisseo-nddichg.png", cop: "# NDDI change vs. previous year\n\nDifference between the NDDI of the selected date and the NDDI one year earlier, as in the openEO drought notebook, which compares a drought year with a baseline year. Positive values (red) mean drier conditions than a year ago, negative values (blue) wetter. The NDWI is computed from NIR and SWIR (Gu et al. 2007) by default; the notebook's green NDWI is selectable but saturates. The reference uses the acquisitions within ±20 days of the same day one year earlier (or of a reference date you choose), clearest first; each pixel takes the first one with clear data. With *Fill gaps from nearby dates* switched off, one reference day is used, chosen as for the NDVI difference to a reference date. Unlike the notebook, which averages May–July, single dates are compared, so clouds and cloud shadows are masked on both sides by default.\n\nMore info [here](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb)." },
   vhidef: { thumb: "swisseo-vhidef.png", more: "https://waldtrockenheit-dashboard.vercel.app/vhi.html",
     cop: "# VHI cumulative deficit\n\nThe cumulative forest health deficit of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel** instead of per warning region. For every day from 1 April to the selected day (at most 31 October), the daily swissEO VHI forest map contributes 40 − VHI where the VHI is below 40, the threshold for *stressed*; a VHI of 40 or more adds nothing. A very low VHI therefore raises the sum strongly, and the sum can only grow during the season.\n\nOnly days with a VHI value count. In long periods without satellite images the VHI is missing once its 7-day window has passed, so those days add nothing and the deficit can be underestimated; the pixel inspector and the statistics show the number of days with data. Daily maps exist from April 2017 (before, the VHI is a monthly map), so the seasons start in 2017. Only pixels inside the VHI forest mask count (non-forest stays transparent). The dashboard rates each region against its 2018 to 2025 climatology; per pixel this would need eight seasons of daily maps, so the colours use a fixed scale here (adjustable).\n\nThe sums are computed in the browser from the daily COGs (about 30 per month), so the first view of a season takes a while; the sums are kept for the session, and stepping forward through the dates (or a timelapse) only reads the days in between.\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
   vhiext: { thumb: "swisseo-vhiext.png", more: "https://waldtrockenheit-dashboard.vercel.app/vhi.html",
@@ -3687,7 +3687,7 @@ const COP_META = {
     cop: "# swissEO NDVIdiff v200_MVC BETA\n\n**Beta version, a test computed on the fly, not an official product.** Year-on-year NDVI change from a **maximum value composite (MVC)**: per pixel the highest NDVI of the window, the classic approach of [Holben (1986)](https://doi.org/10.1080/01431168608948945). Clouds, haze and shadows lower the NDVI, so the maximum tends to pick the clearest observation; with more clear observations in one year than in the other the maximum tends to be higher there.\n\nThe window ends on the selected date and is chosen in the layer menu: **7, 16, 30 or 60 days** (30 by default; any day can be selected, not only days with an acquisition). Every swissEO S2-SR v200 acquisition of the window whose cloud cover passes the cloud filter is read; per pixel, observations flagged by the cloud mask (1, 2, 3, as chosen in the masks), in terrain shadow (200) or outside the scene footprint are left out. NDVI = (NIR − Red) / (NIR + Red) of the reflectance (ρ = DN × 0.0001 − 0.1, negative ρ set to 0). The same is computed for the same calendar window one year earlier, and the map shows the difference. With the forest mask (default) a pixel counts only if it is forest in the habitat map of the date and in that of the date one year earlier. The pixel inspector gives both composites and the number of clear observations in each window.\n\nComputed in your browser from all acquisitions of both windows, so a 60-day window can take a while to draw. Short windows leave gaps after cloudy spells." },
   ndvidiff23: { thumb: "swisseo-ndvidiff23.png", more: "https://doi.org/10.1080/01431168608948945",
     cop: "# swissEO NDVIdiff v200_Median BETA\n\n**Beta version, a test computed on the fly, not an official product.** Year-on-year NDVI change from a **median composite**: per pixel the median NDVI of the clear observations of the window (an even count takes the mean of the two middle values). Less sensitive than the maximum value composite to undetected clouds, to bright outliers and to a different number of observations in the two years.\n\nThe window ends on the selected date and is chosen in the layer menu: **7, 16, 30 or 60 days** (30 by default; any day can be selected, not only days with an acquisition). Every swissEO S2-SR v200 acquisition of the window whose cloud cover passes the cloud filter is read; per pixel, observations flagged by the cloud mask (1, 2, 3, as chosen in the masks), in terrain shadow (200) or outside the scene footprint are left out. NDVI = (NIR − Red) / (NIR + Red) of the reflectance (ρ = DN × 0.0001 − 0.1, negative ρ set to 0). The same is computed for the same calendar window one year earlier, and the map shows the difference. With the forest mask (default) a pixel counts only if it is forest in the habitat map of the date and in that of the date one year earlier. The pixel inspector gives both composites and the number of clear observations in each window.\n\nComputed in your browser from all acquisitions of both windows, so a 60-day window can take a while to draw. Short windows leave gaps after cloudy spells." },
-  analyst: { thumb: "swisseo-analyst.png", cop: "# NDVI difference to a reference date\n\nMethod of the NDVI Analyst by Raffael Bienz (Canton of Aargau): the NDVI difference between two dates (later minus earlier), using swissEO S2-SR reflectance with negative values set to 0, masked to the swissTLM3D forest. Changes are pixels with an NDVI drop below the threshold (default −0.08); a 3 × 3 majority filter removes edge effects. *Detected change* shows the binary result. The statistics of an area of interest report the forest area and the affected area in ha and %, with and without edge-effect removal, like the original script.\n\nMore info [here](https://github.com/RaffiBienz/ndvi_analyst)." },
+  analyst: { thumb: "swisseo-analyst.png", cop: "# NDVI difference to a reference date\n\nMethod of the NDVI Analyst by Raffael Bienz (Canton of Aargau): the NDVI difference between two dates (later minus earlier), using swissEO S2-SR reflectance with negative values set to 0, masked to the swissTLM3D forest. Both sides are single days: the selected date and one reference day, either the date you choose or, by default, the nearest day within ±10 days of the same day one year earlier on which at most 5 % of the view (or of the area of interest) is cloudy or without data; without such a day the clearest day within ±20 days. Cloudy pixels of the reference stay empty; *Fill gaps from nearby dates* fills them from up to six days within ±20 days instead. Changes are pixels with an NDVI drop below the threshold (default −0.08); a 3 × 3 majority filter removes edge effects. *Detected change* shows the binary result. The statistics of an area of interest report the forest area and the affected area in ha and %, with and without edge-effect removal, like the original script.\n\nMore info [here](https://github.com/RaffiBienz/ndvi_analyst)." },
   /* the layers without a Copernicus thumbnail: raster previews rendered from swissEO data (README, Layer previews) */
   cloud: { thumb: "swisseo-cloud.png" },
   terrain: { thumb: "swisseo-terrain.png" },
@@ -4302,14 +4302,14 @@ function defaults(rec, cfg = configId) {
   return Object.assign({ gain: 1, gamma: 1, r: [0, 1], g: [0, 1], b: [0, 1], min: rec.min, max: rec.max, thr: rec.threshold,
            opacity: 100, cloud: !!m.cloud, shadow: !!m.shadow, terrain: !!m.terrain, illum: !!m.illumination, illumThr: ILLUM_THR,
            veg: vegDefault(rec, cfg),
-           autoGain: false, look: "standard", refDate: "", mode: "diff", ndwi: "swir", cmask: "off", days: WIN_DAYS_DEF }, rec.def || {});
+           autoGain: false, look: "standard", refDate: "", fill: false, mode: "diff", ndwi: "swir", cmask: "off", days: WIN_DAYS_DEF }, rec.def || {});
 }
 const settings = Object.create(null);
 const S = rec => settings[rec.id] || (settings[rec.id] = defaults(rec));
 
 const RNG_KEYS = [["r", "redRange"], ["g", "greenRange"], ["b", "blueRange"]];
 const SETTING_KEYS = ["gain", "gamma", "redRange", "greenRange", "blueRange", "valueRange", "threshold",
-                      "opacity", "cloudMask", "shadowMask", "terrainMask", "illuminationMask", "illuminationThreshold", "vegetationMask", "autoGain", "look", "refDate", "displayMode", "ndwi", "customMask", "days"];
+                      "opacity", "cloudMask", "shadowMask", "terrainMask", "illuminationMask", "illuminationThreshold", "vegetationMask", "autoGain", "look", "refDate", "fillGaps", "displayMode", "ndwi", "customMask", "days"];
 const r3 = v => +(+v).toFixed(4);
 
 /* Non-default settings as a flat object, named like the Copernicus Browser URL params. */
@@ -4323,6 +4323,7 @@ function settingsToObj(rec, s) {
   if (rec.ramp && (s.min !== d.min || s.max !== d.max)) o.valueRange = [r3(s.min), r3(s.max)];
   if ((rec.threshold != null || rec.modal) && s.thr !== d.thr) o.threshold = r3(s.thr);
   if (rec.type === "diff2" && s.refDate) o.refDate = s.refDate;
+  if (rec.type === "diff2" && !!s.fill !== !!d.fill) o.fillGaps = !!s.fill;
   if (rec.modal && s.mode !== d.mode) o.displayMode = s.mode;
   if (rec.ndwiOpt && s.ndwi !== d.ndwi) o.ndwi = s.ndwi;
   if (rec.type === "wincomp" && s.days !== d.days) o.days = s.days;
@@ -4357,6 +4358,7 @@ function objToSettings(rec, o) {
   if (vr && rec.ramp) { s.min = Math.min(vr[0], vr[1]); s.max = Math.max(vr[0], vr[1]); }
   if ((rec.threshold != null || rec.modal) && num(o.threshold) != null) s.thr = clamp(num(o.threshold), -1, 1);
   if (rec.type === "diff2" && DATE_RE.test(o.refDate || "")) s.refDate = o.refDate;
+  if (rec.type === "diff2" && o.fillGaps != null) s.fill = bool(o.fillGaps);
   if (rec.modal && (o.displayMode === "diff" || o.displayMode === "change")) s.mode = o.displayMode;
   if (rec.ndwiOpt && (o.ndwi === "swir" || o.ndwi === "green")) s.ndwi = o.ndwi;
   if (rec.type === "wincomp" && WIN_DAYS.includes(+o.days)) s.days = +o.days;
@@ -4592,36 +4594,105 @@ async function resolveScenes(rec, date, cc, s) {
            .map(f => f.id).sort((a, b) => b.localeCompare(a));
 }
 
-/* Reference of the two-date layers (NDDI change, NDVI difference to a reference date): the S2-SR acquisitions within ±20 days of
-   the reference date (by default the same day one year earlier), clearest first; a chosen reference date
-   itself goes first. Up to six days are used as a per-pixel composite: each pixel takes the first
-   acquisition that covers it and is not masked, so orbit gaps and clouds of the best day are filled. */
+/* Reference of the two-date layers (NDDI change, NDVI difference to a reference date; issue #86).
+   One reference day (setting `fill` off, the default of the NDVI difference layer):
+   - a chosen reference date: the acquisitions of that day, or, when none of them reaches the area (STAC extent), of the
+     nearest day within ±20 days with one that does;
+   - otherwise around the same day one year earlier: the nearest day within ±10 days on which at most 5 % of the area of
+     interest (without one, the map view) is not clear, i.e. cloud, thin cloud or cloud shadow in cloudmask_10m, or no
+     data; without such a day, the day within ±20 days with the largest clear share. The share is counted on a coarse
+     grid (64 cells across) over the cells that any of these days covers, so a view at the border is not penalised.
+   With `fill` on (the default of the NDDI change layer) up to six days within ±20 days, clearest first by the scene cloud
+   cover (a chosen reference date first), form a per-pixel composite: each pixel takes the first acquisition that covers
+   it and is not masked, so orbit gaps and clouds of the best day are filled. */
+const REF_NEAR = 10, REF_FAR = 20, REF_CLEAR = 0.05, REF_GRID = 64;
 const yearBack = d => isoD(new Date(Date.UTC(+d.slice(0, 4) - 1, +d.slice(5, 7) - 1, +d.slice(8, 10), 12)));
+const refBox = () => aoi ? aoiBox(0) : viewBox();
 const refCache = new Map();
-function resolveRef(s, date) {
-  const exact = DATE_RE.test(s.refDate || ""), target = exact ? s.refDate : yearBack(date), key = target + (exact ? "!" : "");
+/* The S2-SR days within ±20 days of `target`: { date, dt (days), cloud (lowest scene cloud cover), ids (newest first) }. */
+async function refDays(target) {
+  const from = addDays(target, -REF_FAR), to = addDays(target, REF_FAR), months = [];
+  for (let ym = from.slice(0, 7); ym <= to.slice(0, 7); ym = shiftMonth(ym, 1)) months.push(ym);
+  const fs = (await Promise.all(months.map(m => loadMonth("s2", m)))).flat()
+    .filter(f => { const d = f.id.slice(0, 10); return d >= from && d <= to; });
+  await Promise.all(fs.map(f => cloudOf(f.id)));
+  const by = new Map();
+  fs.forEach(f => { const d = f.id.slice(0, 10), c = cloudPct.get(f.id);
+    if (!by.has(d)) by.set(d, { ids: [], cloud: 101 });
+    const e = by.get(d); e.ids.push(f.id); if (c != null) e.cloud = Math.min(e.cloud, c); });
+  return [...by.entries()].map(([d, e]) => ({ date: d, cloud: e.cloud, dt: Math.round(Math.abs(Date.parse(d) - Date.parse(target)) / DAY),
+                                              ids: e.ids.sort((a, b) => b.localeCompare(a)) }));
+}
+/* Clear share of each day over `box`: cells with data (B04 ≠ 0) and cloud mask 0 in one of its acquisitions, divided by
+   the cells that any of the days covers (null when none does). */
+async function refClearShares(days, box) {
+  const W = REF_GRID, H = clamp(Math.round(REF_GRID * (box[3] - box[1]) / Math.max(1, box[2] - box[0])), 8, 4 * REF_GRID), n = W * H;
+  const dom = new Uint8Array(n), clr = days.map(() => null);
+  await pool(days.map((d, i) => i), 4, async i => {
+    const c = new Uint8Array(n);
+    for (const id of days[i].ids) {
+      const sb = sceneBox(id);
+      if (sb && !boxesMeet(sb, box)) continue;
+      const [a, cm] = await Promise.all([readGrid(assetUrl(id, "b04"), box, W, H, null, 0), readGrid(assetUrl(id, "cloud"), box, W, H, null, 0)])
+        .catch(() => [null, null]);
+      if (!a || !cm) continue;
+      for (let k = 0; k < n; k++) if (a[k] !== 0) { dom[k] = 1; if (cm[k] === 0) c[k] = 1; }
+    }
+    clr[i] = c;
+  });
+  let nd = 0;
+  for (let k = 0; k < n; k++) nd += dom[k];
+  return clr.map(c => { if (!nd || !c) return null; let m = 0; for (let k = 0; k < n; k++) m += c[k]; return m / nd; });
+}
+function resolveRef(s, date, box) {
+  const exact = DATE_RE.test(s.refDate || ""), fill = !!s.fill, target = exact ? s.refDate : yearBack(date);
+  const b = fill ? null : (box || refBox());
+  const key = target + (exact ? "!" : "") + (fill ? "+" : "") + (b ? "|" + b.map(v => Math.round(v)).join(",") : "");
   if (!refCache.has(key)) {
     refCache.set(key, (async () => {
-      const from = addDays(target, -20), to = addDays(target, 20), months = [];
-      for (let ym = from.slice(0, 7); ym <= to.slice(0, 7); ym = shiftMonth(ym, 1)) months.push(ym);
-      const fs = (await Promise.all(months.map(m => loadMonth("s2", m)))).flat()
-        .filter(f => { const d = f.id.slice(0, 10); return d >= from && d <= to; });
-      await Promise.all(fs.map(f => cloudOf(f.id)));
-      const by = new Map();
-      fs.forEach(f => { const d = f.id.slice(0, 10), c = cloudPct.get(f.id);
-        if (!by.has(d)) by.set(d, { ids: [], cloud: 101 });
-        const e = by.get(d); e.ids.push(f.id); if (c != null) e.cloud = Math.min(e.cloud, c); });
-      const days = [...by.entries()].map(([d, e]) => ({ date: d, cloud: e.cloud, dt: Math.abs(Date.parse(d) - Date.parse(target)) / DAY,
-                                                         ids: e.ids.sort((a, b) => b.localeCompare(a)) }))
-        .sort((a, b) => (exact ? (b.dt === 0) - (a.dt === 0) : 0) || a.cloud - b.cloud || a.dt - b.dt).slice(0, 6);
-      return days.length ? { target, date: days[0].date, cloud: days[0].cloud, dates: days.map(x => x.date), scenes: days.flatMap(x => x.ids) }
-                         : { target, date: null, cloud: 101, dates: [], scenes: [] };
+      const all = await refDays(target), none = { target, mode: fill ? "fill" : exact ? "exact" : "auto", date: null, cloud: 101, dates: [], scenes: [] };
+      if (!all.length) return none;
+      if (fill) {
+        const days = all.sort((a, c) => (exact ? (c.dt === 0) - (a.dt === 0) : 0) || a.cloud - c.cloud || a.dt - c.dt).slice(0, 6);
+        return { target, mode: "fill", date: days[0].date, cloud: days[0].cloud, dates: days.map(x => x.date), scenes: days.flatMap(x => x.ids) };
+      }
+      const one = (d, o) => Object.assign({ target, mode: exact ? "exact" : "auto", date: d.date, cloud: d.cloud, dates: [d.date], scenes: d.ids }, o);
+      all.sort((a, c) => a.dt - c.dt || a.date.localeCompare(c.date));
+      if (exact) {
+        const reach = all.filter(d => d.ids.some(id => { const sb = sceneBox(id); return !sb || boxesMeet(sb, b); }));
+        const d = (reach.length ? reach : all)[0];
+        return one(d, { moved: d.dt > 0 });
+      }
+      const sh = await refClearShares(all, b);
+      const cand = all.map((d, i) => ({ d, sh: sh[i] })).filter(x => x.sh != null);
+      if (!cand.length) return one(all[0], { noData: true });                     // nothing covers the area: the nearest day
+      const near = cand.find(x => x.d.dt <= REF_NEAR && 1 - x.sh <= REF_CLEAR);
+      const pick = near || cand.reduce((a, x) => x.sh > a.sh + 1e-9 ? x : a);     // in order of distance: on a tie the nearest
+      return one(pick.d, { near: !!near, notClear: 1 - pick.sh });
     })());
     refCache.get(key).catch(() => refCache.delete(key));
   }
   return refCache.get(key);
 }
 const refLabel = r => r.dates.length ? r.dates.slice(0, 3).map(fmtDay).join(", ") + (r.dates.length > 3 ? ", …" : "") : t("dateInfo.none", "none");
+/* A single reference day depends on the area: after a move of the map or a changed area of interest it is looked up again,
+   and the layer is drawn again only when another day comes out. */
+let refTimer = null, refHint = null;
+function refAreaChanged() {
+  clearTimeout(refTimer);
+  refTimer = setTimeout(async () => {
+    const cfg = currentCfg;
+    if (!cfg || compareMode || cfg.rec.type !== "diff2" || cfg.s.fill || !cfg.refP) return;
+    const old = await cfg.refP.catch(() => null), r = await resolveRef(cfg.s, cfg.date).catch(() => null);
+    if (!r || cfg !== currentCfg) return;
+    if (refHint) refHint();
+    updateDateInfo(cfg.rec, cfg.scenes);
+    if (old && old.date === r.date) return;
+    cfg.refP = Promise.resolve(r);
+    if (current) redrawRaster(current);
+  }, 600);
+}
+map.on("moveend", refAreaChanged);
 
 /* Windows of the composite layers (ndvidiff22, ndvidiff23): the S2-SR acquisitions from `end` − days + 1 to `end` that pass
    the cloud filter, newest first. The reference is the same calendar window one year earlier (yearBack of both ends). */
@@ -5403,6 +5474,7 @@ async function applyLayer() {
   if (tok !== applyToken) return;
 
   currentCfg = { rec, s: S(rec), scenes, date: state.date, cc: state.cc };
+  if (rec.type === "diff2" && refHint) refHint();      // the reference follows the date
   if (terrainOn && sunMode === "scene") apply3D();     // the sun follows the scene shown
   // the habitat map follows the date: the menu names the version of the new date (issue #9)
   $$("#layerlist .vegname").forEach(e => { e.textContent = vegOn(S(rec).veg) ? vegName(S(rec).veg) : t("mask.chooseOne", "Choose one"); });
@@ -5592,7 +5664,8 @@ function updateDateInfo(rec, scenes) {
   if (rec.type === "diff2" && scenes.length) {
     resolveRef(S(rec), state.date).then(r => {
       if (currentRec === rec) $("#dateInfo").textContent = txt + "; " +
-        (r.date ? t("dateInfo.comparedWith", "compared with the clearest acquisitions around {{date}} ({{dates}})", { date: fmtDay(r.target), dates: refLabel(r) })
+        (r.date ? (r.mode === "fill" ? t("dateInfo.comparedWith", "compared with the clearest acquisitions around {{date}} ({{dates}})", { date: fmtDay(r.target), dates: refLabel(r) })
+                                     : t("dateInfo.comparedWithDay", "compared with {{day}}", { day: fmtDay(r.date) }))
                 : t("dateInfo.noReference", "compared with no reference (none within ±20 days of {{date}})", { date: fmtDay(r.target) }));
     }).catch(() => {});
   }
@@ -6057,26 +6130,61 @@ function layerBody(rec) {
     sec(t("layer.reference", "Reference"));
     const row = el("div", "srow");
     row.append(el("label", null, t("layer.referenceDate", "Reference date")));
+    /* The field shows the reference day in use: a chosen one, or (in grey) the one chosen automatically; "Automatic"
+       clears a chosen date. */
     const inp = el("input", "num");
     inp.type = "date"; inp.max = todayStr; inp.value = s.refDate || "";
     inp.style.cssText = "width:auto;flex:1";
-    inp.onchange = () => { s.refDate = DATE_RE.test(inp.value) ? inp.value : ""; showRef(); onSettings(rec); };
-    row.append(inp);
+    const autoB = el("button", "lnk", t("layer.refAutoBtn", "Automatic"));
+    autoB.type = "button";
+    autoB.title = t("layer.refAutoTitle", "Choose the reference day automatically around the same day one year earlier");
+    const setAuto = () => {
+      const own = DATE_RE.test(s.refDate || "");
+      autoB.hidden = !own;
+      inp.style.color = own ? "" : "var(--muted)";
+      inp.style.fontStyle = own ? "" : "italic";
+      inp.title = own ? "" : t("layer.refAutoField", "Chosen automatically; pick a date to use another reference day");
+    };
+    inp.onchange = () => { s.refDate = DATE_RE.test(inp.value) ? inp.value : ""; setAuto(); showRef(); onSettings(rec); };
+    autoB.onclick = e => { e.preventDefault(); s.refDate = ""; inp.value = ""; setAuto(); showRef(); onSettings(rec); };
+    setAuto();
+    row.append(inp, autoB);
     body.append(row);
     const info = el("div", "hint");
+    let refTok = 0;
     const showRef = () => {
+      if (!info.isConnected && refHint === showRef && info.textContent) { refHint = null; return; }
+      const tok = ++refTok;
       info.textContent = t("layer.refLooking", "Looking up the reference…");
       resolveRef(s, state.date).then(r => {
-        const o = { date: fmtDay(r.target), dates: refLabel(r) };
-        info.textContent = r.date
-          ? (DATE_RE.test(s.refDate || "")
-            ? t("layer.refOwn", "Reference: acquisitions within ±20 days of {{date}}, this date first, then clearest first ({{dates}}); per pixel the first one with clear data is used. Empty date = the same day one year earlier.", o)
-            : t("layer.refYear", "Reference: acquisitions within ±20 days of {{date}}, clearest first ({{dates}}); per pixel the first one with clear data is used. Empty date = the same day one year earlier.", o))
-          : t("layer.refNone", "No S2-SR acquisition within ±20 days of {{date}}.", o);
-      }).catch(e => { info.textContent = t("layer.refFailed", "Reference lookup failed: {{msg}}", { msg: e.message }); });
+        if (tok !== refTok) return;                                   // a newer date or area is being looked up
+        if (!DATE_RE.test(s.refDate || "")) inp.value = r.mode !== "fill" && r.date ? r.date : "";
+        const o = { date: fmtDay(r.target), dates: refLabel(r), day: r.date ? fmtDay(r.date) : "",
+                    pct: r.notClear != null ? fmtLoc(Math.round(r.notClear * 100), 0) : "" };
+        info.textContent = !r.date ? t("layer.refNone", "No S2-SR acquisition within ±20 days of {{date}}.", o)
+          : r.mode === "fill"
+            ? (DATE_RE.test(s.refDate || "")
+              ? t("layer.refOwn", "Reference: acquisitions within ±20 days of {{date}}, this date first, then clearest first ({{dates}}); per pixel the first one with clear data is used. Empty date = the same day one year earlier.", o)
+              : t("layer.refYear", "Reference: acquisitions within ±20 days of {{date}}, clearest first ({{dates}}); per pixel the first one with clear data is used. Empty date = the same day one year earlier.", o))
+          : r.mode === "exact"
+            ? (r.moved ? t("layer.refMoved", "Reference: {{day}}, the nearest day with data in the view (or the area of interest), as {{date}} has none there. Cloudy pixels stay empty.", o)
+                       : t("layer.refExact", "Reference: {{day}} only. Cloudy pixels stay empty. Empty date = chosen around the same day one year earlier.", o))
+          : r.noData ? t("layer.refNoData", "Reference: {{day}}, the day with data nearest to {{date}}; the view has no S2-SR data.", o)
+          : r.near ? t("layer.refNear", "Reference: {{day}}, the nearest day within ±10 days of {{date}} on which at most 5 % of the view (or of the area of interest) is cloudy or without data ({{pct}} % here). Cloudy pixels stay empty.", o)
+          : t("layer.refFar", "Reference: {{day}}. No day within ±10 days of {{date}} has at most 5 % of the view (or of the area of interest) cloudy or without data, so the clearest day within ±20 days is used ({{pct}} % cloudy or without data). Cloudy pixels stay empty.", o);
+      }).catch(e => { if (tok === refTok) info.textContent = t("layer.refFailed", "Reference lookup failed: {{msg}}", { msg: e.message }); });
     };
+    refHint = showRef;
     showRef();
     body.append(info);
+    const fg = el("label", "tog");
+    fg.innerHTML = "<span>" + t("layer.fillGaps", "Fill gaps from nearby dates (±20 days)") + "<small>" +
+      t("layer.fillGapsHelp", "Per pixel the first clear one of up to six days, clearest first, instead of one reference day") + "</small></span>";
+    const fi = el("input");
+    fi.type = "checkbox"; fi.checked = !!s.fill;
+    fi.onchange = () => { s.fill = fi.checked; showRef(); onSettings(rec); };
+    fg.append(fi);
+    body.append(fg);
     if (rec.modal) {
       sec(t("layer.changeDetection", "Change detection"));
       body.append(sliderRow(t("layer.threshold", "Threshold"), -0.5, 0, 0.01, s.thr, v => {
@@ -7079,6 +7187,7 @@ function aoiChangedSoon() {
       if (on("specModal")) runSpectral();
     }
     winViewChanged();
+    refAreaChanged();
   }, 300);
 }
 function winViewChanged() {
@@ -8045,8 +8154,9 @@ async function diffStats(rec, r, scenes, grid, opt, ten, signal, prog) {
   opt = Object.assign({}, opt, { vegDate: state.date });
   const dr = ten ? await diffReport10(rec, r, scenes, ref, opt, signal, prog) : await diffCoarse(rec, r, scenes, ref, grid, opt, signal);
   if (!dr) return null;
-  let html = '<div class="hint" style="margin:0 0 8px">' + t("stats.diffHead", "{{date}} vs. the reference around {{ref}} ({{dates}}, per cell the first clear one) · cells valid on both sides are compared (clouds and shadows masked as chosen above).",
-    { date: fmtDay(state.date), ref: fmtDay(ref.target), dates: refLabel(ref) }) + "</div>";
+  let html = '<div class="hint" style="margin:0 0 8px">' + (ref.mode !== "fill" ? t("stats.diffHeadDay", "{{date}} vs. the reference {{ref}} · cells valid on both sides are compared (clouds and shadows masked as chosen above).",
+    { date: fmtDay(state.date), ref: fmtDay(ref.date) }) : t("stats.diffHead", "{{date}} vs. the reference around {{ref}} ({{dates}}, per cell the first clear one) · cells valid on both sides are compared (clouds and shadows masked as chosen above).",
+    { date: fmtDay(state.date), ref: fmtDay(ref.target), dates: refLabel(ref) })) + "</div>";
   if (!dr.n) return { html: html + '<div class="hint">' + t("stats.noBoth", "No pixels valid on both dates.") + "</div>" };
   const d0 = r.domain[0], k2 = (r.domain[1] - d0) / ((s.max - s.min) || 1e-9);
   const col = v => { const c = r.ramp(d0 + (v - s.min) * k2); return c ? rgbCss(c) : "#999"; };
@@ -9894,7 +10004,9 @@ function drawCaption(ctx, W, H, desc) {
     title = layerOff ? t("export.background", "Background map (no data layer shown)") : layerText(currentRec, "name") + (currentRec.sub ? ": " + layerText(currentRec, "sub") : "");
     const ids = currentCfg ? currentCfg.scenes : [];
     sub = SOURCES[currentRec.source].name + " · " + fmtDay(ids.length && currentRec.source !== "s2" ? ids[0].slice(0, 10) : state.date) +
-          (currentRec.type === "diff2" && currentCfg && currentCfg.refInfo ? " " + t("export.vsRef", "vs. reference around {{date}}", { date: fmtDay(currentCfg.refInfo.target) }) : "") +
+          (currentRec.type === "diff2" && currentCfg && currentCfg.refInfo ? " " + (currentCfg.refInfo.mode !== "fill" && currentCfg.refInfo.date
+            ? t("export.vsRefDay", "vs. reference {{date}}", { date: fmtDay(currentCfg.refInfo.date) })
+            : t("export.vsRef", "vs. reference around {{date}}", { date: fmtDay(currentCfg.refInfo.target) })) : "") +
           (currentRec.type === "wincomp" && currentCfg && currentCfg.winInfo ? " " + t("export.vsWindow", "({{days}}-day window) vs. {{from}} to {{to}}",
             { days: currentCfg.s.days, from: fmtDay(currentCfg.winInfo.from), to: fmtDay(currentCfg.winInfo.to) }) : "") +
           (ids.length && currentRec.source === "s2" && currentRec.type !== "wincomp" ? " · " + ids.map(timeOf).join(", ") : "") +

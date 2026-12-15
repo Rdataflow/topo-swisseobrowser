@@ -527,10 +527,18 @@ The swissEO Browser therefore always uses the physical reflectance.
     [#5](https://github.com/swisstopo/topo-swisseobrowser/issues/5): for the Canton of Aargau the 176 m grid gave
     13.7 % (13 Aug 2026) and 7.4 % (12 Sep 2026) after edge removal (VHI v100 forest mask), 10 m gives 11.1 % and
     11.7 % (habitat map v1-2 forest mask; 11.9 % and 12.3 % with the VHI v100 mask in an independent rasterio run).
-  - Reference of the two-date layers: the acquisitions within ±20 days of the same day one year earlier
-    (or of a chosen reference date, which goes first), clearest first; up to six days form a per-pixel
-    composite, each pixel taking the first acquisition that covers it without clouds, so orbit gaps and
-    clouds are filled. Clouds, cloud shadows and terrain shadows are masked on both sides by default.
+  - Reference of the two-date layers ([#86](https://github.com/swisstopo/topo-swisseobrowser/issues/86)): by default
+    the NDVI difference compares two single days. The reference is the chosen reference date (or, when none of its
+    acquisitions reaches the area, the nearest day with one that does), otherwise the nearest day within ±10 days of the same day one year earlier on
+    which at most 5 % of the area of interest (without one, the map view) is cloudy, thin cloud or cloud shadow
+    (`cloudmask_10m` 1–3) or without data, counted on a 64-cell grid over the cells any candidate day covers;
+    without such a day, the day within ±20 days with the largest clear share. It is looked up again when the view
+    or the area changes, and the layer is redrawn only when another day comes out; cloudy reference pixels stay
+    empty. The *Reference date* field shows the day in use (in grey when it was chosen automatically; *Automatic*
+    goes back to that after a date of your own). With *Fill gaps from nearby dates (±20 days)* on (link `fillGaps=true`; the default of *NDDI change*)
+    up to six days within ±20 days, clearest first by the scene cloud cover (a chosen reference date first), form
+    a per-pixel composite, each pixel taking the first acquisition that covers it without clouds, so orbit gaps
+    and clouds are filled. Clouds, cloud shadows and terrain shadows are masked on both sides by default.
 - **Layer list**: clicking a layer shows it (check mark). Clicking the active layer again hides it, so
   only the background map is shown (no check mark, a hint above the list); one more click shows it again.
   The layer menu (legend, masks, effects) opens and closes with the chevron; on start it is closed unless
@@ -1274,6 +1282,7 @@ Parameter names follow the Copernicus Browser where an equivalent exists.
 | `valueRange` | `[0,0.9]` | Colour-scale min/max of index and continuous layers |
 | `threshold` | `0.5` | NDSI snow threshold (default 0.42; above it snow is shown in blue, otherwise true colour, as in the Copernicus Browser); NDVI difference to a reference date change threshold (default −0.08) |
 | `refDate` | `2025-07-01` | Reference date of the two-date layers (default: the same day one year earlier) |
+| `fillGaps` | `true` | Two-date layers: fill the reference from up to six days within ±20 days instead of one reference day (default `false` for the NDVI difference, `true` for the NDDI change) |
 | `displayMode` | `change` | NDVI difference to a reference date display: `diff` (default) or `change` |
 | `ndwi` | `green` | NDWI of the NDDI layers: `swir` (default, Gu et al. 2007) or `green` (openEO notebook) |
 | `days` | `60` | Window of the NDVIdiff v200_MVC / _Median BETA layers (`ndvidiff22`, `ndvidiff23`) in days up to the date: `7`, `16`, `30` (default, not written) or `60` |
