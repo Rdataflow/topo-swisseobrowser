@@ -292,6 +292,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .bm-list::before{content:attr(data-title);display:flex;justify-content:center;font-size:15px;font-weight:700;color:var(--blue);margin-bottom:6px}
 .bm-base::before{content:attr(data-title);display:block;font-weight:700;font-size:13px;margin-bottom:2px}
 .bm-over::before{content:attr(data-title);display:block;font-weight:700;font-size:13px;margin-bottom:2px}
+.bm-obj::before{content:attr(data-title);display:block;font-weight:700;font-size:13px;margin-bottom:2px}
 .bm-list label{display:block;padding-left:5px;margin:2px 0;cursor:pointer}
 .bm-list input{accent-color:var(--blue);margin:2px 0 0;position:relative;top:1px}
 .bm-sep{height:0;border-top:1px solid #ddd;margin:5px -12px 5px -10px}
@@ -433,6 +434,20 @@ body.is3d .maplibregl-ctrl-bottom-right .zoom-ctl{margin-right:34px}
 /* 3D settings and sun time: next to the tools, the map stays usable */
 .modal.float{background:none;pointer-events:none;align-items:flex-start;justify-content:flex-end;padding:10px 56px 0 0}
 .modal.float .box{pointer-events:auto;max-height:calc(100% - 20px);width:min(400px,calc(100% - 66px))}
+/* statistics, spectral explorer, download and timelapse: windows over the map, which stays usable; they move by their
+   title bar and shrink to it (issue #62) */
+.modal.win{background:none;pointer-events:none}
+.modal.win .box{pointer-events:auto}
+.modal.win.placed.on{display:block}
+.modal.win.placed .box{position:absolute;margin:0}
+.modal.win .mhead{cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.modal.win .mhead h3{flex:1 1 auto;min-width:0}
+.mhead .mn{padding:4px 6px}
+.mhead .mn svg{width:15px;height:15px;display:block}
+.modal .box.min{width:auto;min-width:230px;max-width:min(380px,94%);height:auto;overflow:hidden;padding-bottom:10px}
+.modal .box.min > :not(.mhead){display:none!important}
+.modal .box.min .mhead{margin-bottom:0}
+.modal .box.min .mhead h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rng{display:flex;align-items:center;gap:8px;min-width:0}
 .rng input[type=range]{flex:1 1 auto;min-width:60px;accent-color:var(--blue)}
 .rng b{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
@@ -465,7 +480,7 @@ body.is3d .maplibregl-ctrl-bottom-right .zoom-ctl{margin-right:34px}
 .stgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
 .stgrid div{background:var(--bg);padding:6px 8px;font-size:11px;color:var(--muted)}
 .stgrid b{display:block;color:var(--blue);font-size:14px;font-family:ui-monospace,Consolas,monospace}
-.chart{width:100%;height:auto;display:block;margin-top:6px}
+.chart{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
 .chart text{font:10px Arial,sans-serif;fill:#555}
 .chart .ax{stroke:#999;stroke-width:1}
 .chart .gr{stroke:#e5e5e5;stroke-width:1}
@@ -647,9 +662,9 @@ table.kv td:first-child{color:var(--muted)}
         <div class="card" id="dateCard">
           <div id="dateRow">
             <div class="dbox">
-              <button data-i18n="[title]date.previousDateWithData" id="dPrev" title="Previous date with data"></button>
+              <button data-i18n="[title]date.previousDateWithData" id="dPrev" title="Previous date with data (←)"></button>
               <input data-i18n="[title]date.clickToOpenThe" id="dateTxt" type="text" spellcheck="false" autocomplete="off" title="Click to open the calendar">
-              <button data-i18n="[title]date.nextDateWithData" id="dNext" title="Next date with data"></button>
+              <button data-i18n="[title]date.nextDateWithData" id="dNext" title="Next date with data (→)"></button>
             </div>
             <span data-i18n="[title]date.maximumCloudCoverage" id="ccBadge" title="Maximum cloud coverage"></span>
             <button data-i18n="[title]date.goToTheLatest" id="btnLatest" title="Go to the latest date with data"></button>
@@ -762,7 +777,7 @@ table.kv td:first-child{color:var(--muted)}
             © WSL (Waser et al. 2025, funded by the BAFU). <a href="https://arxiv.org/abs/2611.08095" target="_blank" rel="noopener">ETH tree
             species</a> © Zhou et al. 2026 (ETH Zürich), licensed CC BY-NC 4.0: for non-commercial use only. <a href="https://www.geocat.ch/datahub/dataset/ae183bc4-5c91-467e-89bc-85f390340efb" target="_blank" rel="noopener">Nutzungsflächen</a>
             © BLW and the cantons.
-            Layers of other WMS / WMTS services: © their providers. Not for operational use.
+            Layers of other WMS / WMTS services: © their providers.
             Source code, documentation and issues:
             <a href="https://github.com/swisstopo/topo-swisseobrowser" target="_blank" rel="noopener">github.com/swisstopo/topo-swisseobrowser</a>.</div>
           <div id="appVersion" style="color:var(--muted);font-size:11.5px;margin-top:4px"></div>
@@ -845,6 +860,7 @@ table.kv td:first-child{color:var(--muted)}
         <div class="exgrid" style="margin-top:10px">
           <span data-i18n="dialogs.terrain3d.verticalTerrainScaling">Vertical terrain scaling</span><span class="rng"><input type="range" id="t3dExag" min="0.5" max="3" step="0.1"><b id="t3dExagV"></b></span>
         </div>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="t3dObjShadow"> <span data-i18n="[html]dialogs.terrain3d.objShadow">Shadows of the 3D buildings, trees and bridges (with the sun shading; layers button, <i>3D objects</i>)</span></label>
         <div data-i18n="[html]dialogs.terrain3d.theShadingLightsThe" class="hint" style="margin-top:8px">The shading lights the height model from the sun's direction and height at the
           map centre (see <i>Sun time</i>). A sky, shadows cast by mountains, a lens flare and anaglyph stereo are not
           available in this map library.<br>Sources: <a href="https://www.swisstopo.admin.ch/en/height-model-swissalti3d" target="_blank"
@@ -868,17 +884,16 @@ table.kv td:first-child{color:var(--muted)}
       <div class="modal" id="fbModal"><div class="box narrow">
         <div class="mhead"><h3 data-i18n="dialogs.feedback.title">Feedback by e-mail</h3><button data-i18n="[title]dialogs.feedback.close" class="x" data-close title="Close">×</button></div>
         <div data-i18n="dialogs.feedback.intro" class="hint" style="margin-bottom:10px">Your mail app should open now with a prepared message.
-          If nothing happens (no mail app is set up on this computer), copy the addresses and the text into any mail program.</div>
+          If nothing happens (no mail app is set up on this computer), copy the address and the text into any mail program.</div>
         <div class="exgrid">
           <span data-i18n="dialogs.feedback.to">To</span><span class="rng"><input type="text" id="fbTo" readonly><button data-i18n="dialogs.feedback.copy" class="btn sm sec" data-copy="fbTo">Copy</button></span>
-          <span data-i18n="dialogs.feedback.cc">Cc</span><span class="rng"><input type="text" id="fbCc" readonly><button data-i18n="dialogs.feedback.copy" class="btn sm sec" data-copy="fbCc">Copy</button></span>
           <span data-i18n="dialogs.feedback.subject">Subject</span><span class="rng"><input type="text" id="fbSubj" readonly><button data-i18n="dialogs.feedback.copy" class="btn sm sec" data-copy="fbSubj">Copy</button></span>
         </div>
         <textarea id="fbBody" readonly style="margin-top:8px"></textarea>
         <div class="brow"><button data-i18n="dialogs.feedback.close" class="btn sec" data-close>Close</button><button data-i18n="dialogs.feedback.copyText" class="btn sec" data-copy="fbBody">Copy text</button>
           <a data-i18n="dialogs.feedback.openMailApp" class="btn" id="fbOpen" style="text-align:center;text-decoration:none">Open mail app</a></div>
       </div></div>
-      <div class="modal" id="expModal"><div class="box narrow">
+      <div class="modal win" id="expModal"><div class="box narrow">
         <div class="mhead"><h3 data-i18n="dialogs.export.imageDownload">Image download</h3><button data-i18n="[title]dialogs.export.close" class="x" data-close title="Close">×</button></div>
         <div class="mtabs" id="expTabs">
           <button data-i18n="dialogs.export.basic" data-e="basic" class="on">Basic</button>
@@ -1023,7 +1038,7 @@ table.kv td:first-child{color:var(--muted)}
         <div class="merr" id="aoiMsg"></div>
       </div></div>
 
-      <div class="modal" id="statModal"><div class="box">
+      <div class="modal win" id="statModal"><div class="box">
         <div class="mhead"><h3 id="stTitle">Statistical info</h3><button data-i18n="[title]dialogs.statistics.close" class="x" data-close title="Close">×</button></div>
         <div class="hint" id="stMeta" style="margin-top:0"></div>
         <div id="stResBox" hidden></div>
@@ -1045,10 +1060,12 @@ table.kv td:first-child{color:var(--muted)}
               <option value="25">25 %</option><option value="50">50 %</option><option value="75">75 %</option></select></label>
         </div>
         <div class="hint" id="stProg"></div>
+        <div class="mrow" id="stModeRow" hidden><span data-i18n="dialogs.statistics.display">Display</span>
+          <div class="seg" id="stMode"><button type="button" class="on" data-v="cont" data-i18n="dialogs.statistics.continuous">Continuous</button><button type="button" data-v="years" data-i18n="dialogs.statistics.byYear">By year</button></div></div>
         <div id="stChart"></div>
       </div></div>
 
-      <div class="modal" id="specModal"><div class="box">
+      <div class="modal win" id="specModal"><div class="box">
         <div class="mhead"><h3 data-i18n="dialogs.spectral.spectralExplorer">Spectral explorer</h3><button data-i18n="[title]dialogs.spectral.close" class="x" data-close title="Close">×</button></div>
         <div class="hint" id="spMeta" style="margin-top:0"></div>
         <label class="chk"><input type="checkbox" id="spCloud" checked> <span data-i18n="dialogs.spectral.excludeCloudsAndCloud">Exclude clouds and cloud shadows (OmniCloudMask 1–3)</span></label>
@@ -1058,7 +1075,7 @@ table.kv td:first-child{color:var(--muted)}
         <div class="mrow" style="margin-top:8px"><button data-i18n="dialogs.spectral.downloadCsv" class="btn sec sm" id="spCsv">Download CSV</button></div>
       </div></div>
 
-      <div class="modal" id="tlModal"><div class="box xwide">
+      <div class="modal win" id="tlModal"><div class="box xwide">
         <div class="mhead"><h3 data-i18n="dialogs.timelapse.timelapse">Timelapse</h3><button data-i18n="[title]dialogs.timelapse.close" class="x" data-close title="Close">×</button></div>
         <div class="tl-body">
           <div class="tl-left">
@@ -1692,6 +1709,19 @@ map.on("moveend", () => [baseMapLayer].forEach(l => {
   redrawRaster(l);
 }));
 
+/* The 3D objects of the layers control (only in 3D, drawn in section 2b2): size (m) and minPx (pixels) set from which
+   distance an object is too small to be drawn, sse the screen-space error (pixels) up to which a tile is detailed enough,
+   cache the number of tiles kept. swissTLM3D (bridges, cableways, …) has few and light tiles, with content at every level.
+   swisstopo is credited by the terrain and the basemap already. */
+const OBJ3D = {
+  buildings: { url: "https://3d.geo.admin.ch/ch.swisstopo.swissbuildings3d.3d/v1/tileset.json", sse: 8, size: 12, minPx: 4, cache: 800 },
+  trees:     { url: "https://3d.geo.admin.ch/ch.swisstopo.vegetation.3d/v1/tileset.json", sse: 6, size: 6, minPx: 5, cache: 800 },
+  tlm:       { url: "https://3d.geo.admin.ch/ch.swisstopo.swisstlm3d.3d/v1/tileset.json", sse: 8, size: 30, minPx: 3, cache: 400 }
+};
+const OBJ3D_LABEL = { buildings: e => tset(e, "map.obj3d.buildings", "3D buildings"), trees: e => tset(e, "map.obj3d.trees", "3D trees"),
+                      tlm: e => tset(e, "map.obj3d.tlm", "3D bridges, cableways") };
+const obj3dName = k => { const e = document.createElement("span"); OBJ3D_LABEL[k](e); return e.textContent; };
+const obj3dWanted = new Set();          // the check boxes that are on; off again whenever 3D is left
 /* Basemap switcher at the top right, as the layers control of the Copernicus Browser (opens on hover or click). */
 const basemapCtl = (() => {
   const d = el("div", "maplibregl-ctrl bm-ctl"), tg = el("a", "bm-toggle"), list = el("div", "bm-list");
@@ -1716,7 +1746,18 @@ const basemapCtl = (() => {
   tset(lbt, "map.labels", "Labels");
   lb.append(cb, " ", lbt);
   over.append(lb);
-  list.append(base, el("div", "bm-sep"), over);
+  // in 3D: swisstopo's 3D buildings, trees and bridges (section 2b2)
+  const objSep = el("div", "bm-sep"), obj = el("div", "bm-obj"), objCb = {};
+  tset(obj, "map.obj3dTitle", "3D objects", "data-title");
+  Object.keys(OBJ3D).forEach(k => {
+    const ol = el("label"), oc = el("input"), on = el("span");
+    oc.type = "checkbox"; oc.onchange = () => setObj3d(k, oc.checked);
+    objCb[k] = oc;
+    OBJ3D_LABEL[k](on);
+    ol.append(oc, " ", on);
+    obj.append(ol);
+  });
+  list.append(base, el("div", "bm-sep"), over, objSep, obj);
   d.append(tg, list);
   const open = on => d.classList.toggle("open", on);
   d.onmouseenter = () => open(true);
@@ -1727,6 +1768,8 @@ const basemapCtl = (() => {
            sync() {
              Object.keys(radios).forEach(k => { radios[k].checked = k === basemap; radios[k].parentElement.hidden = BASE_3D.has(k) && !terrainOn; });
              cb.checked = labelsOn();
+             Object.keys(objCb).forEach(k => { objCb[k].checked = obj3dWanted.has(k); });
+             objSep.hidden = obj.hidden = !terrainOn;
            } };
 })();
 map.addControl(basemapCtl, "top-right");
@@ -1749,6 +1792,22 @@ function setBasemap(name, user) {
   basemapCtl.sync();
   writeUrlSoon();
 }
+/* In 3D the point labels (places, peaks; not the lake names) float LABEL_LIFT meters above the terrain
+   (symbol-height-offset, measured from the ground) and are drawn after the 3D objects, so buildings and trees do not cover
+   them; the labels along lines (streets, rivers) cannot be lifted, stay on the ground and are drawn before the 3D objects,
+   which cover them where they stand in front. In 2D the offset is removed and the style's order restored. */
+const LABEL_LIFT = 50;
+function arrangeLabels() {
+  const ids = labelIds.filter(id => map.getLayer(id));
+  // the lake names stay on the water, which is flat and not covered: treated as the labels along lines
+  const point = id => (map.getLayoutProperty(id, "symbol-placement") || "point") === "point" &&
+                      map.getLayer(id).sourceLayer !== "water_name";
+  ids.filter(point).forEach(id => map.setLayoutProperty(id, "symbol-height-offset", terrainOn ? LABEL_LIFT : undefined));
+  if (map.getLayer("obj3d")) {
+    ids.filter(id => !point(id)).forEach(id => map.moveLayer(id, "obj3d"));     // each in turn: the order is kept
+    ids.filter(point).forEach(id => map.moveLayer(id, "z-over"));
+  } else ids.forEach(id => map.moveLayer(id, "z-over"));
+}
 /* The labels: swisstopo's vector labels (section 2c). */
 async function setLabels(on) {
   labelsWanted = on;
@@ -1764,6 +1823,7 @@ async function setLabels(on) {
     if (!labelsWanted || labelIds.length) return;
     ls.forEach(l => map.addLayer(l, "z-over"));
     labelIds = ls.map(l => l.id);
+    arrangeLabels();
   } catch (e) {
     console.warn("labels", e);
     if (labelsWanted) setStatus(t("status.labelsFailed", "The swisstopo labels could not be loaded."));
@@ -1885,7 +1945,7 @@ let demLayer = null, terrainOn = false, navCtl = null;
    A sky / atmosphere (not drawn by MapLibre here), cast shadows, a lens flare and anaglyph stereo, as in the
    Copernicus Browser's 3D view, are not available. */
 const T3D_DEFAULT = { dem: "alti3d", shade: true, method: "combined", hsExag: 0.4, shadow: "#000000",
-                      highlight: "#ffffff", accent: "#000000", exag: 1 };
+                      highlight: "#ffffff", accent: "#000000", exag: 1, objShadow: true };
 /* the shading lies over the satellite image, so its colours are partly transparent */
 const rgba = (hex, a) => "rgba(" + [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16)).join(",") + "," + a + ")";
 const t3d = Object.assign({}, T3D_DEFAULT);
@@ -1927,7 +1987,7 @@ function apply3D() {
                   "hillshade-exaggeration": sun.alt > 0 ? t3d.hsExag : Math.min(1, t3d.hsExag + 0.3),
                   "hillshade-shadow-color": rgba(t3d.shadow, 0.55), "hillshade-highlight-color": rgba(t3d.highlight, 0.2),
                   "hillshade-accent-color": rgba(t3d.accent, 0.3) };
-  const before = labelIds.find(id => map.getLayer(id)) || "z-over";
+  const before = map.getLayersOrder().find(id => id === "obj3d" || labelIds.includes(id)) || "z-over";
   if (t3d.shade && map.getLayer("hs") && map.getLayer("hs").source !== demLayer.id) map.removeLayer("hs");
   if (t3d.shade && !map.getLayer("hs")) map.addLayer({ id: "hs", type: "hillshade", source: demLayer.id, paint }, before);
   else if (t3d.shade) Object.entries(paint).forEach(([k, v]) => map.setPaintProperty("hs", k, v));
@@ -1962,6 +2022,7 @@ function setTerrain3D(on, cam, base) {
   if (on === terrainOn) return;
   terrainOn = on;
   // the basemap of the mode (#18): 3D starts with the swissTLM map (or the link's basemap), 2D gets its own back
+  if (!on) obj3dWanted.clear();           // the 3D objects are off whenever 3D is switched on (a link can bring them)
   if (on) { base2d = basemap; setBasemap(base || baseDefault()); }
   else setBasemap(BASE_3D.has(basemap) ? base2d || baseDefault() : basemap);
   if (on) {
@@ -1991,6 +2052,8 @@ function setTerrain3D(on, cam, base) {
   document.body.classList.toggle("is3d", on);        // the pixel inspector moves above the 3D navigation
   $("#btn3d").textContent = on ? "2D" : "3D";
   $("#btn3d").title = on ? t("terrain3d.back", "Back to the flat map (2D)") : t("terrain3d.on", "3D terrain");
+  syncObj3d();
+  arrangeLabels();
   splitFor3D();
   writeUrlSoon();
 }
@@ -2021,6 +2084,7 @@ function t3dForm() {
   $("#t3dShadow").value = t3d.shadow; $("#t3dHigh").value = t3d.highlight; $("#t3dAccent").value = t3d.accent;
   $("#t3dExag").value = t3d.exag; $("#t3dExagV").textContent = Math.round(t3d.exag * 100) + " %";
   $("#t3dHsBox").classList.toggle("off", !t3d.shade);
+  $("#t3dObjShadow").checked = t3d.objShadow;
 }
 const demOptions = () => {
   const v = $("#t3dDem").value;
@@ -2042,6 +2106,7 @@ $("#t3dHs").oninput = e => { t3d.hsExag = +e.target.value; t3dForm(); apply3D();
 });
 $("#t3dExag").oninput = e => { t3d.exag = +e.target.value; t3dForm(); if (terrainOn) setTerrain(); };
 $("#t3dExag").onchange = writeUrlSoon;
+$("#t3dObjShadow").onchange = e => { t3d.objShadow = e.target.checked; map.triggerRepaint(); };
 $("#t3dReset").onclick = () => {
   const dem = t3d.dem;
   Object.assign(t3d, T3D_DEFAULT, { dem });
@@ -2083,6 +2148,460 @@ $("#sunDate").onchange = $("#sunClock").onchange = () => {
 $("#sunNow").onclick = () => setSun("now");
 $("#sunScene").onclick = () => setSun("scene");
 setInterval(() => { if (terrainOn && t3d.shade && sunMode === "now") apply3D(); }, 60000);
+
+/* ============================================================
+   2b2. 3D objects: swisstopo's 3D buildings, trees and bridges (3D Tiles)
+   ============================================================ */
+/* In 3D the layers control offers swisstopo's 3D Tiles of the buildings (ch.swisstopo.swissbuildings3d.3d,
+   swissBUILDINGS3D), the trees (ch.swisstopo.vegetation.3d) and the bridges and cableways (ch.swisstopo.swisstlm3d.3d),
+   the tilesets of map.geo.admin.ch's 3D view (docs.geo.admin.ch, "3D Tiles"); ported from the former repository
+   davidoesch/swisseobrowser. They are 3D Tiles 1.0 in earth-centred coordinates (ECEF, WGS84): buildings and bridges
+   Draco-compressed batched models (b3dm, one building tile about 170 × 110 m), the trees instances of three tree models
+   (i3dm, also in composite tiles). Their heights are Swiss heights (LHN95) put in the place of ellipsoidal heights, so
+   they stand on the terrain without a geoid model.
+   three.js (GLTFLoader with DRACOLoader) draws them in a custom layer of the map, loaded only when a check box is on. The
+   layer's matrix works in MapLibre's world square (section 1: [0, 0] is the top-left corner of tile 0/0/0, one meter is
+   1 / (TILE × RES0) in x, y and z). The ECEF → LV95 mapping is not linear, so every tile gets its own affine mapping at
+   its centre (ECEF → WGS84 → LV95 with proj4, as everywhere on the page; within a tile it deviates by millimetres), and
+   positions are taken relative to the map centre, so float32 on the GPU stays precise. The tilesets are traversed here
+   (screen-space error of each node from its bounding region, as CesiumJS), with a request queue and a cache.
+   Two choices keep the objects independent of the Content-Security-Policy (README, Libraries): Draco's WebAssembly decoder
+   is used only where the policy allows it ('wasm-unsafe-eval', or no policy at all) and its JavaScript decoder otherwise,
+   and the textures of the tree models are image elements (GLTFLoader's image bitmaps would be fetched from blob: URLs,
+   which connect-src may not allow). */
+const OBJ_X0 = TILE * RES0;             // meters per unit of the world square
+const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0/";        // only for a page opened as a file (see LIB_CDN)
+let THREE = null, gltfLoader = null, threeReady = null, obj3dLayer = null, obj3dSeq = 0;
+/* whether WebAssembly may be compiled here: a policy without 'wasm-unsafe-eval' lets this smallest module throw (Draco's
+   worker comes from a blob URL and therefore has the policy of the page) */
+function wasmAllowed() {
+  try { return !!new WebAssembly.Module(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0])); } catch (e) { return false; }
+}
+function loadThree() {
+  if (!threeReady) {
+    threeReady = (async () => {
+      const file = location.protocol === "file:";
+      const lib = file ? Object.assign({}, ...await Promise.all(["+esm", "examples/jsm/loaders/GLTFLoader.js/+esm", "examples/jsm/loaders/DRACOLoader.js/+esm"]
+        .map(f => import(THREE_CDN + f)))) : await import(libUrl("three-tiles-0.170.0.esm.js"));
+      const man = new lib.LoadingManager();
+      const own = file ? {} : {
+        "draco_wasm_wrapper.js": libUrl("draco-wasm-wrapper-three-0.170.0.js"),
+        "draco_decoder.wasm": libUrl("draco-decoder-three-0.170.0.wasm"),
+        "draco_decoder.js": libUrl("draco-decoder-three-0.170.0.js")             // without WebAssembly, about six times slower
+      };
+      man.setURLModifier(u => own[u] || (u.startsWith("draco_") ? THREE_CDN + "examples/jsm/libs/draco/gltf/" + u : u));
+      const draco = new lib.DRACOLoader(man).setDecoderConfig({ type: wasmAllowed() ? "wasm" : "js" });
+      gltfLoader = new lib.GLTFLoader().setDRACOLoader(draco);
+      gltfLoader.register(parser => {
+        parser.textureLoader = new lib.TextureLoader(parser.options.manager);
+        return { name: "SWISSEO_image_elements" };
+      });
+      THREE = lib;
+    })();
+    threeReady.catch(() => { threeReady = null; });            // asked again with the next check box
+  }
+  return threeReady;
+}
+/* ECEF (WGS84) → lng, lat (degrees), h (Bowring, millimetre accuracy at the earth's surface) */
+function ecefToGeo(x, y, z) {
+  const a = 6378137, f = 1 / 298.257223563, b = a * (1 - f), e2 = f * (2 - f), ep2 = (a * a - b * b) / (b * b);
+  const p = Math.hypot(x, y), th = Math.atan2(z * a, p * b);
+  const lat = Math.atan2(z + ep2 * b * Math.sin(th) ** 3, p - e2 * a * Math.cos(th) ** 3);
+  const n = a / Math.sqrt(1 - e2 * Math.sin(lat) ** 2);
+  return [Math.atan2(y, x) * 180 / Math.PI, lat * 180 / Math.PI, p / Math.cos(lat) - n];
+}
+const worldOfLV = (e, n, h) => [(e - ORIGIN[0]) / OBJ_X0, (ORIGIN[1] - n) / OBJ_X0, h / OBJ_X0];
+function ecefToWorld(x, y, z) {
+  const g = ecefToGeo(x, y, z), p = P2056.forward([g[0], g[1]]);
+  return worldOfLV(p[0], p[1], g[2]);
+}
+/* the affine mapping ECEF → world square at the ECEF point c (columns: the change per meter along X, Y, Z) */
+function ecefFrame(c) {
+  const w0 = ecefToWorld(c[0], c[1], c[2]), d = 10, col = [0, 1, 2].map(i => {
+    const q = c.slice(); q[i] += d;
+    const w = ecefToWorld(q[0], q[1], q[2]);
+    return [0, 1, 2].map(k => (w[k] - w0[k]) / d);
+  });
+  return new THREE.Matrix4().set(col[0][0], col[1][0], col[2][0], w0[0], col[0][1], col[1][1], col[2][1], w0[1],
+                                 col[0][2], col[1][2], col[2][2], w0[2], 0, 0, 0, 1);
+}
+/* glTF is y-up, 3D Tiles z-up: (x, y, z) → (x, −z, y) */
+const yUpToZUp = () => new THREE.Matrix4().makeRotationX(Math.PI / 2);
+/* a bounding region [w, s, e, n (radians), min h, max h] → box in the world square */
+function regionBox(r) {
+  const D = 180 / Math.PI, xs = [], ys = [];
+  for (let i = 0; i <= 2; i++) for (let j = 0; j <= 2; j++) {
+    const p = P2056.forward([(r[0] + (r[2] - r[0]) * i / 2) * D, (r[1] + (r[3] - r[1]) * j / 2) * D]);
+    xs.push(p[0]); ys.push(p[1]);
+  }
+  const lo = worldOfLV(Math.min(...xs), Math.max(...ys), r[4]), hi = worldOfLV(Math.max(...xs), Math.min(...ys), r[5]);
+  return { min: lo, max: hi };
+}
+const nodeFrom = (j, base) => ({
+  bv: j.boundingVolume, ge: j.geometricError, refine: j.refine,
+  uri: j.content && (j.content.uri || j.content.url) ? new URL(j.content.uri || j.content.url, base).href : null,
+  children: (j.children || []).map(c => nodeFrom(c, base)), state: 0, obj: null, used: 0
+});
+
+/* one tileset: traversal, requests, cache */
+class TileSet3D {
+  constructor(key) {
+    this.key = key; this.def = OBJ3D[key]; this.root = null; this.loaded = new Set(); this.queue = new Map();
+    this.active = 0; this.group = new THREE.Group(); this.group.matrixAutoUpdate = false;
+    fetch(this.def.url).then(r => r.json()).then(j => { this.root = nodeFrom(j.root, this.def.url); map.triggerRepaint(); })
+      .catch(e => { console.warn(key, e); setStatus(t("status.obj3dFailed", "Could not be loaded: {{name}}", { name: obj3dName(this.key) })); });
+  }
+  box(n) {
+    if (!n.box) {
+      const r = n.bv.region;
+      n.box = r ? regionBox(r) : { min: [0, 0, -1], max: [1, 1, 1] };       // only regions occur in these tilesets
+    }
+    return n.box;
+  }
+  /* visit the nodes in view: content to draw, children while the screen-space error is too large */
+  traverse(n, v, frame) {
+    const b = this.box(n), ex = v.exag;                       // heights scaled as the terrain
+    v.b3.min.set(b.min[0], b.min[1], Math.min(b.min[2], b.min[2] * ex)); v.b3.max.set(b.max[0], b.max[1], Math.max(b.max[2], b.max[2] * ex));
+    if (!v.frustum.intersectsBox(v.b3)) return;
+    const dist = Math.max(1, v.b3.distanceToPoint(v.eye) * OBJ_X0);
+    // objects that would be smaller than minPx pixels are not drawn: a building (≈ 12 m) beyond ≈ 3.4 km, a tree
+    // (≈ 6 m) beyond ≈ 1.4 km on a screen 760 px high; the node's box holds nothing nearer, so nothing below it either
+    if (this.def.size * v.sseK / dist < this.def.minPx) return;
+    if (n.uri) {
+      if (n.state === 2) {
+        n.used = frame;
+        if (n.ext) { this.traverse(n.ext, v, frame); return; }
+        if (n.obj) { n.obj.visible = true; v.draw.push(n); }
+      } else if (n.state === 0 || (n.state === 3 && n.tries < 4 && Date.now() > n.retryAt)) this.queue.set(n, dist);
+    }
+    if (n.ge * v.sseK / dist > this.def.sse) n.children.forEach(c => this.traverse(c, v, frame));
+  }
+  update(v, frame) {
+    if (!this.root) return;
+    this.group.children.forEach(o => { o.visible = false; });
+    this.queue.clear();
+    this.traverse(this.root, v, frame);
+    // the nearest requests first, 8 at a time
+    [...this.queue].sort((a, b) => a[1] - b[1]).slice(0, Math.max(0, 8 - this.active)).forEach(([n]) => this.request(n));
+  }
+  async request(n) {
+    n.state = 1; this.active++;
+    try {
+      const r = await fetch(n.uri, { signal: AbortSignal.timeout(30000) });     // a stalled request frees its slot
+      if (!r.ok) throw new Error(r.status + " " + n.uri);
+      if (/\.json(\?|$)/.test(n.uri)) n.ext = nodeFrom((await r.json()).root, n.uri);
+      else {
+        n.obj = await parseTile3D(await r.arrayBuffer(), n.uri);
+        freeArrays(n.obj);
+        n.obj.visible = false;
+        this.group.add(n.obj);
+        this.loaded.add(n);
+        n.id = ++obj3dSeq;                                   // for the key of the shadow map
+        n.used = obj3dLayer ? obj3dLayer.frame : 0;          // new: not the first to be evicted
+      }
+      n.state = 2;
+      if (this.dead && n.obj) { disposeObj(n.obj); n.obj = null; }
+    } catch (e) {
+      console.warn(this.key, e);
+      n.state = 3;                                         // asked again after 5, 10 and 20 s, then given up
+      n.tries = (n.tries || 0) + 1;
+      n.retryAt = Date.now() + 5000 * 2 ** (n.tries - 1);
+    }
+    this.active--;
+    this.evict();
+    map.triggerRepaint();
+  }
+  /* Beyond the cache size, the tiles not drawn for the longest time are dropped; those drawn in the last frame and
+     those just loaded (marked with that frame) stay, so the cache grows when one view needs more tiles. */
+  evict() {
+    if (this.loaded.size <= this.def.cache) return;
+    const old = [...this.loaded].sort((a, b) => a.used - b.used).slice(0, this.loaded.size - this.def.cache);
+    const now = obj3dLayer ? obj3dLayer.frame : -1;
+    old.forEach(n => {
+      if (n.used === now) return;
+      this.group.remove(n.obj);
+      disposeObj(n.obj);
+      n.obj = null; n.state = 0; this.loaded.delete(n);
+    });
+  }
+  dispose() { this.dead = true; this.loaded.forEach(n => disposeObj(n.obj)); this.loaded.clear(); }
+}
+function disposeObj(o) {
+  o.traverse(m => {
+    if (m.isInstancedMesh) { m.dispose(); return; }             // the tree models are shared
+    if (m.geometry) m.geometry.dispose();
+    if (m.material) [].concat(m.material).forEach(x => { if (x.map) x.map.dispose(); x.dispose(); });
+  });
+}
+
+/* Once on the GPU, the vertex and index arrays are released in JavaScript (the bounding spheres are computed before):
+   this halves the memory the page needs for the 3D objects. */
+function freeArrays(o) {
+  const free = function () { this.array = null; };
+  o.traverse(m => {
+    if (!m.isMesh || !m.geometry) return;
+    Object.values(m.geometry.attributes).forEach(a => a.onUpload(free));
+    if (m.geometry.index) m.geometry.index.onUpload(free);
+  });
+}
+/* Tile content: b3dm, i3dm and cmpt (3D Tiles 1.0). The result is an object whose matrix maps it into the world square
+   relative to the map centre (set every frame from o.userData.frame). */
+const td = new TextDecoder();
+const tileJson = (buf, o, len) => len ? JSON.parse(td.decode(new Uint8Array(buf, o, len)).replace(/[\0\s]+$/, "")) : {};
+/* Lambert shading in the sun's light: the PBR materials of the tiles have no metal and no roughness, which looks wet */
+function lambert(m, flat) {
+  const l = new THREE.MeshLambertMaterial({ color: m.color, map: m.map || null, side: THREE.DoubleSide,
+                                            alphaTest: m.map ? Math.max(m.alphaTest, 0.5) : 0, transparent: false,
+                                            vertexColors: m.vertexColors, flatShading: flat });
+  m.dispose();
+  return l;
+}
+/* the swissTLM3D objects come without normals: shaded flat (normals of the faces), with vertex normals for the shadows */
+const lambertAll = root => root.traverse(m => {
+  if (!m.isMesh) return;
+  const flat = !m.geometry.attributes.normal;
+  if (flat) m.geometry.computeVertexNormals();
+  m.material = Array.isArray(m.material) ? m.material.map(x => lambert(x, flat)) : lambert(m.material, flat);
+});
+async function parseTile3D(buf, url) {
+  const dv = new DataView(buf), magic = td.decode(new Uint8Array(buf, 0, 4));
+  if (magic === "cmpt") {
+    const g = new THREE.Group(), n = dv.getUint32(12, true);
+    g.matrixAutoUpdate = false;
+    for (let i = 0, o = 16; i < n; i++) {
+      const len = dv.getUint32(o + 8, true);
+      g.add(await parseTile3D(buf.slice(o, o + len), url));
+      o += len;
+    }
+    return g;
+  }
+  if (magic === "b3dm") {
+    const ftj = dv.getUint32(12, true), ftb = dv.getUint32(16, true), btj = dv.getUint32(20, true), btb = dv.getUint32(24, true);
+    const ft = tileJson(buf, 28, ftj), gltf = await gltfLoader.parseAsync(buf.slice(28 + ftj + ftb + btj + btb), url);
+    lambertAll(gltf.scene);
+    gltf.scene.traverse(m => { m.castShadow = m.receiveShadow = true; });
+    const c = ft.RTC_CENTER || [0, 0, 0], o = new THREE.Group();
+    o.matrixAutoUpdate = false;
+    gltf.scene.applyMatrix4(yUpToZUp());
+    o.add(gltf.scene);
+    o.userData = { frame: ecefFrame(c) };
+    return o;
+  }
+  if (magic === "i3dm") return parseI3dm(buf, dv, url);
+  throw new Error("3D Tiles content " + magic + " is not supported: " + url);
+}
+const treeModels = new Map();             // external glTF models of i3dm tiles (the three tree models), shared
+async function parseI3dm(buf, dv, url) {
+  const ftj = dv.getUint32(12, true), ftb = dv.getUint32(16, true), btj = dv.getUint32(20, true), btb = dv.getUint32(24, true);
+  const fmt = dv.getUint32(28, true), ft = tileJson(buf, 32, ftj), fb = 32 + ftj, n = ft.INSTANCES_LENGTH;
+  const gltfStart = 32 + ftj + ftb + btj + btb;
+  let model;
+  if (fmt === 0) {
+    const uri = new URL(td.decode(new Uint8Array(buf, gltfStart)).replace(/[\0\s]+$/, ""), url).href;
+    if (!treeModels.has(uri)) treeModels.set(uri, gltfLoader.loadAsync(uri).then(g => { lambertAll(g.scene); g.scene.updateMatrixWorld(true); return g.scene; }));
+    model = await treeModels.get(uri);
+  } else {
+    model = (await gltfLoader.parseAsync(buf.slice(gltfStart), url)).scene;
+    lambertAll(model); model.updateMatrixWorld(true);
+  }
+  const f32 = (k, i, len) => k in ft ? new Float32Array(buf.slice(fb + ft[k].byteOffset + 4 * len * i, fb + ft[k].byteOffset + 4 * len * (i + 1))) : null;
+  if (!ft.POSITION) throw new Error("i3dm without POSITION (quantized positions are not supported): " + url);
+  const rtc = ft.RTC_CENTER || [0, 0, 0], pos = [];
+  for (let i = 0; i < n; i++) { const p = f32("POSITION", i, 3); pos.push([p[0] + rtc[0], p[1] + rtc[1], p[2] + rtc[2]]); }
+  const c = [0, 1, 2].map(k => pos.reduce((s, p) => s + p[k], 0) / n);
+  const zup = yUpToZUp(), m = new THREE.Matrix4(), r = new THREE.Matrix4(), s = new THREE.Matrix4();
+  const up = new THREE.Vector3(), right = new THREE.Vector3(), fwd = new THREE.Vector3();
+  const inst = pos.map((p, i) => {
+    const nu = f32("NORMAL_UP", i, 3), nr = f32("NORMAL_RIGHT", i, 3);
+    if (nu && nr) { up.fromArray(nu); right.fromArray(nr); }
+    else {                                                  // east-north-up at the position (EAST_NORTH_UP or nothing)
+      const g = ecefToGeo(p[0], p[1], p[2]), lo = g[0] * Math.PI / 180, la = g[1] * Math.PI / 180;
+      right.set(-Math.sin(lo), Math.cos(lo), 0);
+      up.set(-Math.sin(la) * Math.cos(lo), -Math.sin(la) * Math.sin(lo), Math.cos(la));
+    }
+    fwd.crossVectors(right, up);
+    r.makeBasis(right, up, fwd);
+    const sc = f32("SCALE", i, 1), sn = f32("SCALE_NON_UNIFORM", i, 3);
+    s.makeScale(sn ? sn[0] : sc ? sc[0] : 1, sn ? sn[1] : sc ? sc[0] : 1, sn ? sn[2] : sc ? sc[0] : 1);
+    return new THREE.Matrix4().makeTranslation(p[0] - c[0], p[1] - c[1], p[2] - c[2]).multiply(r).multiply(s).multiply(zup);
+  });
+  const o = new THREE.Group();
+  o.matrixAutoUpdate = false;
+  model.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    const im = new THREE.InstancedMesh(mesh.geometry, mesh.material, n);
+    inst.forEach((q, i) => im.setMatrixAt(i, m.multiplyMatrices(q, mesh.matrixWorld)));
+    im.frustumCulled = false;
+    im.castShadow = im.receiveShadow = true;
+    o.add(im);
+  });
+  o.userData = { frame: ecefFrame(c) };
+  return o;
+}
+
+/* The custom layer: the camera is MapLibre's matrix, shifted to the map centre; the sun lights the objects from where
+   the sun shading has it (section 2b), else from the south-west at 45°. */
+function makeObj3dLayer() {
+  const layer = {
+    id: "obj3d", type: "custom", renderingMode: "3d", frame: 0, sets: {},
+    onAdd(m, gl) {
+      this.renderer = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl, antialias: true });
+      this.renderer.autoClear = false;
+      this.scene = new THREE.Scene();
+      this.camera = new THREE.Camera();
+      this.sun = new THREE.DirectionalLight(0xffffff, 1.6);
+      const sky = new THREE.HemisphereLight(0xdde8ff, 0x8a7f70, 0.9);
+      sky.position.set(0, 0, 1);                                   // up is z in the world square
+      this.scene.add(this.sun, this.sun.target, sky);
+      // shadows: a shadow map of the sun around the map centre; the objects cast and receive them, and a transparent
+      // grid on the terrain (MapLibre draws the terrain, three.js cannot shade it) catches the shadows on the ground
+      this.renderer.shadowMap.type = THREE.PCFShadowMap;
+      this.renderer.shadowMap.autoUpdate = false;
+      this.sun.shadow.mapSize.set(2048, 2048);
+      this.sun.shadow.bias = -0.0004;
+      this.sun.shadow.normalBias = 0.4 / OBJ_X0;
+      this.catcher = new THREE.Mesh(new THREE.BufferGeometry(),
+        new THREE.ShadowMaterial({ opacity: 0.38, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+      Object.assign(this.catcher, { receiveShadow: true, frustumCulled: false, matrixAutoUpdate: false, renderOrder: -1, visible: false });
+      this.scene.add(this.catcher);
+      this.catcherDirty = true;
+      // the heights of the grid again once new tiles of the height model are in (not after every idle: the repaint this
+      // asks for ends in the next one)
+      this.demNew = true;
+      this.onSource = e => { if (demLayer && e.sourceId === demLayer.id && e.tile) this.demNew = true; };
+      this.onIdle = () => { if (this.demNew) { this.demNew = false; this.catcherDirty = true; map.triggerRepaint(); } };
+      m.on("sourcedata", this.onSource);
+      m.on("idle", this.onIdle);
+      this.v = { frustum: new THREE.Frustum(), eye: new THREE.Vector3(), b3: new THREE.Box3(), draw: [], sseK: 1, exag: 1 };
+      this.sunDir = new THREE.Vector3();
+      this.mvp = new THREE.Matrix4(); this.inv = new THREE.Matrix4(); this.rel = new THREE.Matrix4();
+      // the world square has y to the south, a left-handed frame: three.js would take the front faces for back faces
+      // and light them from the wrong side, so it works in a right-handed frame with y to the north (FLIP)
+      this.flip = new THREE.Matrix4().makeScale(1, -1, 1);
+      this.fit = new THREE.Matrix4();                              // FLIP with the vertical scaling of the terrain
+    },
+    sync() {
+      Object.keys(OBJ3D).forEach(k => {
+        if (obj3dWanted.has(k) && !this.sets[k]) { this.sets[k] = new TileSet3D(k); this.scene.add(this.sets[k].group); }
+        if (!obj3dWanted.has(k) && this.sets[k]) { this.scene.remove(this.sets[k].group); this.sets[k].dispose(); delete this.sets[k]; }
+      });
+      map.triggerRepaint();
+    },
+    render(gl, args) {
+      const v = this.v, P = args.defaultProjectionData.mainMatrix;
+      this.mvp.fromArray(P);
+      v.frustum.setFromProjectionMatrix(this.mvp);
+      // the camera position: the point that the matrix maps to clip (0, 0, 1, 0), i.e. column 3 of its inverse
+      const e = this.inv.copy(this.mvp).invert().elements;
+      v.eye.set(e[8] / e[11], e[9] / e[11], e[10] / e[11]);
+      v.sseK = map.getCanvas().clientHeight / (2 * Math.tan(args.fov / 2));
+      v.exag = terrainOn ? t3d.exag : 1;
+      v.draw = [];
+      this.frame++;
+      Object.values(this.sets).forEach(s => s.update(v, this.frame));
+      // Relative to an anchor near the map centre, which moves only when the centre moves by a quarter of the shadow box
+      // (or the box changes its size, or the height of the terrain under it comes in), so the shadow map stays valid while the
+      // camera turns. The box's half side grows with the camera distance (250 m … 2.5 km; a texel of the 2048² shadow map is
+      // then 0.25 … 2.5 m).
+      const ll = map.getCenter(), c = toLV(ll), cw = worldOfLV(c.x, c.y, 0), hc = map.queryTerrainElevation(ll) || 0;
+      const half = clamp(Math.hypot(v.eye.x - cw[0], v.eye.y - cw[1], v.eye.z - hc / OBJ_X0) * OBJ_X0 * 0.9, 250, 2500), A = this.anchor;
+      if (!A || Math.hypot(A.ref[0] - cw[0], A.ref[1] - cw[1]) * OBJ_X0 > A.half / 4 || Math.abs(Math.log(A.half / half)) > 0.25 ||
+          Math.abs(A.hc - hc) > A.half / 10) {
+        this.anchor = { ref: cw, half, hc, c };
+        this.catcherDirty = true;
+      }
+      const ref = this.anchor.ref;
+      this.camera.projectionMatrix.copy(this.mvp).multiply(this.rel.makeTranslation(ref[0], ref[1], ref[2])).multiply(this.flip);
+      this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
+      // the vertical scaling takes the objects as a whole, as the terrain they stand on: they stay on it on every slope (the
+      // reference points of the building and bridge tiles lie at height 0, so a shift of the tile would not do)
+      this.fit.makeScale(1, -1, v.exag);
+      const place = o => {                                  // a composite tile: each inner tile on its own frame
+        if (!o.userData.frame) { o.children.forEach(place); return; }
+        o.matrix.makeTranslation(-ref[0], -ref[1], 0).premultiply(this.fit).multiply(o.userData.frame);
+        o.matrixWorldNeedsUpdate = true;
+      };
+      v.draw.forEach(n => place(n.obj));
+      const s = sunPos(sunDate(), ll.lat, ll.lng), R = Math.PI / 180;
+      const az = (t3d.shade ? s.az : 225) * R, alt = (t3d.shade ? clamp(s.alt, 5, 90) : 45) * R;
+      this.sunUp = !t3d.shade || s.alt > 2;
+      this.sunDir.set(Math.sin(az) * Math.cos(alt), Math.cos(az) * Math.cos(alt), Math.sin(alt));                      // east, north, up
+      this.sun.position.copy(this.sunDir);
+      this.sun.target.position.set(0, 0, 0);
+      this.shadows(v);
+      this.renderer.resetState();
+      this.renderer.setViewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+      this.renderer.render(this.scene, this.camera);
+      const busy = Object.values(this.sets).some(s => s.active || s.queue.size);
+      if (busy) map.triggerRepaint();
+    },
+    /* Shadows: the sun's shadow map over the box around the anchor, drawn again only when the anchor, the sun, the
+       vertical scaling or the tiles drawn change; the catcher grid (81 × 81 points of the terrain height, lifted 1.5 m)
+       is built again with a new anchor and after terrain tiles loaded. */
+    shadows(v) {
+      const on = t3d.objShadow && t3d.shade && this.sunUp && Object.keys(this.sets).length > 0;
+      this.renderer.shadowMap.enabled = on;
+      this.sun.castShadow = on;
+      this.catcher.visible = on;
+      if (!on) { this.shadowKey = null; return; }
+      const A = this.anchor, H = A.half / OBJ_X0, cz = A.hc / OBJ_X0, cam = this.sun.shadow.camera;
+      this.sun.target.position.set(0, 0, cz);
+      this.sun.position.copy(this.sunDir).multiplyScalar(6000 / OBJ_X0).add(this.sun.target.position);
+      if (cam.right !== H) { cam.left = cam.bottom = -H; cam.right = cam.top = H; cam.near = 0; cam.far = 12000 / OBJ_X0; cam.updateProjectionMatrix(); }
+      const g = this.catcher.userData;
+      if (this.catcherDirty || g.exag !== v.exag) {
+        this.catcherDirty = false;
+        const n = 81, pos = new Float32Array(n * n * 3), idx = [];
+        for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+          const dx = (i / (n - 1) * 2 - 1) * A.half, dn = (1 - j / (n - 1) * 2) * A.half, k = 3 * (j * n + i);
+          const h = map.queryTerrainElevation(lv95(A.c.x + dx, A.c.y + dn));
+          pos[k] = dx / OBJ_X0; pos[k + 1] = dn / OBJ_X0; pos[k + 2] = ((h == null ? A.hc : h) + 1.5) / OBJ_X0;
+          if (i && j) { const a = k / 3; idx.push(a - n - 1, a - n, a, a - n - 1, a, a - 1); }
+        }
+        const geo = this.catcher.geometry;
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geo.setIndex(idx);
+        geo.computeVertexNormals();
+        g.exag = v.exag;
+      }
+      const key = [A.ref[0], A.ref[1], A.half, this.sunDir.x, this.sunDir.y, v.exag, v.draw.length,
+                   v.draw.reduce((sum, n) => sum + n.id, 0)].join();
+      if (key !== this.shadowKey) { this.shadowKey = key; this.renderer.shadowMap.needsUpdate = true; }
+    },
+    onRemove(m) {
+      m.off("sourcedata", this.onSource);
+      m.off("idle", this.onIdle);
+      Object.values(this.sets).forEach(s => s.dispose()); this.sets = {};
+      this.catcher.geometry.dispose(); this.renderer.dispose();
+    }
+  };
+  return layer;
+}
+/* switch the 3D objects on or off (key: "buildings", "trees", "tlm"); they are drawn only in 3D */
+function setObj3d(key, on) {
+  if (on) obj3dWanted.add(key); else obj3dWanted.delete(key);
+  basemapCtl.sync();
+  writeUrlSoon();
+  syncObj3d();
+}
+async function syncObj3d() {
+  const want = terrainOn && obj3dWanted.size > 0;
+  if (!want) {
+    if (obj3dLayer && map.getLayer("obj3d")) { map.removeLayer("obj3d"); arrangeLabels(); }
+    obj3dLayer = null;
+    return;
+  }
+  try { await loadThree(); }
+  catch (e) { console.warn("three.js", e); setStatus(t("status.obj3dFailed", "Could not be loaded: {{name}}", { name: "three.js" })); return; }
+  if (!terrainOn || !obj3dWanted.size) return;
+  // above the sun shading; the street and river names below, the lifted point labels above it (arrangeLabels)
+  if (!obj3dLayer) {
+    obj3dLayer = makeObj3dLayer();
+    map.addLayer(obj3dLayer, "z-over");
+    arrangeLabels();
+  }
+  obj3dLayer.sync();
+}
 
 /* ============================================================
    2c. Labels: swisstopo vector tiles in the LV95 grid
@@ -2224,7 +2743,11 @@ function vectorLabels() {                          // the label layers, once the
 const STAC = "https://data.geo.admin.ch/api/stac/v0.9";
 const COLL = "ch.swisstopo.swisseo_s2-sr_v200";
 const COLL_VHI = "ch.swisstopo.swisseo_vhi_v100";
+// up to March 2017 the VHI is a monthly map (30 m), from April 2017 a daily one (10 m)
+const VHI_DAILY = "2017-04";
 const DATA = "https://data.geo.admin.ch/" + COLL + "/";
+// DiscoCH (WSL): a public bucket with a static STAC catalogue (no API) and its COGs
+const DISCOCH = "https://zhc-c.s3.cloud.switch.ch/discoch/", DOI_DISCOCH = "https://doi.org/10.1016/j.jag.2026.105394";
 const SOURCES = {
   s2:  { coll: COLL,     name: "swissEO S2-SR v200", firstYear: 2015 },
   vhi: { coll: COLL_VHI, name: "swissEO VHI v100",   firstYear: 1991 },
@@ -2234,7 +2757,12 @@ const SOURCES = {
   // BETA, not in STAC: two-month cloud-free mosaics (June/July, July/August, August/September), named by their end date
   ndvidiff2: { coll: null, name: "swissEO NDVIdiff v200 BETA", firstYear: 2017, sparse: true,
     note: "two-month mosaics ending 31 July, 31 August and 30 September",
-    items: ["2017-07-31t235959", "2017-08-31t235959", "2017-09-30t235959", "2018-07-31t235959", "2018-08-31t235959", "2018-09-30t235959", "2019-07-31t235959", "2019-08-31t235959", "2019-09-30t235959", "2020-07-31t235959", "2020-08-31t235959", "2020-09-30t235959", "2021-07-31t235959", "2021-08-31t235959", "2021-09-30t235959", "2022-07-31t235959", "2022-08-31t235959", "2022-09-30t235959", "2023-07-31t235959", "2023-08-31t235959", "2023-09-30t235959", "2024-07-31t235959", "2024-08-31t235959", "2024-09-30t235959", "2025-07-31t235959", "2025-08-31t235959", "2025-09-30t235959", "2026-07-31t235959", "2026-08-31t235959", "2026-09-30t235959"] }
+    items: ["2017-07-31t235959", "2017-08-31t235959", "2017-09-30t235959", "2018-07-31t235959", "2018-08-31t235959", "2018-09-30t235959", "2019-07-31t235959", "2019-08-31t235959", "2019-09-30t235959", "2020-07-31t235959", "2020-08-31t235959", "2020-09-30t235959", "2021-07-31t235959", "2021-08-31t235959", "2021-09-30t235959", "2022-07-31t235959", "2022-08-31t235959", "2022-09-30t235959", "2023-07-31t235959", "2023-08-31t235959", "2023-09-30t235959", "2024-07-31t235959", "2024-08-31t235959", "2024-09-30t235959", "2025-07-31t235959", "2025-08-31t235959", "2025-09-30t235959", "2026-07-31t235959", "2026-08-31t235959", "2026-09-30t235959"] },
+  // BETA, from the static STAC catalogue of WSL (stac: the collection.json, whose item links are the dates): a map every
+  // 5 days from June to September; sameYear: a date of a year without maps shows none (and not the nearest one);
+  // complete: finished maps, so the statistics have no masked share, no minimum of valid pixels and no orbits
+  discoch: { coll: null, stac: DISCOCH + "discoch-retro/collection.json", name: "WSL DiscoCH", firstYear: 2026, sparse: true, sameYear: true, complete: true,
+    credit: 'DiscoCH &copy; <a href="' + DOI_DISCOCH + '" target="_blank" rel="noopener">WSL</a>, CC BY 4.0' }
 };
 const NDVIDIFF2_BASE = "https://cms.geo.admin.ch/Topo/umweltbeobachtung/beispiele/NDVIDIFFV2/";
 // NDVIdiff v200_MVC / _Median BETA (ndvidiff22, ndvidiff23): the window lengths in days the user can choose, and the default
@@ -2628,8 +3156,21 @@ const rgbCss = c => "rgb(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + M
 const hx = v => [(v >> 16) & 255, (v >> 8) & 255, v & 255];
 const rampHex = stops => ramp(stops.map(s => [s[0], hx(s[1])]));
 
-/* NDVI: EO Browser ramp, verbatim */
+/* NDVI: from 0 to 1 batlowW of Fabio Crameri's Scientific colour maps (v8, MIT licence; Crameri, F. (2018),
+   Scientific colour maps, Zenodo, doi:10.5281/zenodo.1243862), reversed (white at 0, dark blue at 1) and sampled
+   every 0.05 from its 256-entry table; below 0 the grey of the EO Browser ramp. The green EO Browser ramp
+   saturated above 0.6, so forest looked uniformly dark green (issue #89). */
 const R_NDVI = rampHex([
+  [-0.5, 0x0c0c0c], [-0.2, 0xbfbfbf], [-0.1, 0xdbdbdb],
+  [0, 0xfffefe], [0.05, 0xffefee], [0.1, 0xffdddb], [0.15, 0xfcc6bf], [0.2, 0xf3b49e],
+  [0.25, 0xe7ab84], [0.3, 0xdaa66b], [0.35, 0xcaa152], [0.4, 0xb1993a], [0.45, 0x968f32],
+  [0.5, 0x7e8737], [0.55, 0x687f41], [0.6, 0x53784c], [0.65, 0x3f7056], [0.7, 0x2e695d],
+  [0.75, 0x205f61], [0.8, 0x175462], [0.85, 0x124861], [0.9, 0x0f3c5f], [0.95, 0x0b2d5d],
+  [1, 0x011959]
+]);
+
+/* NDRE and MTVI2: the NDVI ramp of the EO Browser, verbatim (as approved by Agroscope, issue #82) */
+const R_GREEN = rampHex([
   [-0.5, 0x0c0c0c], [-0.2, 0xbfbfbf], [-0.1, 0xdbdbdb], [0, 0xeaeaea],
   [0.025, 0xfff9cc], [0.05, 0xede8b5], [0.075, 0xddd89b], [0.1, 0xccc682],
   [0.125, 0xbcb76b], [0.15, 0xafc160], [0.175, 0xa3cc59], [0.2, 0x91bf51],
@@ -2652,6 +3193,8 @@ const R_INC  = rampHex([[0, 0x14141a], [45, 0x5f5f69], [90, 0xafafb4], [135, 0xe
 const R_NDVIDIFF = rampHex([[-0.3, 0xb71c1c], [-0.225, 0xcd5a48], [-0.15, 0xe49974], [-0.075, 0xfad7a0], [0, 0xf5f5f5],
                             [0.075, 0x80cbc4], [0.15, 0x55a198], [0.225, 0x2b776c], [0.3, 0x004d40]]);
 const R_NDVIZ = rampHex([[-5, 0x7d6608], [-3, 0xd4ac0d], [-1, 0xf7dc6f], [0, 0xf5f5f5], [1, 0x7dcea0], [3, 0x229954], [5, 0x145a32]]);
+/* DiscoCH, probability of leaf discoloration in %: the ramp of the publication (Bloom et al. 2026), as given by WSL */
+const R_DISCOCH = rampHex([[0, 0x0a2f1f], [25, 0x228b22], [50, 0x5eac2a], [75, 0x9acd32], [100, 0xffff00]]);
 const MISSING_RGB = hx(0xb3b6b7);
 /* NDDI palettes of the openEO drought notebook (index: #f2f5ef / #63a3e7 / #b2182b at -1 / 0 / 1;
    difference: blue / white / red) */
@@ -2858,7 +3401,7 @@ const LAYERS = [
 
   /* ---- indices ---- */
   { id:"ndvi", group:"Indices", name:"NDVI", type:"index", source:"s2", bands:["b08","b04"], ramp:R_NDVI,
-    min:-0.5, max:1, lim:[-1, 1], icon:"leaf", sw:"linear-gradient(135deg,#ccc682,#306d1c)", fg:"#f2f7ea",
+    min:-0.5, max:1, lim:[-1, 1], icon:"leaf", sw:"linear-gradient(135deg,#daa66b,#205f61)", fg:"#f7f2ea",
     sub:"Based on a combination of bands (B8 - B4)/(B8 + B4)",
     desc:"Normalised difference vegetation index: greenness and biomass.",
     formula:"NDVI = (ρ(B08) − ρ(B04)) / (ρ(B08) + ρ(B04))", fn:nd },
@@ -2927,14 +3470,14 @@ const LAYERS = [
     sub:"Vegetation Health Index over forest, vs. 1991–2020",
     desc:WMS_META["ch.swisstopo.swisseo_vhi_v100"].abstract,
     formula:"WMS GetMap\nLAYERS=ch.swisstopo.swisseo_vhi_v100\nCRS=EPSG:2056&item=<day>",
-    note:"Rendered by wms.geo.admin.ch. No-data = 110." },
+    note:"Rendered by wms.geo.admin.ch. No-data = 110. Up to March 2017 a monthly map at 30 m, since April 2017 a daily map at 10 m." },
 
   { id:"vhiveg", group:"Vegetation Health Index", name:WMS_META["ch.swisstopo.swisseo_vhi_v100_vegetation"].title, type:"wms", source:"vhi",
     wms:"ch.swisstopo.swisseo_vhi_v100_vegetation", icon:"crop", classes:VHI_CLASSES, sw:VHI_SW, fg:"#1a1206",
     sub:"Vegetation Health Index over all vegetation, vs. 1991–2020",
     desc:WMS_META["ch.swisstopo.swisseo_vhi_v100_vegetation"].abstract,
     formula:"WMS GetMap\nLAYERS=ch.swisstopo.swisseo_vhi_v100_vegetation\nCRS=EPSG:2056&item=<day>",
-    note:"Rendered by wms.geo.admin.ch. No-data = 110." },
+    note:"Rendered by wms.geo.admin.ch. No-data = 110. Up to March 2017 a monthly map at 30 m, since April 2017 a daily map at 10 m." },
 
   /* ---- Copernicus Browser Agriculture / Drought and Floods themes ---- */
   { id:"evi", group:"Indices", name:"EVI", type:"index", source:"s2", bands:["b08","b04","b02"], steps:STEPS_EVI,
@@ -2951,13 +3494,13 @@ const LAYERS = [
 
   /* Issue #52: the red-edge and chlorophyll indices Agroscope recommends for crops, next to NDVI and EVI. B05 is a
      20 m band, read onto the same grid as B08 like every 20 m band. */
-  { id:"ndre", group:"Indices", name:"NDRE", type:"index", source:"s2", bands:["b08","b05"], ramp:R_NDVI,
+  { id:"ndre", group:"Indices", name:"NDRE", type:"index", source:"s2", bands:["b08","b05"], ramp:R_GREEN,
     min:-0.2, max:0.6, lim:[-1, 1], icon:"leaf", sw:"linear-gradient(135deg,#ddd89b,#0f540a)", fg:"#f2f7ea",
     sub:"Normalized Difference Red Edge (B8 - B5)/(B8 + B5)",
     desc:"Red-edge index: chlorophyll and nitrogen status of crops; saturates later than NDVI in dense canopies.",
     formula:"NDRE = (ρ(B08) − ρ(B05)) / (ρ(B08) + ρ(B05))\nB05 (red edge, 705 nm) has 20 m pixels; B08 (NIR, 842 nm) 10 m", fn:nd },
 
-  { id:"mtvi2", group:"Indices", name:"MTVI2", type:"index", source:"s2", bands:["b08","b04","b03"], ramp:R_NDVI,
+  { id:"mtvi2", group:"Indices", name:"MTVI2", type:"index", source:"s2", bands:["b08","b04","b03"], ramp:R_GREEN,
     min:-0.2, max:0.8, lim:[-1, 1], icon:"crop", sw:"linear-gradient(135deg,#fff9cc,#216011)", fg:"#1d2410",
     sub:"Modified Triangular Vegetation Index 2 (B3, B4, B8)",
     desc:"Green leaf area index of crops, little affected by the leaf chlorophyll content.",
@@ -3010,6 +3553,15 @@ const LAYERS = [
     formula:"ndvidiff-forest_10m.tif (int16): ΔNDVI = value / 1000 (−2…2) · 32701 = no data\n" +
       "NDVI = (ρ(B08) − ρ(B04)) / (ρ(B08) + ρ(B04)), ρ = DN × 0.0001 − 0.1, of the first-quartile mosaic of the window\n" +
       "ΔNDVI = NDVI(window) − NDVI(same window one year earlier)" },
+
+  /* ---- DiscoCH (WSL): COGs of a static STAC catalogue, beech-dominated forest ---- */
+  { id:"discoch", group:"Indices", name:"DiscoCH probability of leaf discoloration", type:"cont", source:"discoch", band:"prod",
+    ramp:R_DISCOCH, min:0, max:100, lim:[0, 100], cogScale:1, cogFill:255, unit:"%",
+    cogValid:v => v <= 100, cogUrl:id => DISCOCH + "cogs/discoch-retro/DiscoCH_RETRO_" + id.slice(0, 10) + ".tif",
+    icon:"tree", sw:"linear-gradient(135deg,#0a2f1f,#5eac2a,#ffff00)", fg:"#1a1206",
+    sub:"Beech-dominated forest, every 5 days from June to September (WSL)",
+    desc:"Probability of early leaf discoloration of beech-dominated forest, predicted by the DiscoCH model of WSL, 10 m.",
+    formula:"DiscoCH_RETRO_<date>.tif (uint8): probability in % = value (0…100) · 255 = no data" },
 
   { id:"vhidef", group:"Indices", name:"VHI cumulative deficit", type:"vhiseason", source:"vhi", metric:"def",
     ramp:R_VHIDEF, min:0, max:2500, lim:[0, 6000], unit:"Σ(40 − VHI)", icon:"tree",
@@ -3094,8 +3646,8 @@ const COP_META = {
     cop: "# Agriculture composite\n\nThis composite uses short-wave infrared, near-infrared and blue bands to monitor crop health (a band is a region of the electromagnetic spectrum; a satellite sensor can image Earth in different bands). Both short-wave and near infrared bands are particularly good at highlighting dense vegetation, which appears dark green in the composite. Crops appear in a vibrant green and bare earth appears magenta.\n\n\n\nMore info [here](https://eo.belspo.be/en/colour-composites) and [here.](https://gisgeography.com/sentinel-2-bands-combinations/)" },
   geo: { name: "Geology 12, 8, 2", sub: "Based on bands B12, B8, B2", thumb: "GEOLOGY-18f7c3-3_GEOLOGY-12-8-2.png",
     cop: "# Geology 12, 8, 2 composite\n\nThis composite uses short-wave infrared (SWIR) band 12 to differentiate among different rock types (a band is a region of the electromagnetic spectrum; a satellite sensor can image Earth in different bands). Each rock and mineral type reflects short-wave infrared light differently, making it possible to map out geology by comparing reflected SWIR light. Near infrared (NIR) band 8 highlights vegetation and band 2 detects moisture, both contributing to differentiation of ground materials. The composite is useful for finding geological formations and features (e.g. faults, fractures), lithology (e.g. granite, basalt, etc.) and mining applications.\n\n\n\nMore info [here.](https://www.euspaceimaging.com/wp-content/uploads/2018/06/EUSI-SWIR.pdf)" },
-  ndvi: { name: "NDVI", sub: "Based on a combination of bands (B8 - B4)/(B8 + B4)", thumb: "DEFAULT-THEME-a91f72-3_NDVI.png",
-    cop: "# Normalized Difference Vegetation Index (NDVI)\n\nThe normalized difference vegetation index is a simple, but effective index for quantifying green vegetation. It is a measure of the state of vegetation health based on how plants reflect light at certain wavelengths. The value range of the NDVI is -1 to 1. Negative values of NDVI (values approaching -1) correspond to water. Values close to zero (-0.1to 0.1) generally correspond to barren areas of rock, sand, or snow. Low, positive values represent shrub and grassland (approximately 0.2 to 0.4), while high values indicate temperate and tropical rainforests (values approaching 1).\n\nMore info [here](https://custom-scripts.sentinel-hub.com/sentinel-2/ndvi/)." },
+  ndvi: { name: "NDVI", sub: "Based on a combination of bands (B8 - B4)/(B8 + B4)", thumb: "swisseo-ndvi.png",
+    cop: "# Normalized Difference Vegetation Index (NDVI)\n\nThe normalized difference vegetation index is a simple, but effective index for quantifying green vegetation. It is a measure of the state of vegetation health based on how plants reflect light at certain wavelengths. The value range of the NDVI is -1 to 1. Negative values of NDVI (values approaching -1) correspond to water. Values close to zero (-0.1to 0.1) generally correspond to barren areas of rock, sand, or snow. Low, positive values represent shrub and grassland (approximately 0.2 to 0.4), while high values indicate temperate and tropical rainforests (values approaching 1).\n\nColours: batlowW (reversed) from Fabio Crameri's [Scientific colour maps](https://www.fabiocrameri.ch/colourmaps/).\n\nMore info [here](https://custom-scripts.sentinel-hub.com/sentinel-2/ndvi/)." },
   ndmi: { name: "Moisture index", sub: "Based on a combination of bands (B8A - B11)/(B8A + B11)", thumb: "DEFAULT-THEME-a91f72-5-MOISTURE-INDEX1.png",
     cop: "# Normalized Difference Moisture Index (NDMI)\n\nThe normalized difference moisture Index (NDMI) is used to determine vegetation water content and monitor droughts. The value range of the NDMI is -1 to 1. Negative values of NDMI (values approaching -1) correspond to barren soil. Values around zero (-0.2 to 0.4) generally correspond to water stress. High, positive values represent high canopy without water stress (approximately 0.4 to 1).\n\n\n\nMore info [here.](https://custom-scripts.sentinel-hub.com/sentinel-2/ndmi/)" },
   ndwi: { name: "NDWI", sub: "Based on a combination of bands (B3 - B8)/(B3 + B8)", thumb: "DEFAULT-THEME-a91f72-7-NDWI.png",
@@ -3121,12 +3673,14 @@ const COP_META = {
     cop: "# swissEO NDVIz\n\nThe NDVI anomalies show the current vegetation vitality as observed by satellites, as a z-score relative to the long-term behaviour, for the forest areas of Switzerland at 10 m. Negative values (brown) mean lower vitality than usual, positive values (green) higher. The product is published for the end of July, August and September; the product nearest to the selected date is shown. Grey: missing data.\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-ndviz) and in the [content information](https://www.swisstopo.admin.ch/dam/en/sd-web/mZTj7kABmTrD/swissEO_NDVIz_AdditionalContentInfo.pdf)." },
   ndvidiff2: { thumb: "swisseo-ndvidiff2.png", more: "https://github.com/swisstopo/topo-satromo-v2/blob/dev-20261006/main_functions/test_reprocess_ndvidiff_csde.py",
     cop: "# swissEO NDVIdiff v200 BETA\n\n**Beta version, not an official product.** Year-on-year NDVI change for the forest areas of Switzerland at 10 m, computed from **cloud-free two-month mosaics** of swissEO S2-SR v200 instead of single acquisitions. Three overlapping windows per year: June/July, July/August and August/September, each named after its end date (31 July, 31 August, 30 September); the window nearest to the selected date is shown.\n\n**Mosaic** ([main_cloudfree_mosaic_csde.py](https://github.com/swisstopo/topo-satromo-v2/blob/dev-20261006/main_functions/main_cloudfree_mosaic_csde.py)): for every pixel and band (B02, B03, B04, B08) all observations of the window are used; observations flagged by the cloud mask (1, 2, 3), outside the scene footprint or in terrain shadow (200) are discarded, and the **first quartile** of the remaining values is taken, following the Sentinel-2 quarterly mosaic algorithm of the Copernicus Data Space Ecosystem, more robust to cloud and haze residues than the first cloud-free value or the mean.\n\n**NDVI difference** ([test_reprocess_ndvidiff_csde.py](https://github.com/swisstopo/topo-satromo-v2/blob/dev-20261006/main_functions/test_reprocess_ndvidiff_csde.py)): NDVI = (NIR − Red) / (NIR + Red) from the reflectance of the mosaic (ρ = DN × 0.0001 − 0.1), minus the NDVI of the same window one year earlier; Int16, value / 1000, no data 32701. Negative values (red) mean less vital vegetation than a year ago, positive values (green) more.\n\nThe COGs are published as examples on cms.geo.admin.ch, not in the STAC catalogue." },
+  discoch: { thumb: "swisseo-discoch.png", more: DOI_DISCOCH,
+    cop: "# DiscoCH probability of leaf discoloration\n\n**Beta version, not an official product.** Probability of early leaf discoloration for beech-dominated forests in Switzerland at 10 m, every 5 days from June to September 2026, as predicted by the **DiscoCH** model of WSL (Bloom et al. 2026) from Sentinel-2 time series: from 0 % (dark green) to 100 % (yellow).\n\nPredictions are limited to the modelled European beech distribution (Wüest et al. 2021), areas with a broadleaf proportion above 75 % (Waser et al. 2021), areas with high Sentinel-2 time series continuity and areas with a low likelihood of recent (2025/2026) forest management or disturbance. Everything else has no data.\n\nThe product is retrospective: each date uses all observations of the season within the interpolation kernel, also later ones. The map of the same year nearest to the selected date is shown; a year without maps shows none. Zoomed out, the forest looks wider than it is, because a coarse pixel is drawn when any of its 10 m pixels has a value.\n\n**Credit:** WSL, Swiss Federal Institute for Forest, Snow and Landscape Research, licensed CC BY 4.0. Publication: [doi:10.1016/j.jag.2026.105394](https://doi.org/10.1016/j.jag.2026.105394). Data: [STAC catalogue of WSL](https://browser.moregeo.it/external/zhc-c.s3.cloud.switch.ch/discoch/discoch-retro/collection.json)." },
   nddi: { thumb: "swisseo-nddi.png", cop: "# Normalized Difference Drought Index (NDDI)\n\nThe NDDI (Gu et al. 2007) combines vegetation greenness (NDVI) and vegetation water content (NDWI): NDDI = (NDVI − NDWI) / (NDVI + NDWI). Vegetation under drought stress has less water and less green, which raises the NDDI (red). By default the NDWI is computed from NIR and SWIR (B08, B11), as in the original paper; values are clipped to −1…1.\n\nThe openEO drought notebook uses the Awesome Spectral Indices formula with an NDWI from green and NIR (B03, B08), selectable as *Green*. With it NDVI + NDWI is close to zero over vegetation, and almost every pixel ends up at −1 or +1 (99.8 % in a test over Aarau, independent of the reflectance offset), so the map is saturated.\n\nMore info [here](https://doi.org/10.1029/2006GL029127) and in the [openEO notebook](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb)." },
   nddichg: { thumb: "swisseo-nddichg.png", cop: "# NDDI change vs. previous year\n\nDifference between the NDDI of the selected date and the NDDI one year earlier, as in the openEO drought notebook, which compares a drought year with a baseline year. Positive values (red) mean drier conditions than a year ago, negative values (blue) wetter. The NDWI is computed from NIR and SWIR (Gu et al. 2007) by default; the notebook's green NDWI is selectable but saturates. The reference uses the acquisitions within ±20 days of the same day one year earlier (or of a reference date you choose), clearest first; each pixel takes the first one with clear data. Unlike the notebook, which averages May–July, single dates are compared, so clouds and cloud shadows are masked on both sides by default.\n\nMore info [here](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb)." },
   vhidef: { thumb: "swisseo-vhidef.png", more: "https://waldtrockenheit-dashboard.vercel.app/vhi.html",
-    cop: "# VHI cumulative deficit\n\nThe cumulative forest health deficit of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel** instead of per warning region. For every day from 1 April to the selected day (at most 31 October), the daily swissEO VHI forest map contributes 40 − VHI where the VHI is below 40, the threshold for *stressed*; a VHI of 40 or more adds nothing. A very low VHI therefore raises the sum strongly, and the sum can only grow during the season.\n\nOnly days with a VHI value count. In long periods without satellite images the VHI is missing once its 7-day window has passed, so those days add nothing and the deficit can be underestimated; the pixel inspector and the statistics show the number of days with data. Only pixels inside the VHI forest mask count (non-forest stays transparent). The dashboard rates each region against its 2018 to 2025 climatology; per pixel this would need eight seasons of daily maps, so the colours use a fixed scale here (adjustable).\n\nThe sums are computed in the browser from the daily COGs (about 30 per month), so the first view of a season takes a while; the sums are kept for the session, and stepping forward through the dates (or a timelapse) only reads the days in between.\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
+    cop: "# VHI cumulative deficit\n\nThe cumulative forest health deficit of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel** instead of per warning region. For every day from 1 April to the selected day (at most 31 October), the daily swissEO VHI forest map contributes 40 − VHI where the VHI is below 40, the threshold for *stressed*; a VHI of 40 or more adds nothing. A very low VHI therefore raises the sum strongly, and the sum can only grow during the season.\n\nOnly days with a VHI value count. In long periods without satellite images the VHI is missing once its 7-day window has passed, so those days add nothing and the deficit can be underestimated; the pixel inspector and the statistics show the number of days with data. Daily maps exist from April 2017 (before, the VHI is a monthly map), so the seasons start in 2017. Only pixels inside the VHI forest mask count (non-forest stays transparent). The dashboard rates each region against its 2018 to 2025 climatology; per pixel this would need eight seasons of daily maps, so the colours use a fixed scale here (adjustable).\n\nThe sums are computed in the browser from the daily COGs (about 30 per month), so the first view of a season takes a while; the sums are kept for the session, and stepping forward through the dates (or a timelapse) only reads the days in between.\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
   vhiext: { thumb: "swisseo-vhiext.png", more: "https://waldtrockenheit-dashboard.vercel.app/vhi.html",
-    cop: "# VHI days in extreme stress\n\nThe number of days in extreme stress of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel**: the days from 1 April to the selected day (at most 31 October) on which the daily swissEO VHI forest map is below 10 (*extremely stressed*). As in the dashboard the days are counted in total, not consecutively, because a counter of consecutive days would reset at every short cool or wet spell without the forest actually recovering. Classes as in the dashboard: 0, 1 to 5, 6 to 15, 16 to 30 and more than 30 days.\n\nDays without a VHI value do not count (see *VHI cumulative deficit*).\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
+    cop: "# VHI days in extreme stress\n\nThe number of days in extreme stress of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html), computed **per pixel**: the days from 1 April to the selected day (at most 31 October) on which the daily swissEO VHI forest map is below 10 (*extremely stressed*). As in the dashboard the days are counted in total, not consecutively, because a counter of consecutive days would reset at every short cool or wet spell without the forest actually recovering. Classes as in the dashboard: 0, 1 to 5, 6 to 15, 16 to 30 and more than 30 days.\n\nDays without a VHI value do not count, and the seasons start in 2017 (see *VHI cumulative deficit*).\n\nMore info [here](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi)." },
   fdc: { thumb: "swisseo-fdc.png", more: "https://custom-scripts.sentinel-hub.com/sentinel-2/forest_disturbance_classification/",
     cop: "# Forest Disturbance Classification\n\nA LightGBM classification of forest disturbances by Jonas Viehweger and Martin Puhm (Joanneum Research, EvoLand project), published as a Sentinel Hub custom script. From a single date it assigns every pixel to *bark beetle* (brown), *clear cut* (grey), *salvage logged* (grey too, low confidence), *wildfire* (dark brown) or *windthrow* (blue); *healthy* forest is not drawn. It was trained on samples from Germany, Sweden and Spain (macro F1 0.83), works best on recent, large disturbances and is only valid on forest, so the forest mask is on by default. Expect classification errors and validate the results.\n\n**Input scaling:** the trees split on Sentinel Hub L2A digital numbers in the convention DN = 10000 × reflectance (data before processing baseline 04.00, e.g. the script's 2019 example). swissEO stores DN = (ρ + 0.1) × 10000, so the script receives DN − 1000, clamped at 0. The Copernicus Browser feeds recent scenes without removing the offset (see the README on harmonizeValues), so its result can differ there. The 150 trees are loaded unchanged from the script on first use.\n\nMore info [here](https://custom-scripts.sentinel-hub.com/sentinel-2/forest_disturbance_classification/)." },
   ndvidiff22: { thumb: "swisseo-ndvidiff22.png", more: "https://doi.org/10.1080/01431168608948945",
@@ -3197,16 +3751,15 @@ const HIGHLIGHTS = {
 /* catalog:configs:start */
 const CONFIGS = {
   DEFAULT: { name: "Default", beta: false, groups: [
-    ["Composites", ["true", "nir", "urban", "hon", "swir", "agri", "geo", "barren"]],
-    ["Indices", ["ndvi", "ndwi", "ndmi", "ndsi", "nbr", "aot", "savi", "vhi", "vhiveg", "ndvidiff"]],
-    ["Masks & quality", ["scl", "cloud", "terrain"]]] },
+    ["Composites", ["true", "nir", "hon"]],
+    ["Indices", ["vhiveg", "ndvidiff", "ndviz", "ndvi", "evi", "ndmi", "ndwi", "ndsi", "nbr"]],
+    ["Masks & quality", ["scl", "cloud", "terrain"]],
+    ["BETA", ["swir", "savi", "urban", "geo", "aot", "nddi", "nddichg"]]] },
   AGRICULTURE: { name: "Agriculture", beta: false, veg: "lnf:a.dw.dp.r.o.dk.g.s.h.u.so.v", groups: [
-    ["Layers", ["true", "ndvi", "evi", "ndre", "mtvi2"]]] },
-  DROUGHT: { name: "Drought", beta: false, groups: [
-    ["Layers", ["true", "ndvi", "evi", "ndmi", "mstress", "vhi", "vhiveg", "ndvidiff", "ndvidiff2", "ndvidiff22", "ndvidiff23", "ndviz", "nddi", "nddichg", "analyst"]]] },
-  DROUGHT2026: { name: "Drought 2026", beta: false, highlights: HIGHLIGHTS.drought2026, groups: [] },
+    ["Layers", ["true", "ndvi", "evi", "ndre", "mtvi2", "barren", "agri", "mstress"]]] },
   FOREST: { name: "Forest", beta: false, veg: "forest", groups: [
-    ["Layers", ["true", "ndvi", "evi", "vhi", "vhidef", "vhiext", "ndvidiff", "ndvidiff2", "ndvidiff22", "ndvidiff23", "ndviz", "analyst", "nbr", "ndmi", "fdc"]]] },
+    ["Layers", ["true", "vhi", "ndvidiff", "ndviz", "ndvi", "evi", "ndmi", "nbr", "analyst", "discoch", "vhidef", "vhiext", "ndvidiff2", "ndvidiff22", "ndvidiff23", "fdc"]]] },
+  DROUGHT2026: { name: "Drought 2026", beta: false, section: "Events", highlights: HIGHLIGHTS.drought2026, groups: [] },
 };
 const MASK_DEFAULTS = {
   "agri": { cloud: true, shadow: true, terrain: true },
@@ -3235,6 +3788,8 @@ const MASK_DEFAULTS = {
    highlights only, as Drought 2026, keeps its stories' layer, so links and the pull-down stay in it). */
 const groupLayers = id => CONFIGS[id].groups.flatMap(g => g[1]);
 const cfgLayers = id => [...new Set(groupLayers(id).concat((CONFIGS[id].highlights || []).map(h => h.layer)))];
+/* Configurations that no longer exist; old links that name them open without a warning (Drought, issue #85). */
+const RETIRED_CONFIGS = ["DROUGHT"];
 
 /* Which layers this build offers. The configurations are the only place a layer is offered, and the
    production build is generated without the ones that are not verified yet (tools/build-catalog.py),
@@ -3278,6 +3833,11 @@ function mdLite(text) {
 }
 LAYERS.forEach(r => { if (r.ramp) r.domain = [r.min, r.max]; });
 const MASKABLE = { rgb: 1, index: 1, cont: 1, terrain: 1, fnrgb: 1, diff2: 1, fnclass: 1, wincomp: 1 };
+/* The cloud, shadow, terrain and illumination masks belong to the Sentinel-2 mosaics: products read from their own COGs
+   (NDVIdiff, NDVIz, DiscoCH) are finished maps, so their menu and their links do not have them. */
+const isMaskable = rec => !!MASKABLE[rec.type] && rec.source === "s2";
+/* A complete product of another provider (DiscoCH): its statistics do not speak of masked or valid shares and orbits. */
+const isComplete = rec => !!(SOURCES[rec.source] && SOURCES[rec.source].complete);
 /* The terrain mask (terrainmask_10m: 0–180 solar incidence angle in degrees, 200 shadow, 255 no data) as a test of one
    layer's settings: terrain shadow (200) and, with the illumination mask, an incidence angle at or above the threshold,
    i.e. a slope the sun hardly lights (issue #53). null when neither is on, so the grid is not read. */
@@ -3768,7 +4328,7 @@ function settingsToObj(rec, s) {
   if (rec.type === "wincomp" && s.days !== d.days) o.days = s.days;
   if (rec.type !== "wms" && !rec.ext && (s.cmask === "in" || s.cmask === "out")) o.customMask = s.cmask;
   if (s.opacity !== 100) o.opacity = s.opacity;
-  if (MASKABLE[rec.type]) {
+  if (isMaskable(rec)) {
     if (s.cloud !== d.cloud) o.cloudMask = s.cloud;
     if (s.shadow !== d.shadow) o.shadowMask = s.shadow;
     if (s.terrain !== d.terrain) o.terrainMask = s.terrain;
@@ -3846,8 +4406,18 @@ async function stacAll(coll, from, to) {
   return out;
 }
 
+/* The item ids of a static STAC catalogue (a collection.json on a web server, which cannot be searched): its item links
+   name them, so one request gives all dates. */
+async function staticItems(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("STAC HTTP " + r.status);
+  return ((await r.json()).links || []).filter(l => l.rel === "item")
+    .map(l => String(l.href).split("/").pop().replace(/\.json$/, "")).filter(id => ITEM_RE.test(id)).sort();
+}
+
 const monthCache = new Map();
 function loadMonth(src, ym) {
+  if (SOURCES[src].stac) return productItems(src).then(ids => ids.filter(id => id.startsWith(ym)).map(id => ({ id })));
   if (SOURCES[src].items) return Promise.resolve(SOURCES[src].items.filter(id => id.startsWith(ym)).map(id => ({ id })));
   const key = src + "|" + ym;
   if (!monthCache.has(key)) {
@@ -3955,6 +4525,10 @@ async function datePasses(src, date, cc) {
 
 /* Next/previous date with data that passes the cloud filter (Copernicus ‹ › buttons). */
 async function adjacentDate(src, from, dir, cc) {
+  if (SOURCES[src].stac) {                         // a static catalogue: all dates are known
+    const days = (await productItems(src)).map(id => id.slice(0, 10)).filter(d => dir < 0 ? d < from : d > from && d <= todayStr);
+    return (dir < 0 ? days.pop() : days[0]) || null;
+  }
   let ym = from.slice(0, 7);
   const floor = SOURCES[src].firstYear + "-01";
   for (let i = 0; i < 48; i++) {
@@ -3986,18 +4560,22 @@ const prodReq = {};
 function productItems(src) {
   if (SOURCES[src].items) return Promise.resolve(SOURCES[src].items.slice());
   if (!prodReq[src]) {
-    prodReq[src] = stacAll(SOURCES[src].coll, SOURCES[src].firstYear + "-01-01", todayStr).then(fs => fs.map(f => f.id).sort());
+    prodReq[src] = SOURCES[src].stac ? staticItems(SOURCES[src].stac)
+      : stacAll(SOURCES[src].coll, SOURCES[src].firstYear + "-01-01", todayStr).then(fs => fs.map(f => f.id).sort());
     prodReq[src].catch(() => { delete prodReq[src]; });
   }
   return prodReq[src];
 }
 /* The item ids to draw for a layer on a date: every S2 mosaic of that day that passes the cloud
-   filter (most recent first), the VHI day (nearest if missing) or the nearest NDVIdiff / NDVIz product. */
+   filter (most recent first), the VHI day (nearest if missing) or the nearest NDVIdiff / NDVIz product (DiscoCH: of the
+   same year). */
 async function resolveScenes(rec, date, cc, s) {
   if (rec.source === "ext") return (await extPrepare(rec).catch(() => false)) ? ["ext"] : [];   // WMS / WMTS: no dates
   if (rec.type === "wincomp") return (await windowItems(date, (s || S(rec)).days, cc)).ids;     // every acquisition of the window
   if (SOURCES[rec.source].sparse) {
-    const ids = await productItems(rec.source), d = Date.parse(date + "T12:00:00Z");
+    let ids = await productItems(rec.source);
+    if (SOURCES[rec.source].sameYear) ids = ids.filter(id => id.slice(0, 4) === date.slice(0, 4));
+    const d = Date.parse(date + "T12:00:00Z");
     let best = null, bd = Infinity;
     ids.forEach(id => { const t = Math.abs(Date.parse(id.slice(0, 10) + "T12:00:00Z") - d); if (t < bd) { bd = t; best = id; } });
     return best ? [best] : [];
@@ -4574,7 +5152,8 @@ function seasonItems(endDay) {
   if (to < from) return Promise.resolve([]);
   const key = from + "|" + to;
   if (!seasonItemsReq.has(key)) {
-    const q = stacAll(COLL_VHI, from, to).then(fs => fs.map(f => f.id).sort());
+    // daily maps only: the monthly maps before April 2017 are not days of the season
+    const q = stacAll(COLL_VHI, from, to).then(fs => fs.map(f => f.id).filter(id => id >= VHI_DAILY).sort());
     q.catch(() => seasonItemsReq.delete(key));
     seasonItemsReq.set(key, q);
   }
@@ -4662,12 +5241,12 @@ async function renderTile(cfg, bbox, W, H, signal) {
 
 /* One map layer for a resolved configuration {rec, s, scenes}: the 512 px tiles (the tile size of the COGs) are
    rendered from the COGs, drawn by the WMS (one GetMap per scene, the first scene on top) or by an external service. */
-/* Attribution of a layer, as credits (ATTR_SEP): swisstopo, MeteoSwiss for the swissEO VHI products, the office of a
-   vegetation mask from outside swisstopo; for a WMS / WMTS layer the domain of its service. */
+/* Attribution of a layer, as credits (ATTR_SEP): swisstopo, MeteoSwiss for the swissEO VHI products, the provider of a
+   product from elsewhere (credit in SOURCES), the office of a vegetation mask from outside swisstopo; for a WMS / WMTS layer the domain of its service. */
 function layerAttr(cfg) {
   if (cfg.rec.type === "ext") return escA(hostOf(cfg.rec.ext.u));
   const p = cfg.rec.source === "s2" ? vegParse(cfg.s.veg) : null;
-  return [ATTR].concat(cfg.rec.source === "vhi" ? [ATTR_METEO] : [],
+  return [ATTR].concat(cfg.rec.source === "vhi" ? [ATTR_METEO] : [], SOURCES[cfg.rec.source].credit || [],
     !p ? [] : p.kind === "lnf" ? ['Nutzungsflächen &copy; <a href="https://www.blw.admin.ch" target="_blank" rel="noopener">BLW</a>']
     : p.kind === "lfi" ? ['Forest Type NFI &copy; <a href="https://doi.org/10.16904/1000001.7" target="_blank" rel="noopener">WSL / BAFU</a>']
     : p.kind === "eth" || p.kind === "ethsp" ? [t("mask.ethSpecies", "ETH tree species") + ' &copy; <a href="' + META_ETH + '" target="_blank" rel="noopener">Zhou et al. 2026</a>, CC BY-NC 4.0'] : []).join(ATTR_SEP);
@@ -4697,6 +5276,13 @@ let configId = "DEFAULT";          // the configuration (theme) whose layers are
 let current = null, currentCfg = null;
 let applyToken = 0;
 const expanded = new Set();        // layers whose menu (legend, masks, options) is open; closed on start
+/* The menu of a newly chosen layer keeps the state last set with the chevron (issue #79); before that it opens,
+   except True color's. */
+let menuPref = null;
+function openMenuOnChoose(rec) {
+  if (menuPref === null ? rec.id !== "true" : menuPref) expanded.add(rec.id);
+  else expanded.delete(rec.id);
+}
 let layerOff = false;               // the active layer is hidden: only the background map is shown
 const showCode = new Set();
 const advOpen = new Set();
@@ -4825,6 +5411,16 @@ async function applyLayer() {
   showSceneInfo(rec, scenes);
   const xpOn = () => xp.open && xp.sel;          // the WMS / WMTS panel shows its layer instead
   if (layerOff || xpOn()) { setStatus(""); return; }     // hidden: the date and scene info stay, nothing is drawn
+  if (!scenes.length && SOURCES[rec.source].sameYear) {  // a year without maps: name the period that has some
+    const ids = await productItems(rec.source).catch(() => []);
+    if (tok !== applyToken) return;
+    if (ids.length) {
+      setStatus(t("status.noProduct", "{{name}} has no map for {{year}}: its maps go from {{from}} to {{to}}.", { name: escA(SOURCES[rec.source].name),
+        year: state.date.slice(0, 4), from: fmtDay(ids[0].slice(0, 10)), to: fmtDay(ids[ids.length - 1].slice(0, 10)) }) + " " +
+        t("status.useArrows", "Use ‹ › or the arrow button to jump to a date with data."));
+      return;
+    }
+  }
   if (!scenes.length) {
     setStatus(rec.type === "wincomp" ? t("status.noAcqWindow", "No acquisition in the {{days}} days up to <b>{{date}}</b>.", { days: S(rec).days, date: fmtDay(state.date) }) : rec.source === "vhi"
       ? t("status.noVhi", "No VHI product within ±45 days of {{date}}.", { date: fmtDay(state.date) })
@@ -4868,7 +5464,7 @@ function selectLayer(rec) {
     compare = [];
     currentRec = rec;
     lastLayer[configId] = rec.id;
-    if (rec.id !== "true") expanded.add(rec.id);
+    openMenuOnChoose(rec);
     renderLayerList();
     if (srcChanged) { dateGrey(false); updateCcBadge(); renderCal(); }
     setCompareMode(false, true);
@@ -4884,7 +5480,7 @@ function selectLayer(rec) {
   layerOff = false;
   currentRec = rec;
   lastLayer[configId] = rec.id;
-  if (rec.id !== "true") expanded.add(rec.id);       // choosing a layer opens its menu; True color's stays closed
+  openMenuOnChoose(rec);
   renderLayerList();
   if (srcChanged) { dateGrey(false); updateCcBadge(); renderCal(); }
   applyLayer();
@@ -4938,7 +5534,10 @@ function otherDay(rec, scenes) {
 function updateDateGrey() {
   const src = currentRec.source, d = state.date;
   if (currentRec.type === "wincomp") { dateGrey(false); return; }    // any day ends a window
-  if (currentCfg && currentCfg.rec === currentRec && currentCfg.date === d && otherDay(currentRec, currentCfg.scenes)) { dateGrey(true); return; }
+  if (currentCfg && currentCfg.rec === currentRec && currentCfg.date === d) {
+    if (otherDay(currentRec, currentCfg.scenes)) { dateGrey(true); return; }
+    if (SOURCES[src].sparse) { dateGrey(!currentCfg.scenes.length); return; }
+  }
   const p = monthCache.get(src + "|" + d.slice(0, 7));
   if (!p) return;
   p.then(fs => {
@@ -4981,6 +5580,7 @@ function updateDateInfo(rec, scenes) {
     txt = SOURCES[rec.source].name + " " + fmtDay(day) + (day === state.date ? "" :
       t("dateInfo.nearest", ": the product nearest to {{date}} ({{note}})", { date: fmtDay(state.date),
         note: rec.source === "ndvidiff2" ? t("dateInfo.note2m", "two-month mosaics ending 31 July, 31 August and 30 September")
+            : rec.source === "discoch" ? t("dateInfo.note5d", "a map every 5 days from June to September")
                                          : t("dateInfo.noteMonthly", "published for the end of July, August and September") }));
   } else {
     txt = tn("dateInfo.acquisitions", "{{count}} acquisition", "{{count}} acquisitions", scenes.length) + ": " + scenes.slice().reverse().map(id => {
@@ -5017,6 +5617,20 @@ async function stepDate(dir) {
 }
 $("#dPrev").onclick = () => stepDate(-1);
 $("#dNext").onclick = () => stepDate(1);
+/* The Left and Right keys do the same (issue #80), also when the map has the focus: in the capture phase, so the map
+   does not pan sideways as well (Up and Down still pan it). Text fields, sliders, pull-downs and the windows keep their
+   keys. They work with the menu hidden or on the Info tab too; while a search runs (button disabled) a key, auto-repeats
+   included, is ignored. */
+document.addEventListener("keydown", e => {
+  if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const tg = e.target;
+  if (tg.closest && (tg.closest("input, textarea, select, [contenteditable], .modal") || tg.isContentEditable)) return;
+  const btn = e.key === "ArrowLeft" ? $("#dPrev") : $("#dNext");
+  e.preventDefault();
+  e.stopPropagation();
+  if (btn.disabled) return;
+  stepDate(e.key === "ArrowLeft" ? -1 : 1);
+}, true);
 /* The latest date with data in the view (also used on start when the link has no date). */
 async function gotoLatest() {
   setStatus(t("status.searchLatest", "Searching the latest date with data…"));
@@ -5487,7 +6101,7 @@ function layerBody(rec) {
 
   /* ---- masks ---- */
   if (rec.source === "s2") sec(t("layer.masks", "Masks"));
-  if (MASKABLE[rec.type]) {
+  if (isMaskable(rec)) {
     const tog = (key, label, small, relist) => {
       const l = el("label", "tog");
       l.innerHTML = "<span>" + label + "<small>" + small + "</small></span>";
@@ -5659,7 +6273,7 @@ function layerItem(box, rec) {
       const chev = el("button", "ib");
       chev.title = ex ? t("layerList.hideOptions", "Hide legend and options") : t("layerList.showOptions", "Show legend and options");
       chev.innerHTML = ex ? UI.up : UI.down;
-      chev.onclick = () => { if (ex) expanded.delete(rec.id); else expanded.add(rec.id); renderLayerList(); writeUrlSoon(); };
+      chev.onclick = () => { if (ex) expanded.delete(rec.id); else expanded.add(rec.id); menuPref = !ex; renderLayerList(); writeUrlSoon(); };
       bar.append(add, sp, code, chev);
       w.append(bar);
       if (ex) w.append(layerBody(rec));
@@ -5766,14 +6380,20 @@ $("#dcLayers").onclick = () => showView("layers");
 /* Configuration pull-down, as the themes of the Copernicus Browser: each lists the layers for a task. */
 const lastLayer = {};              // configuration -> last selected layer
 /* A configuration marked beta in the catalogue is only offered on integration; the pull-down says so,
-   because an <option> cannot carry the styled label the layers use. */
+   because an <option> cannot carry the styled label the layers use. A configuration with a section (Events,
+   issue #84) gets a line "----- Events -----" above it that cannot be chosen. */
 function fillCfgSel() {
   const keep = $("#cfgSel").value;
-  $("#cfgSel").replaceChildren(...Object.keys(CONFIGS).map(k => {
-    const o = document.createElement("option");
+  $("#cfgSel").replaceChildren(...Object.keys(CONFIGS).flatMap(k => {
+    const o = document.createElement("option"), sec = CONFIGS[k].section;
     o.value = k;
     o.textContent = t("configurations." + k, CONFIGS[k].name) + (CONFIGS[k].beta ? " (BETA)" : "");
-    return o;
+    if (!sec) return [o];
+    const line = document.createElement("option");
+    line.value = "";
+    line.disabled = true;
+    line.textContent = "----- " + t("sections." + groupSlug(sec), sec) + " -----";
+    return [line, o];
   }));
   if (keep) $("#cfgSel").value = keep;
 }
@@ -6001,8 +6621,8 @@ function renderCompare() {
     th.querySelector(".grip").onmousedown = () => { ci.draggable = true; };
     const m = el("div", "ci-m");
     const tt = el("div", "t");
-    // the product layers already carry the product in their name (swissEO VHI forest, swissEO NDVIdiff …)
-    const nm = el("span", null, rec.name.startsWith("swissEO") || rec.ext ? layerText(rec, "name") : SOURCES[rec.source].name.replace(/ v\d+$/, "") + ": " + layerText(rec, "name"));
+    // the product layers already carry the product in their name (swissEO VHI forest, swissEO NDVIdiff, DiscoCH …)
+    const nm = el("span", null, /^(swissEO|DiscoCH)/.test(rec.name) || rec.ext ? layerText(rec, "name") : SOURCES[rec.source].name.replace(/ v\d+$/, "") + ": " + layerText(rec, "name"));
     nm.insertAdjacentHTML("beforeend", verBadge(rec));
     tt.append(nm);
     const loc = el("button", "ib");
@@ -6062,6 +6682,11 @@ proj4.defs("EPSG:21781", "+proj=somerc +lat_0=46.9524055555556 +lon_0=7.43958333
 
 let aoi = null;              // GeoJSON geometry, Polygon or MultiPolygon, WGS84
 let aoiEditable = false, aoiOptsOpen = false, drawing = null, drawCleanup = null;
+/* Touch input of the drawing tools (tapper, below): the last touch on the map, and whether the hints speak of taps. */
+const TAP_PX = 10, TAP_MS = 600, SYNTH_MS = 800, TAP_NEAR = 24;      // TAP_NEAR: px around a vertex for a finger
+let touchAt = -Infinity;                                            // time of the last touch event on the map
+const fromTouch = () => performance.now() - touchAt < SYNTH_MS;
+const drawByTouch = () => fromTouch() || window.matchMedia("(pointer: coarse)").matches;
 let aoiSrc = null, aoiEnc = null;   // { url } when the area came from a URL (shared as the URL); cached link encoding
 
 Object.assign(UI, {
@@ -6142,6 +6767,7 @@ function setAoi(geom, fit, src) {
   if (aoi && fit) fitLV(aoiBox(0), 40);
   renderAoiTool();
   writeUrlSoon();
+  aoiChangedSoon();
 }
 /* Outline and handles: a white dot per vertex (drag it, right-click removes it) and a lighter one on the middle of each
    side (drag or click it to add a vertex there). */
@@ -6164,6 +6790,7 @@ function onAoiEdit(g) {
   showAoi(aoi);
   renderAoiTool();
   writeUrlSoon();
+  aoiChangedSoon();
 }
 /* Self-intersection test: an edit that makes a ring cross itself is undone. */
 function segsCross(a, b, c, d) {
@@ -6229,10 +6856,12 @@ function renderAoiTool() {
   $("#aoiRect").classList.toggle("on", drawing === "rect");
   $("#aoiPoly").classList.toggle("on", drawing === "poly");
   $$(".aoi-only").forEach(e => { e.hidden = !has; });
-  const hint = $("#drawHint");
+  const hint = $("#drawHint"), touch = drawByTouch();
   hint.hidden = !drawing;
-  hint.textContent = drawing === "rect" ? t("aoi.drawRect", "Click two opposite corners. Esc cancels.")
-    : drawing === "poly" ? t("aoi.drawPoly", "Click to add vertices; double-click or click the first vertex to finish. Esc cancels.") : "";
+  hint.textContent = drawing === "rect" ? (touch ? t("aoi.drawRectTouch", "Tap two opposite corners. Tap the tool again to cancel.")
+      : t("aoi.drawRect", "Click two opposite corners. Esc cancels."))
+    : drawing === "poly" ? (touch ? t("aoi.drawPolyTouch", "Tap to add vertices; tap the first or the last vertex to finish. Tap the tool again to cancel.")
+      : t("aoi.drawPoly", "Click to add vertices; double-click or click the first vertex to finish. Esc cancels.")) : "";
 }
 
 function stopDrawing() {
@@ -6246,6 +6875,26 @@ function stopDrawing() {
 function finishDraw(g) {
   stopDrawing();
   setAoi(aoi ? { type: "MultiPolygon", coordinates: polysOf(aoi).concat(polysOf(g)) } : g, false);
+}
+/* Taps on a touch screen are read from the touch events themselves. iOS turns a tap into a mousemove and a click only
+   when the page does not change on that synthetic mousemove, and the drawing preview does, so on an iPhone the click of
+   a drawing tool could be lost (the pixel inspector, without a preview, kept working). A tap is one finger that lifts
+   within TAP_MS and moved at most TAP_PX; the mouse events a browser sends after a touch are ignored for SYNTH_MS, so
+   a tap counts once everywhere. */
+function tapper(onTap) {
+  let start = null;
+  const stamp = () => { touchAt = performance.now(); };
+  return {
+    touchstart: e => { stamp(); start = e.originalEvent.touches.length === 1 ? { p: e.point, t: touchAt } : null; },
+    touchmove: e => { stamp(); if (start && (e.originalEvent.touches.length !== 1 || e.point.dist(start.p) > TAP_PX)) start = null; },
+    touchend: e => {
+      stamp();
+      const s = start;
+      start = null;
+      if (s && !e.originalEvent.touches.length && touchAt - s.t <= TAP_MS && e.point.dist(s.p) <= TAP_PX) onTap(e);
+    },
+    touchcancel: () => { stamp(); start = null; }
+  };
 }
 /* The map handlers of a drawing tool, removed again (with the shape being drawn) by stopDrawing. */
 function drawWith(handlers) {
@@ -6267,16 +6916,18 @@ function startRect() {
     const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x), y0 = Math.min(a.y, b.y), y1 = Math.max(a.y, b.y);
     return closeRing([lv95(x0, y0), lv95(x0, y1), lv95(x1, y1), lv95(x1, y0)]);
   };
-  const show = p => showDraw([{ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [corners(p0, p)] } }]);
-  drawWith({
-    click: e => {
-      const p = toLV(e.lngLat);
-      if (!p0) { p0 = p; show(p); return; }
-      if (Math.abs(p.x - p0.x) < 1 || Math.abs(p.y - p0.y) < 1) return;
-      finishDraw({ type: "Polygon", coordinates: [corners(p0, p)] });
-    },
-    mousemove: e => { if (p0) show(toLV(e.lngLat)); }
-  });
+  // the first corner as a dot, so that a click or tap visibly counts, and the rectangle to the pointer
+  const show = p => showDraw([ptFeat(lv95(p0.x, p0.y)), { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [corners(p0, p)] } }]);
+  const corner = e => {
+    const p = toLV(e.lngLat);
+    if (!p0) { p0 = p; show(p); return; }
+    if (Math.abs(p.x - p0.x) < 1 || Math.abs(p.y - p0.y) < 1) return;
+    finishDraw({ type: "Polygon", coordinates: [corners(p0, p)] });
+  };
+  drawWith(Object.assign(tapper(corner), {
+    click: e => { if (!fromTouch()) corner(e); },
+    mousemove: e => { if (p0 && !fromTouch()) show(toLV(e.lngLat)); }
+  }));
   renderAoiTool();
 }
 /* Polygons: click to add vertices, finish with a double-click or on the first vertex; a vertex that would make the
@@ -6303,25 +6954,29 @@ function startPoly() {
     if (crosses(pts[n - 1], pts[0], 1, n - 2)) { refuse(); return; }
     finishDraw({ type: "Polygon", coordinates: [closeRing(pts)] });
   };
-  drawWith({
-    click: e => {
-      const c = [e.lngLat.lng, e.lngLat.lat], n = pts.length;
-      if (n >= 3 && near(c, pts[0], 8)) { finish(); return; }
-      if (n && near(c, pts[n - 1], 3)) return;                     // the second click of a double-click
-      if (n >= 2 && crosses(pts[n - 1], c, 0, n - 2)) { refuse(); return; }
-      pts.push(c);
-      renderAoiTool();
-      show();
-    },
-    mousemove: e => { mouse = [e.lngLat.lng, e.lngLat.lat]; show(); },
-    dblclick: e => { e.preventDefault(); finish(); }
-  });
+  // a click or a tap: on the first vertex it finishes, as does a tap on the last one (a finger has no double-click)
+  const vertex = (e, tap) => {
+    const c = [e.lngLat.lng, e.lngLat.lat], n = pts.length;
+    if (n >= 3 && near(c, pts[0], tap ? TAP_NEAR : 8)) { finish(); return; }
+    if (n && near(c, pts[n - 1], tap ? TAP_NEAR : 3)) { if (tap) finish(); return; }   // mouse: the second click of a double-click
+    if (n >= 2 && crosses(pts[n - 1], c, 0, n - 2)) { refuse(); return; }
+    pts.push(c);
+    renderAoiTool();
+    show();
+  };
+  drawWith(Object.assign(tapper(e => { mouse = null; vertex(e, true); }), {
+    click: e => { if (!fromTouch()) vertex(e, false); },
+    mousemove: e => { if (fromTouch()) return; mouse = [e.lngLat.lng, e.lngLat.lat]; show(); },
+    dblclick: e => { e.preventDefault(); if (!fromTouch()) finish(); }
+  }));
   renderAoiTool();
 }
+/* Escape stops drawing; otherwise it closes the window in front (the map stays usable behind the windows, issue #62) */
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (drawing) stopDrawing();
-  $$(".modal.on").forEach(m => closeModal(m));
+  if (drawing) { stopDrawing(); return; }
+  const open = $$(".modal.on");
+  if (open.length) closeModal(open.reduce((a, b) => (+b.style.zIndex || 1500) >= (+a.style.zIndex || 1500) ? b : a));
 });
 
 $("#btnAoi").onclick = () => {
@@ -6350,12 +7005,87 @@ $("#aoiSave").onclick = () => downloadText("swissEO_aoi.geojson", JSON.stringify
   geometry: aoi }, null, 1), "application/geo+json");
 
 /* ---- modals ---- */
-function openModal(id) { $("#" + id).classList.add("on"); }
+let modalZ = 1500;
+const toFront = m => { m.style.zIndex = ++modalZ; };
+function openModal(id) {
+  const m = $("#" + id);
+  toFront(m);
+  m.classList.add("on");
+  if (m.classList.contains("win")) { winMin(m, false); if (m.classList.contains("placed")) winMove(m); }
+}
 function closeModal(m) { m.classList.remove("on"); if (m.onclose) m.onclose(); }
 $$(".modal").forEach(m => {
   m.addEventListener("mousedown", e => { if (e.target === m) closeModal(m); });
   m.querySelectorAll("[data-close]").forEach(b => { b.onclick = () => closeModal(m); });
 });
+/* Windows (.modal.win: statistics, spectral explorer, download, timelapse; issue #62): no backdrop, so the map stays
+   usable; the title bar moves the window (mouse, pen or touch), the button next to × or a double click on the title
+   shrinks it to its title bar and back. Minimised, a window keeps working (a time series, an export or a timelapse
+   being built go on); closing stops them as before. The place of a moved window is kept for the session. */
+const winBox = m => m.querySelector(".box");
+function winMove(m, x, y) {                    // left / top in the window layer, so that the title bar stays reachable
+  const b = winBox(m);
+  if (x == null) { x = b.offsetLeft; y = b.offsetTop; }
+  b.style.left = clamp(x, 60 - b.offsetWidth, m.clientWidth - 60) + "px";
+  b.style.top = clamp(y, 0, Math.max(0, m.clientHeight - 36)) + "px";
+}
+function winPlace(m) {                         // from centred to a place of its own, where it is now
+  if (m.classList.contains("placed")) return;
+  const b = winBox(m), x = b.offsetLeft, y = b.offsetTop;
+  m.classList.add("placed");
+  winMove(m, x, y);
+}
+function winMin(m, on) {
+  const b = winBox(m), btn = m.querySelector(".mn");
+  if (on) winPlace(m);                         // shrinks where it is, not back to the centre
+  b.classList.toggle("min", on);
+  btn.innerHTML = on ? UI.restore : UI.minimise;
+  btn.setAttribute("data-i18n", "[title]dialogs.window." + (on ? "restore" : "minimise"));
+  btn.title = on ? t("dialogs.window.restore", "Restore") : t("dialogs.window.minimise", "Minimise");
+  if (on) winMove(m);
+}
+Object.assign(UI, { minimise: svg('<path d="M6 12h12"/>', 2.2), restore: svg('<rect x="6" y="6" width="12" height="12" rx="1.5"/>', 2) });
+$$(".modal.win").forEach(m => {
+  const head = m.querySelector(".mhead"), x = head.querySelector("[data-close]");
+  const btn = tset(el("button", "x mn"), "dialogs.window.minimise", "Minimise", "title");
+  btn.type = "button";
+  btn.innerHTML = UI.minimise;
+  btn.onclick = () => winMin(m, !winBox(m).classList.contains("min"));
+  head.insertBefore(btn, x);
+  winBox(m).addEventListener("pointerdown", () => toFront(m));
+  head.addEventListener("dblclick", e => { if (!e.target.closest("button")) btn.onclick(); });
+  head.addEventListener("pointerdown", e => {
+    if (e.button || e.target.closest("button, input, select, a")) return;
+    e.preventDefault();
+    winPlace(m);
+    const b = winBox(m), dx = e.clientX - b.offsetLeft, dy = e.clientY - b.offsetTop;
+    try { head.setPointerCapture(e.pointerId); } catch (err) { /* synthetic event */ }
+    head.onpointermove = ev => winMove(m, ev.clientX - dx, ev.clientY - dy);
+    head.onpointerup = head.onpointercancel = () => { head.onpointermove = head.onpointerup = head.onpointercancel = null; };
+  });
+});
+window.addEventListener("resize", () => $$(".modal.win.on.placed").forEach(m => winMove(m)));
+/* The map behind the windows can change: the download and the timelapse follow the view and the area of interest; the
+   statistics and the spectral explorer are computed again for a changed area (a time series on request) and close
+   when the area is removed. */
+let aoiWinTimer = null;
+function aoiChangedSoon() {
+  clearTimeout(aoiWinTimer);
+  aoiWinTimer = setTimeout(() => {
+    const on = id => $("#" + id).classList.contains("on");
+    if (!aoi) ["statModal", "specModal"].forEach(id => { if (on(id)) closeModal($("#" + id)); });
+    else {
+      if (on("statModal")) statsAoiChanged();
+      if (on("specModal")) runSpectral();
+    }
+    winViewChanged();
+  }, 300);
+}
+function winViewChanged() {
+  if ($("#expModal").classList.contains("on")) exInfo();
+  if ($("#tlModal").classList.contains("on")) tlAreaInfo();
+}
+map.on("moveend", winViewChanged);
 
 /* ---- import (file, pasted geometry, grid reference, bounding box) ---- */
 const LIBS = {
@@ -6702,13 +7432,15 @@ $("#aoiBbGo").onclick = () => {
 
 /* ---- AOI sampling: rasterise the polygon on a grid and read the COGs over it ---- */
 const VHI_DATA = "https://data.geo.admin.ch/" + COLL_VHI + "/";
-/* VHI COG for AOI extraction: the href of the STAC item's forest-10m / vegetation-10m asset
-   (the documented file name is the fallback). Display stays on the WMS. */
+/* VHI COG for AOI extraction: the href of the STAC item's forest / vegetation asset (the documented file name is the
+   fallback). Display stays on the WMS. Up to March 2017 the VHI is a monthly map at 30 m (items of the 1st of each
+   month, only -30m.tif), from 3 April 2017 a daily map at 10 m (VHI_DAILY, issue #70). */
 const vhiUrl = (id, rec) => {
   const kind = rec.wms.endsWith("_vegetation") ? "vegetation" : "forest";
   const f = featById.get(id), assets = (f && f.assets) || {};
-  for (const k in assets) if (k.endsWith("_" + kind + "-10m.tif") && assets[k].href && assets[k].href.includes("/" + COLL_VHI + "/")) return assets[k].href;
-  return VHI_DATA + id + "/" + COLL_VHI + "_mosaic_" + id + "_" + kind + "-10m.tif";
+  for (const m of ["10m", "30m"]) for (const k in assets)
+    if (k.endsWith("_" + kind + "-" + m + ".tif") && assets[k].href && assets[k].href.includes("/" + COLL_VHI + "/")) return assets[k].href;
+  return VHI_DATA + id + "/" + COLL_VHI + "_mosaic_" + id + "_" + kind + (id < VHI_DAILY ? "-30m.tif" : "-10m.tif");
 };
 /* What the statistics read for a layer: Barren Soil is summarised by its BSI, the two-date layers by
    their index on each date. */
@@ -6897,11 +7629,38 @@ function niceTicks(a, b, n) {
   return { ticks: t, lo: Math.min(a, t[0]), hi: Math.max(b, t[t.length - 1]) };
 }
 const fmtNum = v => fmtLoc(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 3);
+/* Values in percent (DiscoCH, whole numbers from 0 to 100): at most d decimals, no trailing zeros. */
+const isPct = r => r.unit === "%";
+const fmtPct = (v, d) => I18N.fmtNumber(+(+v).toFixed(d), { maximumFractionDigits: d, useGrouping: false });
+/* Ticks of a date axis (ms, UTC) by its span: whole years ("2018"), month starts ("Apr 2017") or days (fmtDay), so
+   that no label is ambiguous (issue #71: the labels used to read 17-04-20). */
+function timeTicks(x0, x1) {
+  const span = (x1 - x0) / DAY, d0 = new Date(x0), d1 = new Date(x1), out = [];
+  if (span > 3 * 365) {
+    const y0 = d0.getUTCFullYear(), y1 = d1.getUTCFullYear(), step = [1, 2, 5, 10, 20, 50].find(s => (y1 - y0 + 1) / s <= 8) || 100;
+    for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) { const v = Date.UTC(y, 0, 1); if (v >= x0 && v <= x1) out.push(v); }
+    if (out.length > 1) return { ticks: out, fmt: v => String(new Date(v).getUTCFullYear()) };
+  } else if (span > 75) {
+    const m0 = d0.getUTCFullYear() * 12 + d0.getUTCMonth(), m1 = d1.getUTCFullYear() * 12 + d1.getUTCMonth();
+    const step = [1, 2, 3, 6, 12].find(s => (m1 - m0 + 1) / s <= 7) || 12;
+    for (let k = Math.ceil(m0 / step) * step; k <= m1; k += step) { const v = Date.UTC(Math.floor(k / 12), k % 12, 1); if (v >= x0 && v <= x1) out.push(v); }
+    if (out.length > 1) return { ticks: out, fmt: v => I18N.fmtDate(new Date(v), { month: "short", year: "numeric" }) };
+  }
+  out.length = 0;
+  const step = Math.max(1, Math.ceil(span / 5));
+  for (let v = Math.ceil(x0 / DAY) * DAY; v <= x1; v += step * DAY) out.push(v);
+  return { ticks: out, fmt: v => fmtDay(isoD(new Date(v))) };
+}
+/* Line chart as SVG. series: [{ name, color, pts: [{ x, y, lo?, hi?, label? }], width?, dot?, band?, gap?, legend? }]:
+   width of the line (1.8), radius of the dots (3; 0 keeps an invisible target for the tooltip), band (the lo / hi band,
+   on when every point has one), gap (a larger step in x breaks the line), legend (false: no entry). o: time (x in ms),
+   xTicks, xFmt, xMid (labels between the ticks), xMin / xMax, xLabel, yLabel, yMin, yMax, yFmt, legend (the entries
+   [{ name, color }] instead of the series), note (a hint below). */
 function lineChart(series, o) {
   const W = 640, H = 250, m = { l: 48, r: 12, t: 10, b: 34 };
   const pts = series.flatMap(s => s.pts);
-  if (!pts.length) return '<div class="hint">' + t("stats.noValues", "No valid values yet.") + "</div>";
-  let x0 = Math.min(...pts.map(p => p.x)), x1 = Math.max(...pts.map(p => p.x));
+  if (!pts.length) return '<div class="hint">' + t("stats.noValues", "No valid values yet.") + "</div>" + (o.note ? '<div class="hint">' + o.note + "</div>" : "");
+  let x0 = o.xMin != null ? o.xMin : Math.min(...pts.map(p => p.x)), x1 = o.xMax != null ? o.xMax : Math.max(...pts.map(p => p.x));
   if (x0 === x1) { x0 -= o.time ? DAY : 1; x1 += o.time ? DAY : 1; }
   const ys = pts.flatMap(p => [p.y, p.lo, p.hi]).filter(v => isFinite(v));
   const yt = niceTicks(o.yMin != null ? o.yMin : Math.min(...ys), o.yMax != null ? o.yMax : Math.max(...ys), 5);
@@ -6910,36 +7669,42 @@ function lineChart(series, o) {
   let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '">';
   yt.ticks.forEach(t => {
     s += '<line class="gr" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/>' +
-         '<text x="' + (m.l - 5) + '" y="' + (Y(t) + 3) + '" text-anchor="end">' + fmtNum(t) + "</text>";
+         '<text x="' + (m.l - 5) + '" y="' + (Y(t) + 3) + '" text-anchor="end">' + (o.yFmt || fmtNum)(t) + "</text>";
   });
-  const xt = o.xTicks || Array.from({ length: 6 }, (_, i) => x0 + (x1 - x0) * i / 5);
-  xt.forEach(t => {
+  const tt = o.time ? (o.xTicks ? { ticks: o.xTicks, fmt: v => fmtDay(isoD(new Date(v))) } : timeTicks(x0, x1)) : null;
+  const xt = tt ? tt.ticks : o.xTicks || Array.from({ length: 6 }, (_, i) => x0 + (x1 - x0) * i / 5), xf = tt ? tt.fmt : o.xFmt || fmtNum;
+  xt.forEach((t, i) => {
+    const lx = o.xMid ? (t + (i + 1 < xt.length ? xt[i + 1] : x1)) / 2 : t;
     s += '<line class="ax" x1="' + X(t) + '" x2="' + X(t) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b + 4) + '"/>' +
-         '<text x="' + X(t) + '" y="' + (H - m.b + 15) + '" text-anchor="middle">' +
-         (o.time ? isoD(new Date(t)).slice(2) : (o.xFmt ? o.xFmt(t) : fmtNum(t))) + "</text>";
+         '<text x="' + X(lx) + '" y="' + (H - m.b + 15) + '" text-anchor="middle">' + xf(t) + "</text>";
   });
   s += '<line class="ax" x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>' +
        '<line class="ax" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b) + '"/>';
   if (o.xLabel) s += '<text x="' + (W - m.r) + '" y="' + (H - 3) + '" text-anchor="end">' + o.xLabel + "</text>";
   if (o.yLabel) s += '<text x="12" y="' + (m.t + 2) + '" transform="rotate(-90 12 ' + (m.t + 2) + ')" text-anchor="end">' + o.yLabel + "</text>";
+  const xy = q => X(q.x).toFixed(1) + "," + Y(q.y).toFixed(1);
   series.forEach(se => {
-    const p = se.pts.slice().sort((a, b) => a.x - b.x);
-    if (p.length && p.every(q => isFinite(q.lo) && isFinite(q.hi))) {
+    const p = se.pts.slice().sort((a, b) => a.x - b.x), parts = [];
+    p.forEach((q, i) => { if (!i || (se.gap && q.x - p[i - 1].x > se.gap)) parts.push([]); parts[parts.length - 1].push(q); });
+    if (se.band !== false && p.length && p.every(q => isFinite(q.lo) && isFinite(q.hi))) parts.forEach(g => {
       s += '<path fill="' + se.color + '" fill-opacity=".14" stroke="none" d="M' +
-        p.map(q => X(q.x).toFixed(1) + "," + Y(q.hi).toFixed(1)).join("L") + "L" +
-        p.slice().reverse().map(q => X(q.x).toFixed(1) + "," + Y(q.lo).toFixed(1)).join("L") + 'Z"/>';
-    }
-    s += '<path fill="none" stroke="' + se.color + '" stroke-width="1.8" d="M' +
-      p.map(q => X(q.x).toFixed(1) + "," + Y(q.y).toFixed(1)).join("L") + '"/>';
+        g.map(q => X(q.x).toFixed(1) + "," + Y(q.hi).toFixed(1)).join("L") + "L" +
+        g.slice().reverse().map(q => X(q.x).toFixed(1) + "," + Y(q.lo).toFixed(1)).join("L") + 'Z"/>';
+    });
+    const w = se.width || 1.8, r = se.dot != null ? se.dot : 3;
+    if (p.length) s += '<path fill="none" stroke="' + se.color + '" stroke-width="' + w + '" stroke-linejoin="round" d="' +
+      parts.map(g => "M" + g.map(xy).join("L")).join("") + '"/>';
+    // a point on its own has no line: without dots it gets a small one
+    if (!r) parts.forEach(g => { if (g.length === 1) s += '<circle cx="' + X(g[0].x).toFixed(1) + '" cy="' + Y(g[0].y).toFixed(1) + '" r="' + (w + 1) + '" fill="' + se.color + '"/>'; });
     p.forEach(q => {
-      s += '<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="3" fill="' + se.color + '"><title>' +
-           (q.label || "") + "</title></circle>";
+      s += '<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="' + (r || 3) + '" fill="' + se.color + '"' +
+           (r ? "" : ' fill-opacity="0"') + "><title>" + (q.label || "") + "</title></circle>";
     });
   });
   s += "</svg>";
-  if (series.length > 1 || series[0].name) {
-    s += '<div class="legend-row">' + series.map(se => '<span><i style="background:' + se.color + '"></i>' + se.name + "</span>").join("") + "</div>";
-  }
+  const leg = o.legend || series.filter(se => se.name && se.legend !== false);
+  if (leg.length) s += '<div class="legend-row">' + leg.map(se => '<span><i style="background:' + se.color + '"></i>' + se.name + "</span>").join("") + "</div>";
+  if (o.note) s += '<div class="hint" style="margin-top:4px">' + o.note + "</div>";
   return s;
 }
 /* Cell counts of nb equal classes from lo to hi (values outside go to the first or last class): from the sorted values,
@@ -6957,7 +7722,10 @@ const fineBins = (hist, lo0, k1) => (lo, hi, nb) => {
 function histChart(sorted, lo, hi, colorOf, xLabel) {
   return histBars(sortedBins(sorted)(lo, hi, 40), lo, hi, colorOf, xLabel);
 }
-function histBars(bins, lo, hi, colorOf, xLabel) {
+/* Number of classes: 40, for whole percents as many as give every class the same number of values (0–100: 50 of 2 %). */
+const histN = (r, lo, hi) => isPct(r) ? Math.max(1, Math.round((hi - lo) / Math.max(1, Math.ceil((hi - lo) / 50)))) : 40;
+function histBars(bins, lo, hi, colorOf, xLabel, fmt) {
+  fmt = fmt || fmtNum;
   const NB = bins.length, W = 640, H = 170, m = { l: 48, r: 12, t: 8, b: 30 }, w = (hi - lo) / NB || 1;
   const mx = Math.max(...bins) || 1, bw = (W - m.l - m.r) / NB;
   let s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '">';
@@ -6965,12 +7733,12 @@ function histBars(bins, lo, hi, colorOf, xLabel) {
     const h = c / mx * (H - m.t - m.b), v = lo + (i + 0.5) * w, col = colorOf ? colorOf(v) : "#003F6B";
     s += '<rect x="' + (m.l + i * bw + 0.5).toFixed(1) + '" y="' + (H - m.b - h).toFixed(1) + '" width="' + (bw - 1).toFixed(1) +
          '" height="' + h.toFixed(1) + '" fill="' + col + '" stroke="rgba(0,0,0,.25)" stroke-width=".5"><title>' +
-         fmtNum(lo + i * w) + " – " + fmtNum(lo + (i + 1) * w) + ": " + c + " px</title></rect>";
+         fmt(lo + i * w) + " – " + fmt(lo + (i + 1) * w) + ": " + c + " px</title></rect>";
   });
   s += '<line class="ax" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + (H - m.b) + '" y2="' + (H - m.b) + '"/>';
   for (let i = 0; i <= 4; i++) {
     const v = lo + (hi - lo) * i / 4, x = m.l + (W - m.l - m.r) * i / 4;
-    s += '<text x="' + x + '" y="' + (H - m.b + 14) + '" text-anchor="middle">' + fmtNum(v) + "</text>";
+    s += '<text x="' + x + '" y="' + (H - m.b + 14) + '" text-anchor="middle">' + fmt(v) + "</text>";
   }
   s += '<text x="' + (W - m.r) + '" y="' + (H - 2) + '" text-anchor="end">' + xLabel + "</text>" +
        '<text x="' + (m.l - 5) + '" y="' + (m.t + 8) + '" text-anchor="end">' + mx + "</text></svg>";
@@ -7008,6 +7776,7 @@ function openStats() {
   $("#stDate").textContent = fmtDay(state.date);
   const noTs = r.type === "class" || r.type === "fnclass" || rec.type === "diff2" || rec.type === "wincomp" || rec.type === "vhiseason";
   $("#stTsCtl").hidden = noTs;
+  $("#stMinValid").closest("label").hidden = isComplete(r);          // the share of pixels with a value is the same on every date
   $("#stProg").textContent = r.type === "class" || r.type === "fnclass" ? t("stats.noTsClass", "Time series are not available for categorical layers.") :
     rec.type === "diff2" ? t("stats.noTsDiff", "Time series are not available for the two-date layers. Use the index itself (NDVI, NDDI) for a time series.") :
     rec.type === "wincomp" ? t("stats.noTsWindow", "Time series are not available for the window composites. Use NDVI for a time series.") :
@@ -7016,6 +7785,8 @@ function openStats() {
   $("#stTo").value = state.date;
   $("#stFrom").value = SOURCES[r.source].sparse ? SOURCES[r.source].firstYear + "-01-01" : addDays(state.date, r.source === "vhi" ? -60 : -120);
   stSeries = [];
+  stRange = null;
+  showModeRow();
   stRes = "coarse";
   openModal("statModal");
   runCurrentStats();
@@ -7028,6 +7799,7 @@ $("#stCloud").onchange = $("#stScl").onchange = $("#stTerr").onchange = $("#stIl
 /* Statistics of the selected date over the area of interest: on the coarse grid (fast) or at 10 m when "Full resolution"
    is chosen in the box below the info line (issue #11); the result comes with a CSV download. */
 let stRes = "coarse", stCurAbort = null;
+let stDay = null;                // the day of the data, when the layer shows another one than the selected date (otherDay)
 async function runCurrentStats() {
   const rec = stRec, r = statRec(rec), box = $("#stCur");
   if (stCurAbort) stCurAbort.abort();                 // settings changed: a running computation is outdated
@@ -7044,6 +7816,8 @@ async function runCurrentStats() {
   try {
     const scenes = await scenesFor(rec, state.date, state.cc);
     if (signal.aborted) return;
+    stDay = otherDay(rec, scenes);
+    $("#stDate").textContent = stDay ? t("stats.dataDay", "{{day}} (data nearest to {{date}})", { day: fmtDay(stDay), date: fmtDay(state.date) }) : fmtDay(state.date);
     if (!scenes.length) { box.innerHTML = '<div class="hint">' + t("stats.noAcq", "No acquisition on {{date}}.", { date: fmtDay(state.date) }) + "</div>"; return; }
     const opt = { maskClouds: $("#stCloud").checked, maskScl: $("#stScl").checked, maskTerrain: $("#stTerr").checked,
                   maskIllum: $("#stIllum").checked ? S(rec).illumThr : null, veg: stVeg,
@@ -7064,7 +7838,7 @@ async function runCurrentStats() {
     if (out.csv) {
       const dl = el("button", "btn sec sm", t("stats.downloadCsv", "Download CSV"));
       dl.style.marginTop = "6px";
-      dl.onclick = () => downloadText("swissEO_" + rec.id + "_aoi_statistics_" + (ten ? 10 : grid.res) + "m_" + state.date + ".csv",
+      dl.onclick = () => downloadText("swissEO_" + rec.id + "_aoi_statistics_" + (ten ? 10 : grid.res) + "m_" + (stDay || state.date) + ".csv",
                                       out.csv.map(csvLine).join("\n") + "\n", "text/csv");
       box.append(dl);
     }
@@ -7109,19 +7883,21 @@ function curStatsHtml(rec, r, res) {
     }).join("") || '<div class="hint">' + t("stats.noData", "No data in the area of interest.") + "</div>";
   }
   const st = res.bands;
-  if (!st[0]) return '<div class="hint">' + t("stats.noValid", "No valid pixels (all masked or outside the swath).") + "</div>";
+  if (!st[0]) return '<div class="hint">' + (isComplete(r) ? t("stats.noValue", "No pixel with a value in the area of interest.")
+    : t("stats.noValid", "No valid pixels (all masked or outside the swath).")) + "</div>";
   if (r.type === "rgb") return '<div class="stgrid">' +
     [t("layer.red", "Red"), t("layer.green", "Green"), t("layer.blue", "Blue")].map((c, i) => c + " " + r.bands[i].toUpperCase())
     .map((n, i) => "<div>" + t("stats.meanRho", "{{band}} mean ρ", { band: n }) + "<b>" + fmtLoc(st[i].mean, 4) + "</b>σ " + fmtLoc(st[i].sd, 4) + "</div>").join("") +
     "<div>" + t("stats.validPixels", "Valid pixels") + "<b>" + pct(st[0].n) + "</b>" + t("stats.maskedLower", "masked") + " " + pct(res.masked) + "</div></div>";
-  const s0 = st[0], [lo, hi, col] = histStyle(rec, r, s0);
+  const s0 = st[0], [lo, hi, col] = histStyle(rec, r, s0), p = isPct(r);
+  const num = p ? v => fmtPct(v, 2) + " %" : fmtNum, val = p ? v => fmtPct(v, 1) + " %" : fmtNum;      // means · values
   return '<div class="stgrid">' +
-    "<div>" + t("stats.mean", "Mean") + "<b>" + fmtNum(s0.mean) + "</b></div><div>" + t("stats.sd", "Std. dev.") + "<b>" + fmtNum(s0.sd) + "</b></div>" +
-    "<div>" + t("stats.median", "Median") + "<b>" + fmtNum(s0.median) + "</b></div><div>" + t("stats.validPixels", "Valid pixels") + "<b>" + pct(s0.n) + "</b></div>" +
-    "<div>" + t("stats.min", "Min") + "<b>" + fmtNum(s0.min) + "</b></div><div>" + t("stats.max", "Max") + "<b>" + fmtNum(s0.max) + "</b></div>" +
-    "<div>P10 / P90<b>" + fmtNum(s0.p10) + " / " + fmtNum(s0.p90) + "</b></div>" +
-    "<div>" + (r.type === "terrain" ? t("stats.shadow", "Shadow") : t("stats.masked", "Masked")) + "<b>" + pct(r.type === "terrain" ? res.shadow : res.masked) + "</b></div></div>" +
-    histBars(res.bins(lo, hi, 40), lo, hi, col, unitOf(r) + (r.ramp ? " " + t("stats.legendRange", "(legend range)") : ""));
+    "<div>" + t("stats.mean", "Mean") + "<b>" + num(s0.mean) + "</b></div><div>" + t("stats.sd", "Std. dev.") + "<b>" + num(s0.sd) + "</b></div>" +
+    "<div>" + t("stats.median", "Median") + "<b>" + val(s0.median) + "</b></div><div>" + t("stats.validPixels", "Valid pixels") + "<b>" + pct(s0.n) + "</b></div>" +
+    "<div>" + t("stats.min", "Min") + "<b>" + val(s0.min) + "</b></div><div>" + t("stats.max", "Max") + "<b>" + val(s0.max) + "</b></div>" +
+    "<div>P10 / P90<b>" + val(s0.p10) + " / " + val(s0.p90) + "</b></div>" +
+    (isComplete(r) ? "" : "<div>" + (r.type === "terrain" ? t("stats.shadow", "Shadow") : t("stats.masked", "Masked")) + "<b>" + pct(r.type === "terrain" ? res.shadow : res.masked) + "</b></div>") + "</div>" +
+    histBars(res.bins(lo, hi, histN(r, lo, hi)), lo, hi, col, unitOf(r) + (r.ramp ? " " + t("stats.legendRange", "(legend range)") : ""), p ? fmtTick : null);
 }
 
 /* ---- full resolution: the area of interest at 10 m, in chunks ---- */
@@ -7208,7 +7984,8 @@ function stResBox() {
           : t("stats.full", "<b>Full resolution:</b> the selected date is computed at 10 m, in pieces of 1024 × 1024 cells (about {{cells}} cells; a canton takes several minutes, a time series longer).", { cells }))
     : (ts ? t("stats.largeTs", "<b>Large area:</b> to stay quick, the statistics use a coarser grid read from the overviews of the data (<b>{{gs}} m</b> for the selected date, <b>{{gt}} m</b> for the time series).", { gs, gt })
           : t("stats.large", "<b>Large area:</b> to stay quick, the statistics use a coarser grid read from the overviews of the data (<b>{{gs}} m</b> for the selected date).", { gs })) + " " +
-      t("stats.largeMix", "A cell mixes what lies in it (for example forest and field) and the masks are applied at that size") +
+      (isComplete(stRec) ? t("stats.largeMixOnly", "A cell mixes what lies in it (for example forest and field)")
+        : t("stats.largeMix", "A cell mixes what lies in it (for example forest and field) and the masks are applied at that size")) +
       (stRec.modal ? t("stats.largeEdge", "; the 3 × 3 edge filter covers {{m}} m instead of 30 m", { m: 3 * gs }) : "") + ". " +
       t("stats.largeDiffer", "The values can differ from a 10 m analysis.");
   const seg = el("div", "seg");
@@ -7229,7 +8006,7 @@ function stResBox() {
   b.append(row);
 }
 const csvLine = a => a.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(",");
-const csvHead = (rec, opt, res) => [["layer", rec.name + " (" + rec.id + ")"], ["date", state.date]].concat(rec.source === "s2" ? [
+const csvHead = (rec, opt, res) => [["layer", rec.name + " (" + rec.id + ")"], ["date", state.date]].concat(stDay ? [["data_date", stDay]] : [], rec.source === "s2" ? [
   ["vegetation_mask", vegOn(opt.veg) ? vegName(opt.veg) : "none"], ["clouds_masked", !!opt.maskClouds],
   ["scl_clouds_masked", !!opt.maskScl], ["terrain_shadow_masked", !!opt.maskTerrain],
   ["low_illumination_masked", opt.maskIllum != null ? "incidence >= " + opt.maskIllum + " deg" : false]] : [],
@@ -7249,7 +8026,7 @@ function statsCsv(rec, r, t, opt, res) {
   rows.push([], ["band", "valid_cells"].concat(keys));
   t.bands.forEach((s, b) => { if (s) rows.push([rgb ? r.bands[b].toUpperCase() : unitOf(r), s.n].concat(keys.map(k => +s[k].toPrecision(6)))); });
   if (t.bands[0] && r.type !== "rgb") {
-    const [lo, hi] = histStyle(rec, r, t.bands[0]), bins = t.bins(lo, hi, 40), w = (hi - lo) / 40;
+    const [lo, hi] = histStyle(rec, r, t.bands[0]), nb = histN(r, lo, hi), bins = t.bins(lo, hi, nb), w = (hi - lo) / nb;
     rows.push([], ["histogram_from", "histogram_to", "cells"]);
     bins.forEach((c, i) => rows.push([+(lo + i * w).toPrecision(6), +(lo + (i + 1) * w).toPrecision(6), c]));
   }
@@ -7507,22 +8284,83 @@ async function seriesDates(rec, from, to) {
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
+/* Display of the time series (issue #71): "cont" on one date axis, or "years", one line per calendar year on a month-day
+   axis. "years" is offered when the range of the run (stRange) spans more than one calendar year, for layers with one
+   value per date; switching only redraws stSeries. */
+let stMode = "cont", stRange = null;
+const yearsOk = r => !!stRange && r.type !== "rgb" && stRange.from.slice(0, 4) < stRange.to.slice(0, 4);
+const showModeRow = () => { $("#stModeRow").hidden = !(stRec && yearsOk(statRec(stRec))); };
+$$("#stMode button").forEach(b => {
+  b.onclick = () => { stMode = b.dataset.v; $$("#stMode button").forEach(c => c.classList.toggle("on", c === b)); drawSeries(); };
+});
+// reference year, min year, max year (orange and green stay apart for colour-blind readers), other years
+const YEAR_COL = { ref: "#003F6B", min: "#d9480f", max: "#0b8a5f", other: "#c4c4c4" }, YEAR_GAP = 31;
+/* x of a date in the "years" display: its day in a leap year, so that 29 February lies between 28 February and 1 March */
+const DOY0 = Date.UTC(2000, 0, 1), mdX = iso => (Date.UTC(2000, +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - DOY0) / DAY;
+const MONTH_X = Array.from({ length: 12 }, (_, i) => (Date.UTC(2000, i, 1) - DOY0) / DAY);
+
 function drawSeries() {
   const r = statRec(stRec);
-  const minV = +$("#stMinValid").value;
+  const minV = isComplete(r) ? 0 : +$("#stMinValid").value, p100 = isPct(r);
   const pts = stSeries.filter(p => p.st && p.valid >= minV).sort((a, b) => a.date.localeCompare(b.date));
   const lab = p => fmtDay(p.date) + (p.valid != null ? " · " + t("series.valid", "valid {{pct}} %", { pct: fmtLoc(p.valid, 0) }) : "");
-  let series;
+  const fv = v => p100 ? fmtPct(v, 2) : fmtNum(v);
+  // one date of a single-band layer at x: mean, mean ± σ (within 0–100 for percentages), tooltip
+  const one = (p, x) => ({ x, y: p.st[0].mean,
+    lo: p100 ? Math.max(0, p.st[0].mean - p.st[0].sd) : p.st[0].mean - p.st[0].sd,
+    hi: p100 ? Math.min(100, p.st[0].mean + p.st[0].sd) : p.st[0].mean + p.st[0].sd,
+    label: lab(p) + " · " + t("series.mean", "mean {{mean}} ± {{sd}}", { mean: fv(p.st[0].mean), sd: fv(p.st[0].sd) + (p100 ? " %" : "") }) });
+  const years = stMode === "years" && yearsOk(r);
+  let series, extra = {};
   if (r.type === "rgb") {
     series = [t("layer.red", "Red"), t("layer.green", "Green"), t("layer.blue", "Blue")].map((n, i) => ({ name: n + " (" + r.bands[i].toUpperCase() + ")", color: RGB_COL[i],
       pts: pts.filter(p => p.st[i]).map(p => ({ x: Date.parse(p.date), y: p.st[i].mean, label: lab(p) + " · ρ " + fmtLoc(p.st[i].mean, 4) })) }));
+  } else if (years) {
+    ({ series, extra } = yearSeries(pts, one, fv));
   } else {
-    series = [{ name: "", color: "#003F6B", pts: pts.map(p => ({ x: Date.parse(p.date), y: p.st[0].mean,
-      lo: p.st[0].mean - p.st[0].sd, hi: p.st[0].mean + p.st[0].sd,
-      label: lab(p) + " · " + t("series.mean", "mean {{mean}} ± {{sd}}", { mean: fmtNum(p.st[0].mean), sd: fmtNum(p.st[0].sd) }) })) }];
+    series = [{ name: "", color: "#003F6B", pts: pts.map(p => one(p, Date.parse(p.date))) }];
   }
-  $("#stChart").innerHTML = lineChart(series, { time: true, yLabel: (r.type === "index" && r.unit ? recName(r) : unitOf(r)) + (r.type === "rgb" ? "" : " " + t("series.meanSd", "(mean ± σ)")),
-    yMin: r.source === "vhi" ? 0 : undefined, yMax: r.source === "vhi" ? 100 : undefined });
+  // percentages: from 0 to the highest value of the area; the axis of a complete product names dates that have a map
+  const xs = pts.map(p => Date.parse(p.date)), top = p100 ? Math.max(5, ...series.flatMap(s => s.pts.map(p => p.hi))) : 100;
+  $("#stChart").innerHTML = lineChart(series, Object.assign({ time: !years, yLabel: (r.type === "index" && r.unit ? recName(r) : unitOf(r)) +
+      (r.type === "rgb" ? "" : " " + (years ? t("series.meanOnly", "(mean)") : t("series.meanSd", "(mean ± σ)"))),
+    yMin: r.source === "vhi" || p100 ? 0 : undefined, yMax: r.source === "vhi" || p100 ? top : undefined, yFmt: p100 ? fmtTick : null,
+    xTicks: !years && isComplete(r) && xs.length > 1 ? (xs.length <= 6 ? xs : Array.from({ length: 6 }, (_, i) => xs[Math.round(i * (xs.length - 1) / 5)])) : null }, extra));
+}
+/* The "years" display: the reference year (of the end of the range) thick and on top, the other years thin and grey, and
+   the min and max year in colour; no ± σ band, which the continuous display has. Those two are the years with the lowest and highest mean of their
+   valid dates from 1 January to the month-day of the last date of the reference year (the same period every year), among
+   the years that the range covers from 1 January and that have at least 5 valid dates in that period (fewer when no year
+   has 5, as for the products with three maps a year). A step of more than 31 days breaks a line (the continuous
+   display joins it), and the note says so; a month, so that the monthly maps (VHI before April 2017, NDVIz,
+   NDVIdiff) stay joined. */
+function yearSeries(pts, one, fv) {
+  const ref = stRange.to.slice(0, 4), byYear = new Map();
+  pts.forEach(p => { const y = p.date.slice(0, 4); if (!byYear.has(y)) byYear.set(y, []); byYear.get(y).push(p); });
+  const refPts = byYear.get(ref) || [], cut = (refPts.length ? refPts[refPts.length - 1].date : stRange.to).slice(5);
+  const upTo = ps => { const v = ps.filter(p => p.date.slice(5) <= cut).map(p => p.st[0].mean); return { n: v.length, mean: v.reduce((a, b) => a + b, 0) / v.length }; };
+  const yrs = [...byYear.keys()].filter(y => y !== ref).sort().map(y => Object.assign({ y, full: stRange.from <= y + "-01-01" }, upTo(byYear.get(y))));
+  const most = Math.max(0, ...yrs.map(e => e.n)), need = Math.max(1, Math.min(5, most)), cand = yrs.filter(e => e.full && e.n >= need);
+  const lo = cand.length > 1 ? cand.reduce((a, b) => b.mean < a.mean ? b : a) : null;
+  let hi = cand.length > 1 ? cand.reduce((a, b) => b.mean > a.mean ? b : a) : null;
+  if (hi === lo) hi = null;
+  const line = (y, color, width, o) => Object.assign({ name: "", color, width, dot: 0, band: false, gap: YEAR_GAP,
+    pts: byYear.get(y).map(p => one(p, mdX(p.date))) }, o);
+  const series = yrs.filter(e => e !== lo && e !== hi).map(e => line(e.y, YEAR_COL.other, 1)), legend = [];
+  if (refPts.length) legend.push({ name: ref, color: YEAR_COL.ref });
+  if (lo) { series.push(line(lo.y, YEAR_COL.min, 1.6)); legend.push({ name: t("series.minYear", "Min: {{year}}", { year: lo.y }), color: YEAR_COL.min }); }
+  if (hi) { series.push(line(hi.y, YEAR_COL.max, 1.6)); legend.push({ name: t("series.maxYear", "Max: {{year}}", { year: hi.y }), color: YEAR_COL.max }); }
+  if (yrs.length > (lo ? 1 : 0) + (hi ? 1 : 0)) legend.push({ name: t("series.otherYears", "Other years"), color: YEAR_COL.other });
+  if (refPts.length) series.push(line(ref, YEAR_COL.ref, 2.6, { dot: 2.2 }));
+  const day = I18N.fmtDate(new Date(Date.UTC(2000, +cut.slice(0, 2) - 1, +cut.slice(3, 5))), { day: "numeric", month: "long" });
+  const rule = tn("series.yearsRule", "Min and max: the years with the lowest and highest mean of their valid dates from 1 January to {{day}}, the last date of {{ref}}, among the years that the range covers from 1 January and that have at least {{count}} valid date in that period.",
+    "Min and max: the years with the lowest and highest mean of their valid dates from 1 January to {{day}}, the last date of {{ref}}, among the years that the range covers from 1 January and that have at least {{count}} valid dates in that period.", need, { day, ref });
+  const r0 = refPts.length ? upTo(refPts) : null;
+  const vals = [r0 ? ref + " " + fv(r0.mean) : "", lo ? lo.y + " " + fv(lo.mean) : "", hi ? hi.y + " " + fv(hi.mean) : ""].filter(Boolean).join(", ");
+  const note = escA(rule) + " " + (lo ? t("series.yearsMeans", "Means: {{vals}}.", { vals }) : t("series.yearsNone", "Fewer than two years qualify, so there is no min and max year.")) +
+    " " + t("series.yearsGap", "A line breaks where a year has no valid date for more than 31 days.");
+  return { series, extra: { legend, note, xMin: 0, xMax: 366, xTicks: MONTH_X, xMid: true,
+    xFmt: v => I18N.monthNames("short")[MONTH_X.indexOf(v)] } };
 }
 
 function seriesSummary(total, stopped) {
@@ -7530,6 +8368,9 @@ function seriesSummary(total, stopped) {
   const notCov = stSeries.filter(p => p.covered === 0).length;
   const allMasked = stSeries.filter(p => !p.st && p.covered > 0).length;
   const o = { n: stSeries.length, total, res: stSeriesRes, valid: withValid, masked: allMasked, notCov };
+  if (isComplete(statRec(stRec))) return (stopped ? t("series.summaryProductStopped", "Stopped after {{n}} of {{total}} dates on a {{res}} m grid; hover a point for details.", o)
+      : t("series.summaryProduct", "{{n}} dates on a {{res}} m grid; hover a point for details.", o)) +
+    (stSeriesRes > 10 ? " " + t("series.coarseMix", "A cell of {{res}} m mixes what lies in it: choose Full resolution (10 m) at the top.", o) : "");
   return (stopped ? t("series.summaryStopped", "Stopped after {{n}} of {{total}} dates on a {{res}} m grid: {{valid}} with valid pixels, {{masked}} fully masked, {{notCov}} not reached by that day's orbit.", o)
                   : t("series.summary", "{{n}} dates on a {{res}} m grid: {{valid}} with valid pixels, {{masked}} fully masked, {{notCov}} not reached by that day's orbit.", o)) + " " +
     t("series.summaryHint", "Dates below the minimum share of valid pixels are hidden; hover a point for details.") +
@@ -7545,9 +8386,13 @@ async function runSeries() {
   const from = $("#stFrom").value, to = $("#stTo").value;
   if (!DATE_RE.test(from) || !DATE_RE.test(to) || from > to) { $("#stProg").textContent = t("series.badRange", "Choose a valid date range."); return; }
   stSeries = [];
+  stRange = { from, to };
+  showModeRow();
   $("#stChart").innerHTML = "";
   $("#stProg").textContent = t("status.lookingUp", "Looking up acquisitions…");
-  let total = 0;
+  let total = 0, redraw = null;
+  // a run that was stopped keeps what it has read; one that a new run or a new area replaced leaves the chart alone
+  const stopped = () => { clearTimeout(redraw); if (stAbort === ctrl) { drawSeries(); $("#stProg").textContent = seriesSummary(total, true); } };
   try {
     const dates = await seriesDates(rec, from, to);
     if (ctrl.signal.aborted) return;
@@ -7562,7 +8407,6 @@ async function runSeries() {
     const opt = { maskClouds: $("#stCloud").checked, maskScl: $("#stScl").checked, maskTerrain: $("#stTerr").checked,
                   maskIllum: $("#stIllum").checked ? S(rec).illumThr : null, veg: stVeg,
                   cmask: cmaskOn(S(rec)) ? S(rec).cmask : "off" };
-    let redraw = null;
     await pool(todo, ten ? 2 : 4, async d => {
       if (ctrl.signal.aborted) return;
       let st, tot, masked, covered;
@@ -7574,6 +8418,7 @@ async function runSeries() {
         const res = await sampleAoi(r, d.scenes, grid, opt, ctrl.signal);
         st = res.vals.map(summarize); tot = res.total; masked = res.masked; covered = res.covered;
       }
+      if (stAbort !== ctrl) return;
       stSeries.push({ date: d.date, st: st[0] ? st : null, valid: st[0] ? 100 * st[0].n / tot : 0,
                       masked: 100 * masked / tot, covered: 100 * covered / tot, cloud: d.cloud });
       const withValid = stSeries.filter(p => p.st).length;
@@ -7584,16 +8429,28 @@ async function runSeries() {
       clearTimeout(redraw);
       redraw = setTimeout(drawSeries, 250);
     });
-    if (ctrl.signal.aborted) return;
+    if (ctrl.signal.aborted) { stopped(); return; }
     drawSeries();
     $("#stProg").textContent = seriesSummary(total, false);
   } catch (e) {
-    if (e && e.name === "AbortError") { drawSeries(); $("#stProg").textContent = seriesSummary(total, true); return; }
+    if (e && e.name === "AbortError") { stopped(); return; }
     $("#stProg").textContent = t("series.failed", "Time series failed: {{msg}}", { msg: e.message || e });
   }
 }
 $("#stRun").onclick = runSeries;
 $("#stMinValid").onchange = drawSeries;
+/* The area of interest changed while the statistics are open (the map stays usable behind them): the selected date is
+   computed again; a time series, which can take long, is read again on Compute. */
+function statsAoiChanged() {
+  const ctrl = stAbort;
+  stAbort = null;
+  if (ctrl) ctrl.abort();
+  stSeries = []; stRange = null;
+  showModeRow();
+  $("#stChart").innerHTML = "";
+  runCurrentStats();
+  if (!$("#stTsCtl").hidden) $("#stProg").textContent = t("series.aoiChanged", "The area of interest has changed: press Compute to read the time series again.");
+}
 $("#stStop").onclick = () => { if (stAbort) stAbort.abort(); };
 $("#stCsv").onclick = () => {
   const r = statRec(stRec);
@@ -7611,16 +8468,18 @@ $("#stCsv").onclick = () => {
 };
 
 /* ---- spectral explorer: mean surface reflectance per band over the AOI ---- */
-let spRows = [];
+let spRows = [], spSeq = 0;
 async function runSpectral() {
-  const box = $("#spChart");
+  const box = $("#spChart"), seq = ++spSeq;           // a newer run (a changed area or setting) wins
   box.innerHTML = '<div class="hint">' + t("spectral.reading", "Reading 12 bands over the area of interest…") + "</div>";
   try {
     const scenes = await scenesFor(LAYER.true, state.date, state.cc);
+    if (seq !== spSeq) return;
     if (!scenes.length) { box.innerHTML = '<div class="hint">' + t("spectral.noAcq", "No S2-SR acquisition on {{date}}.", { date: fmtDay(state.date) }) + "</div>"; return; }
     const grid = aoiGrid(200);
     const r = { type: "spectral", source: "s2", bands: SPEC_BANDS.map(b => b[0]) };
     const res = await sampleAoi(r, scenes, grid, { maskClouds: $("#spCloud").checked, maskScl: $("#spScl").checked, veg: spVeg });
+    if (seq !== spSeq) return;
     const st = res.vals.map(summarize);
     spRows = SPEC_BANDS.map((b, i) => ({ band: b[0].toUpperCase(), nm: b[1], st: st[i] })).filter(x => x.st);
     if (!spRows.length) { box.innerHTML = '<div class="hint">' + t("stats.noValid", "No valid pixels (all masked or outside the swath).") + "</div>"; return; }
@@ -7636,7 +8495,7 @@ async function runSpectral() {
       "</th><th>σ</th><th>" + t("spectral.min", "min") + "</th><th>" + t("spectral.max", "max") + "</th></tr>" +
       spRows.map(x => "<tr><td>" + x.band + "</td><td>" + x.nm + "</td><td>" + f4(x.st.mean) + "</td><td>" + f4(x.st.sd) +
         "</td><td>" + f4(x.st.min) + "</td><td>" + f4(x.st.max) + "</td></tr>").join("") + "</table>";
-  } catch (e) { box.innerHTML = '<div class="hint">' + t("stats.failed", "Reading failed: {{msg}}", { msg: escA(e.message || e) }) + "</div>"; }
+  } catch (e) { if (seq === spSeq) box.innerHTML = '<div class="hint">' + t("stats.failed", "Reading failed: {{msg}}", { msg: escA(e.message || e) }) + "</div>"; }
 }
 $("#aoiSpec").onclick = () => {
   if (!aoi) return;
@@ -8439,6 +9298,7 @@ function writeUrl() {
     p.set("3d", "true"); p.set("pitch", +map.getPitch().toFixed(1)); p.set("bearing", +map.getBearing().toFixed(1));
     if (t3d.dem !== T3D_DEFAULT.dem) p.set("terrain", t3d.dem);
     if (t3d.exag !== 1) p.set("exaggeration", t3d.exag);
+    if (obj3dWanted.size) p.set("objects3d", [...obj3dWanted].join(","));
   }
   p.set("center", c.x.toFixed(2) + "," + c.y.toFixed(2));               // LV95 E,N as on map.geo.admin.ch
   if (I18N.lang() !== "en") p.set("lang", I18N.lang());               // a shared link keeps its language
@@ -8488,12 +9348,13 @@ function readUrl() {
   if (isFinite(cc)) state.cc = clamp(Math.round(cc), 0, 100);
   const th = (q.get("themeId") || "").toUpperCase().replace(/-/g, "");
   /* A layer or configuration of the link may be unknown (an old link) or not offered in this build
-     (a beta layer on production). Both fall back to the default view, but say so. */
+     (a beta layer on production). Both fall back to the default view, but say so. A configuration that was
+     dissolved (RETIRED_CONFIGS) falls back without a word: its layer opens in the first configuration with it. */
   const wantL = q.get("layerId") || "", wantT = th;
   const haveL = Object.hasOwn(LAYER, wantL) && isPublished(LAYER[wantL]);
   const haveT = Object.hasOwn(CONFIGS, wantT);
   if (wantL && !haveL) warnUnavailable(() => t("linkbar.layer", "The layer “{{id}}” of this link", { id: wantL }));
-  if (wantT && !haveT) warnUnavailable(() => t("linkbar.configuration", "The configuration “{{id}}” of this link", { id: wantT }));
+  if (wantT && !haveT && !RETIRED_CONFIGS.includes(wantT)) warnUnavailable(() => t("linkbar.configuration", "The configuration “{{id}}” of this link", { id: wantT }));
   if (haveL) currentRec = LAYER[wantL];
   else if (haveT) currentRec = LAYER[cfgLayers(wantT)[0]];
   configId = haveT && cfgLayers(wantT).includes(currentRec.id) ? wantT : configOf(currentRec.id);
@@ -8551,6 +9412,7 @@ function readUrl() {
     const pt = parseFloat(q.get("pitch")), br = parseFloat(q.get("bearing")), ex = parseFloat(q.get("exaggeration"));
     if (q.get("terrain") in DEMS) t3d.dem = q.get("terrain");
     if (ex >= 0.5 && ex <= 3) t3d.exag = ex;
+    (q.get("objects3d") || "").split(",").forEach(k => { if (Object.hasOwn(OBJ3D, k)) obj3dWanted.add(k); });
     setTerrain3D(true, { pitch: isFinite(pt) ? clamp(pt, 0, 75) : 60, bearing: isFinite(br) ? br : 0 }, wantBase || null);
   }
   setLabels(wantLabels === null ? labelsDefault() : wantLabels);
@@ -8579,12 +9441,15 @@ $("#btnLink").onclick = () => copyLink($("#btnLink"));
 async function showSceneInfo(rec, ids) {
   const box = $("#sceneInfo");
   if (!ids.length) { box.textContent = t("scene.none", "No acquisition for {{date}}.", { date: fmtDay(state.date) }); return; }
-  if (rec.source !== "s2") {                     // VHI, NDVIdiff, NDVIz, NDVIdiff v200 BETA
+  if (rec.source !== "s2") {                     // VHI, NDVIdiff, NDVIz, NDVIdiff v200 BETA, DiscoCH
     const src = SOURCES[rec.source], cog = rec.cogUrl ? rec.cogUrl(ids[0]) : null;
     box.innerHTML = '<table class="kv"><tr><td>' + t("scene.product", "Product") + "</td><td>" + (src.coll || src.name) + "</td></tr><tr><td>" + t("scene.item", "Item") + "</td><td>" + escA(ids[0]) +
       "</td></tr>" + (cog ? '<tr><td>COG</td><td style="word-break:break-all"><a target="_blank" href="' + escA(cog) + '">' + escA(cog.split("/").pop()) + "</a></td></tr>" : "") +
       "</table>" + (src.coll ? '<div class="hint"><a target="_blank" href="https://data.geo.admin.ch/browser/index.html#/collections/' +
       src.coll + "/items/" + escA(ids[0]) + '">' + t("scene.stac", "Open in the swisstopo STAC browser") + "</a></div>"
+      : src.stac ? '<div class="hint"><a target="_blank" rel="noopener" href="https://browser.moregeo.it/external/' +
+        src.stac.replace("https://", "").replace("collection.json", escA(ids[0]) + "/" + escA(ids[0]) + ".json") + '">' +
+        t("scene.stacOther", "Open in the STAC browser (catalogue of the provider)") + "</a></div>"
       : '<div class="hint">' + t("scene.notStac", "Not in the STAC catalogue (beta data).") + "</div>");
     return;
   }
@@ -8613,9 +9478,8 @@ async function showSceneInfo(rec, ids) {
 I18N.onChange(() => { if (currentCfg && currentCfg.rec === currentRec) showSceneInfo(currentRec, currentCfg.scenes); });
 
 /* ---- Feedback and issues: every message carries the permalink of the current view ---- */
-/* One address in "to", the other in "cc": a list in "to" needs a separator (comma or semicolon) that not every
-   mail client accepts (issue #1). */
-const FEEDBACK_TO = "david.oesch@swisstopo.ch", FEEDBACK_CC = "joan.sturm@swisstopo.ch";
+/* One team address, no personal ones (issue #81). */
+const FEEDBACK_TO = "geodata@swisstopo.ch";
 const REPO = "https://github.com/swisstopo/topo-swisseobrowser";
 const PUBLIC_URL = "https://swisstopo.github.io/topo-swisseobrowser/";
 /* The link to the current view; a local copy (file, localhost) links to the same view on the public website. */
@@ -8659,7 +9523,7 @@ const FEEDBACK_SUBJ = "Feedback swissEO Browser";
 const feedbackBody = () => "Link to my view: " + viewLink() + "\nOn the map: " + viewSummary() + "\n\nMy feedback:\n";
 function feedbackMail(body) {
   const e = encodeURIComponent;
-  return "mailto:" + FEEDBACK_TO + "?cc=" + FEEDBACK_CC + "&subject=" + e(FEEDBACK_SUBJ) + "&body=" + e(body || feedbackBody());
+  return "mailto:" + FEEDBACK_TO + "?subject=" + e(FEEDBACK_SUBJ) + "&body=" + e(body || feedbackBody());
 }
 function feedbackLinks() {
   const link = viewLink(), sum = viewSummary();
@@ -8703,7 +9567,7 @@ function issueBody(k, link, sum, browser) {
    So the dialog opens as well, with the addresses and the text to copy. */
 $("#btnFeedback").onclick = () => {
   const body = feedbackBody(), href = feedbackMail(body);
-  $("#fbTo").value = FEEDBACK_TO; $("#fbCc").value = FEEDBACK_CC; $("#fbSubj").value = FEEDBACK_SUBJ; $("#fbBody").value = body;
+  $("#fbTo").value = FEEDBACK_TO; $("#fbSubj").value = FEEDBACK_SUBJ; $("#fbBody").value = body;
   $("#fbOpen").href = href;
   openModal("fbModal");
   location.href = href;
@@ -10144,12 +11008,21 @@ $("#tlDl").onclick = async () => {
 };
 
 /* ---- open / close ---- */
-function openTimelapse() {
-  const rec = currentRec, area = tlArea();
-  $("#tlLayer").innerHTML = swatchHtml(rec) + "<span>" + escA(layerText(rec, "name")) + "<br><small style='font-weight:400;color:var(--muted)'>" +
-    escA(SOURCES[rec.source].name) + "</small></span>";
+/* The area line of the timelapse; while the window is open the area follows the view or the area of interest, and a
+   new extent sets the default size and the thumbnails again, as a new social media size does. */
+let tlBoxKey = "";
+function tlAreaInfo(opening) {
+  const area = tlArea(), key = area.bbox.map(v => v.toFixed(0)).join(",");
   $("#tlAreaInfo").textContent = area.aoi ? t("timelapse.areaAoi", "Area: the area of interest ({{area}}).", { area: areaLabel(geomArea(aoi)) })
     : t("timelapse.areaView", "Area: the current map view. To create a timelapse of a custom area, create an AOI first.");
+  if (!opening && key !== tlBoxKey) $("#tlPreset").onchange();
+  tlBoxKey = key;
+}
+function openTimelapse() {
+  const rec = currentRec;
+  $("#tlLayer").innerHTML = swatchHtml(rec) + "<span>" + escA(layerText(rec, "name")) + "<br><small style='font-weight:400;color:var(--muted)'>" +
+    escA(SOURCES[rec.source].name) + "</small></span>";
+  tlAreaInfo(true);
   if (!$("#tlTo").value) { $("#tlTo").value = state.date; $("#tlFrom").value = addDays(state.date, -182); }
   tlPresetShow();
   $("#tlAutoRow").hidden = rec.type !== "rgb" || !!rec.tci;

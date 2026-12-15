@@ -45,7 +45,7 @@
     "td32": "Mappe di sfondo, nomi sulla mappa, Vai al luogo",
     "td33": "swisstopo, map.geo.admin.ch",
     "td4": "swissEO VHI",
-    "td5": "Vegetation Health Index giornaliero per il bosco e tutta la vegetazione, rispetto al 1991–2020; livelli stagionali VHI",
+    "td5": "Vegetation Health Index per il bosco e tutta la vegetazione, rispetto al 1991–2020: mensile a 30 m dal 1991, giornaliero a 10 m da aprile 2017; livelli stagionali VHI (dal 2017)",
     "td6": "<a href=\"https://www.swisstopo.admin.ch/it/immaginisatellitari-swisseo-vhi\" target=\"_blank\" rel=\"noopener\">swisstopo</a>, <a href=\"https://www.meteosvizzera.admin.ch\" target=\"_blank\" rel=\"noopener\">MeteoSvizzera</a>",
     "td7": "swissEO NDVIdiff e NDVIz",
     "td8": "Variazione dell'NDVI rispetto all'anno precedente e anomalia dell'NDVI, per il bosco, a fine luglio, agosto e settembre",
@@ -60,7 +60,10 @@
     "title5": "Limiti",
     "td10a": "swissALTI3D",
     "td11a": "Modello altimetrico della vista 3D vicino a te (predefinito), 0,5 m",
-    "td12a": "<a href=\"https://www.swisstopo.admin.ch/it/modello-altimetrico-swissalti3d\" target=\"_blank\" rel=\"noopener\">swisstopo</a>"
+    "td12a": "<a href=\"https://www.swisstopo.admin.ch/it/modello-altimetrico-swissalti3d\" target=\"_blank\" rel=\"noopener\">swisstopo</a>",
+    "td15a": "swissBUILDINGS3D, vegetazione 3D, swissTLM3D",
+    "td15b": "Edifici, alberi, ponti e funivie della vista 3D (3D Tiles)",
+    "td15c": "swisstopo, 3d.geo.admin.ch (<a href=\"https://docs.geo.admin.ch/visualize-data/3d-tiles.html\" target=\"_blank\" rel=\"noopener\">3D Tiles</a>)"
   },
   "envbar": "<b>Versione di integrazione per i test.</b> Non per uso operativo: i livelli e i valori mostrati qui non sono validati e possono essere errati. La versione ufficiale non è ancora pubblicata.",
   "footer": {
@@ -117,10 +120,10 @@
   "share": {
     "cap1": "<b>Fig. 22</b> Il riscontro e i quattro moduli di segnalazione nella scheda Info.",
     "img1": "Scheda Info con i pulsanti Riscontro e segnalazioni",
-    "li1": "<b>Riscontro</b> apre un'e-mail al team swissEO nel programma di posta del tuo computer e inoltre una finestra con gli indirizzi e il testo preparato da copiare, nel caso in cui non sia configurato alcun programma di posta;",
+    "li1": "<b>Riscontro</b> apre un'e-mail al team swissEO nel programma di posta del tuo computer e inoltre una finestra con l'indirizzo e il testo preparato da copiare, nel caso in cui non sia configurato alcun programma di posta;",
     "li2": "<b>Segnalare un problema / miglioramento</b> apre un modulo GitHub di uno di quattro tipi: <i>Correggere o modificare un livello</i>, <i>Modificare un testo o una traduzione</i>, <i>Segnalare un problema generale</i> o <i>Proporre un miglioramento</i>. Serve un account GitHub gratuito.",
     "p1": "La barra degli indirizzi viene aggiornata a ogni modifica: luogo, data, filtro delle nubi, configurazione e livello, il menu del livello aperto, la scala dei colori, le maschere (anche la maschera della vegetazione con le sue classi, categorie, limiti o specie), gli effetti, l'elenco di confronto, il livello WMS / WMTS, la mappa di sfondo e le etichette, l'area di interesse, la vista 3D (inclinazione, direzione, modello altimetrico ed esagerazione verticale) e la lingua. Il pulsante <b>Copia link</b> (icona a catena) la copia. I link usano coordinate svizzere (LV95) per il centro della mappa, come map.geo.admin.ch.",
-    "p2": "In alto nella scheda <b>Info</b>, sotto l'avviso <i>non per uso operativo</i>:",
+    "p2": "In alto nella scheda <b>Info</b>:",
     "p3": "Entrambi contengono già il link esattamente alla vista che stai guardando e un riepilogo di ciò che è sulla mappa, quindi bastano una o due frasi. Un valore dell'ispettore di pixel aiuta molto quando qualcosa sembra sbagliato.",
     "p4": "<b>Protezione dei dati.</b> Una segnalazione apre un modulo precompilato su GitHub, un servizio di terzi negli Stati Uniti (GitHub, Inc.); tutto ciò che vi invii è pubblico, e il modulo <i>problema generale</i> contiene la versione del browser e le dimensioni della finestra. Il pulsante <b>Riscontro</b> scrive invece un'e-mail a swisstopo e non coinvolge terzi oltre al tuo fornitore di posta.",
     "title": "<span class=\"n\">3</span>Condivisione e riscontri",
@@ -159,7 +162,7 @@
     "box1": "<b>Suggerimento:</b> le nubi sono l'ostacolo principale. Se l'immagine è bianca, prova un giorno prima o dopo, oppure abbassa il cursore delle nubi in modo che vengano proposti solo i giorni sereni.",
     "cap1": "<b>Fig. 3</b> Il calendario evidenzia i giorni con immagini sulla vista attuale della mappa.",
     "img1": "Calendario con i giorni con dati e il cursore delle nubi",
-    "li1": "<span class=\"key\">‹</span> e <span class=\"key\">›</span> passano al giorno precedente o successivo <b>con dati per l'area visibile</b>;",
+    "li1": "<span class=\"key\">‹</span> e <span class=\"key\">›</span> passano al giorno precedente o successivo <b>con dati per l'area visibile</b>; lo stesso fanno i tasti <span class=\"key\">←</span> e <span class=\"key\">→</span> della tastiera (fuori dai campi di testo);",
     "li2": "il pulsante con la freccia <span class=\"key\">↗</span> passa all'immagine più recente;",
     "li3": "il pulsante rotondo apre il <b>calendario</b>: i giorni con dati sono evidenziati; il cursore imposta la copertura nuvolosa massima.",
     "p1": "Sentinel-2 sorvola la Svizzera ogni pochi giorni, quindi ci sono immagini per molti giorni, ma non per tutti. In alto nel menu:",
@@ -170,7 +173,7 @@
     "box1": "<b>Che cosa significa BETA?</b> Un <span class=\"beta\" style=\"margin:0\">BETA</span> rosso dopo il nome di un livello significa che questo livello non è ancora stato verificato a fondo. I suoi valori possono essere errati. I livelli senza l'etichetta sono verificati.",
     "cap1": "<b>Fig. 4</b> NDVI nel Seeland il 13 agosto 2026, con il menu del livello aperto (descrizione, legenda e scala dei colori).",
     "img1": "Il livello NDVI con il menu aperto: descrizione, legenda e maschere",
-    "li1": "Scegli una <b>configurazione</b> nel menu a discesa: <i>Predefinita</i> (tutti i livelli generali), <i>Agricoltura</i>, <i>Siccità</i>, <i>Siccità 2026</i> (con storie) o <i>Bosco</i>.",
+    "li1": "Scegli una <b>configurazione</b> nel menu a discesa: <i>Predefinita</i> (tutti i livelli generali), <i>Agricoltura</i>, <i>Bosco</i> o, sotto la linea <i>Eventi</i>, <i>Siccità 2026</i> (con storie).",
     "li2": "Clicca su un livello nell'elenco. Compare sulla mappa e riceve un segno di spunta. Un nuovo clic lo nasconde.",
     "li3": "Apri il menu del livello con la freccia <span class=\"key\">⌄</span> sul livello attivo: ottieni una descrizione, la legenda e le impostazioni.",
     "p1": "Un <b>livello</b> è un modo di guardare i dati. <i>Colori naturali</i> mostra il paesaggio come lo vedrebbero i tuoi occhi. Altri livelli rendono visibile ciò che l'occhio non vede: <i>Falsi colori</i> mostra la vegetazione sana in rosso acceso, l'<i>NDVI</i> mostra quanto le piante sono verdi e vitali, l'<i>Indice di umidità</i> mostra lo stress idrico.",
@@ -209,7 +212,8 @@
     "li2": "Trascina con il <b>tasto destro del mouse</b> (o tieni premuto <span class=\"key\">Ctrl</span> e trascina) per inclinare e ruotare la vista; su uno schermo tattile con due dita. Senza tasto destro usa la <b>navigazione 3D</b> sopra i pulsanti dello zoom: il disco superiore sposta la mappa, quello inferiore la ruota e la inclina; il suo segno rosso indica il nord.",
     "li3": "Sopra gli strumenti compaiono altri tre pulsanti: le <b>impostazioni 3D</b> (ingranaggio), l'<b>ombreggiatura solare</b> (lampadina) e l'<b>ora solare</b> (sole). Il terreno è illuminato dal sole all'ora dell'immagine satellitare; con l'ora solare puoi illuminare le montagne come al mattino o alla sera.",
     "p1": "Il pulsante <span class=\"key\">3D</span>, l'ultimo degli strumenti, posa la mappa e il livello satellitare sul terreno.",
-    "title": "<span class=\"n\">8</span>Guardare in 3D"
+    "title": "<span class=\"n\">8</span>Guardare in 3D",
+    "li4": "Per le località e i boschi, apri il pulsante dei livelli e seleziona <b>Edifici 3D</b> o <b>Alberi 3D</b> sotto <i>Oggetti 3D</i>, poi ingrandisci: vengono disegnati solo nelle vicinanze."
   },
   "t9": {
     "p1": "Il pulsante immagine apre <b>Scarica immagine</b>. <i>Semplice</i> salva ciò che vedi come PNG o JPG, se vuoi con data, barra della scala e legenda (anche una vista 3D). <i>Analitico</i> fornisce file GeoTIFF con i valori effettivi per software GIS come QGIS. <i>Stampa ad alta risoluzione</i> elabora la vista per la stampa.",
@@ -217,6 +221,7 @@
   },
   "tools": {
     "p1": "Gli strumenti sono i pulsanti in alto a destra sulla mappa, sotto la <span class=\"key\">i</span>.",
+    "p2": "Le <b>statistiche</b>, l'<b>esploratore spettrale</b>, il <b>download dell'immagine</b> e il <b>timelapse</b> si aprono in finestre sopra la mappa, che resta utilizzabile dietro di esse. Una finestra si sposta trascinandone la barra del titolo; il pulsante accanto a <b>×</b> (o un doppio clic sul titolo) la riduce alla barra del titolo e la ripristina, e <b>×</b> o <span class=\"key\">Esc</span> chiude la finestra in primo piano. Una finestra ridotta continua a lavorare; il download e il timelapse seguono la vista e l'area di interesse, e le statistiche ricalcolano la data selezionata quando l'area cambia.",
     "title": "<span class=\"n\">2</span>Strumenti"
   },
   "tools-aoi": {
@@ -225,7 +230,7 @@
     "li1": "file: GeoJSON, KML / KMZ, GPX, WKT e Shapefile compressi;",
     "li2": "un URL di un tale file (anche indirizzi di API o WFS che restituiscono GeoJSON); il server deve consentire l'accesso da altri siti web (CORS);",
     "li3": "una geometria incollata, una cella della griglia MGRS o GEOREF, o un riquadro di delimitazione in coordinate WGS84, LV95 o LV03.",
-    "p1": "Il pulsante a pentagono apre tre opzioni: <b>importa</b>, <b>rettangolo</b> e <b>poligono</b>. Un poligono si chiude con un doppio clic o un clic sul suo primo vertice. Disegnando di nuovo si aggiunge un altro poligono. I vertici restano modificabili: trascina un punto bianco per spostare un vertice, trascina o clicca un punto chiaro al centro di un lato per aggiungerne uno, e clicca con il tasto destro su un vertice per rimuoverlo. Il contorno non può intersecarsi. L'importazione accetta:",
+    "p1": "Il pulsante a pentagono apre tre opzioni: <b>importa</b>, <b>rettangolo</b> e <b>poligono</b>. Un poligono si chiude con un doppio clic o un clic sul suo primo vertice; su uno smartphone o un tablet tocca gli angoli o i vertici e tocca il primo o l'ultimo vertice per terminare. Disegnando di nuovo si aggiunge un altro poligono. I vertici restano modificabili: trascina un punto bianco per spostare un vertice, trascina o clicca un punto chiaro al centro di un lato per aggiungerne uno, e clicca con il tasto destro su un vertice per rimuoverlo. Il contorno non può intersecarsi. L'importazione accetta:",
     "p2": "La barra degli strumenti dell'area copia la geometria, mostra la superficie, centra la mappa, apre le <a href=\"#tools-stats\">statistiche</a> e l'<a href=\"#tools-spec\">esploratore spettrale</a> e scarica l'area come GeoJSON. Le aree piccole fanno parte dei link copiati; le aree grandi da un file no (la barra degli strumenti mostra allora <i>⚠ non nel link</i>), mentre le aree caricate da un URL sono condivise come tale URL.",
     "title": "Area di interesse"
   },
@@ -254,7 +259,8 @@
     "li1": "<b>Data selezionata</b>: media, deviazione standard, mediana, percentili e un istogramma nei colori della legenda;",
     "li2": "<b>Serie temporale</b>: la media su un intervallo di date, letta data per data (le meno nuvolose per prime). Le nubi sono valutate sulla tua area, non sull'intera scena; puoi anche escludere le nubi con la classificazione della scena, l'ombra del terreno, e limitare l'area con qualsiasi <a href=\"#vis-veg\">maschera della vegetazione</a>. Il grafico e i valori si possono scaricare come CSV.",
     "li3": "<b>Veloce (griglia grossolana)</b>, il predefinito;",
-    "li4": "<b>Risoluzione piena (10 m)</b>: la data selezionata e la serie temporale sono calcolate a 10 m, in blocchi di 1024 × 1024 celle (circa 10 × 10 km). La data selezionata mostra i blocchi completati; la serie temporale mostra i suoi punti man mano che le date vengono lette, e <i>Stop</i> li conserva. Un Cantone richiede alcuni minuti, una serie temporale di più; chiudere la finestra o cambiare un'impostazione la interrompe. Conteggi, media, deviazione standard, minimo e massimo sono esatti, mediana e percentili a una frazione di millesimo.",
+    "li4": "<b>Risoluzione piena (10 m)</b>: la data selezionata e la serie temporale sono calcolate a 10 m, in blocchi di 1024 × 1024 celle (circa 10 × 10 km). La data selezionata mostra i blocchi completati; la serie temporale mostra i suoi punti man mano che le date vengono lette, e <i>Stop</i> li conserva. Un Cantone richiede alcuni minuti, una serie temporale di più; chiudere la finestra o cambiare un'impostazione la interrompe, ridurla no. Conteggi, media, deviazione standard, minimo e massimo sono esatti, mediana e percentili a una frazione di millesimo.",
+    "li5": "<b>Per anno</b>: quando il periodo copre più di un anno civile, <i>Visualizzazione</i> passa il grafico da un asse delle date (<i>Continua</i>) a una linea per anno su un asse da gennaio a dicembre, senza leggere di nuovo. L'anno della fine del periodo è la linea blu spessa (la banda ± σ c'è solo nella visualizzazione continua), gli altri anni sono grigi, e l'anno <b>min</b> e l'anno <b>max</b> sono arancione e verde: gli anni con la media più bassa e più alta delle loro date valide dal 1° gennaio all'ultima data dell'anno di riferimento, tra gli anni che il periodo copre dal 1° gennaio e che hanno almeno 5 date valide in quel periodo (meno per i prodotti con meno mappe all'anno). La nota sotto il grafico indica quel giorno e le medie. Una linea si interrompe dove un anno non ha date valide per più di 31 giorni (la visualizzazione continua unisce queste lacune con una retta).",
     "p1": "Per l'area di interesse e il livello attuale:",
     "p2": "Alcuni livelli riportano i risultati in modo diverso: i livelli a due date (variazione dell'NDDI, differenza di NDVI rispetto a una data di riferimento) danno la differenza e, per la differenza di NDVI, il suo rapporto sui cambiamenti (metodo del NDVI Analyst del Cantone di Argovia) con la superficie mascherata, quella confrontata e quella colpita in ettari; i livelli stagionali VHI danno la curva della stagione.",
     "p3": "Per restare veloci, le statistiche di un'area estesa usano una griglia più grossolana letta dalle panoramiche dei dati, per esempio 133 m per la data selezionata e 200 m per la serie temporale di un'area larga 30 km. Una cella mescola allora ciò che contiene, come un prato e la strada vicina, e le maschere sono applicate a quella dimensione. Un riquadro subito sotto la riga della superficie lo indica, nomina le due griglie e offre una scelta per l'intera finestra:",
@@ -285,7 +291,7 @@
     "li10": "Il download di immagini <b>Semplice</b> salva la vista 3D come la vedi (PNG o JPG, senza barra della scala, perché una vista inclinata non ha una scala unica).",
     "li11": "Il confronto diviso richiede la mappa piana, perciò in 3D l'elenco di confronto usa l'effetto <i>Opacità</i>; gli highlights si aprono in 2D.",
     "li12": "Statistiche, download analitico, stampa e timelapse usano l'area intorno al centro della vista.",
-    "li13": "I link mantengono la vista 3D con la sua inclinazione e direzione, il modello altimetrico e l'esagerazione verticale.",
+    "li13": "I link mantengono la vista 3D con la sua inclinazione e direzione, il modello altimetrico, l'esagerazione verticale e gli oggetti 3D.",
     "li2": "Trascina con il <b>tasto destro del mouse</b>, o tieni premuto <span class=\"key\">Ctrl</span> e trascina, per inclinare e ruotare la vista; su uno schermo tattile con due dita. Sposta e ingrandisci come al solito. La <b>navigazione 3D</b> sopra i pulsanti dello zoom fa lo stesso con il solo mouse: il disco superiore sposta la mappa, quello inferiore la ruota (sinistra, destra) e la inclina (su, giù). Fai clic su una freccia per un passo o tienila premuta; trascina il pomello al centro, più lontano, più veloce. Il segno rosso indica sempre il nord: un clic su di esso riporta la mappa verso nord, un doppio clic sul pomello inferiore la riporta anche in piano (vista perpendicolare dall'alto). I pulsanti dello zoom si trovano sotto i dischi.",
     "li3": "Una prima vista 3D richiede alcuni secondi: le quote vengono lette dal modello altimetrico e trasformate in terreno nel tuo browser.",
     "li4": "<b>Modello altimetrico</b>: <i>swissALTI3D</i>, il modello a 0,5 m di swisstopo del terreno nudo, vicino a te, e <i>swissALTIRegio</i>, il modello a 10 m, più lontano e fuori dalla Svizzera (predefinito); <i>swissALTIRegio</i> da solo; o <i>swissSURFACE3D 10 m</i>, la superficie con edifici e alberi, ricampionata a 10 m da swissEO (fuori dalla Svizzera e nelle sue lacune le quote di swissALTIRegio).",
@@ -301,7 +307,14 @@
     "title2": "Aprire e navigare",
     "title3": "Impostazioni 3D (ingranaggio)",
     "title4": "Ombreggiatura solare (lampadina) e ora solare (sole)",
-    "title5": "Che cosa funziona in 3D"
+    "title5": "Che cosa funziona in 3D",
+    "li6a": "<b>Ombre degli edifici, alberi e ponti 3D</b>: con l'ombreggiatura solare attiva, gli oggetti 3D proiettano ombre gli uni sugli altri e sul terreno attorno al centro della mappa.",
+    "title4a": "Edifici, alberi, ponti e funivie in 3D",
+    "li9a": "In 3D il pulsante dei livelli ha una sezione <b>Oggetti 3D</b>: <i>Edifici 3D</i> (swissBUILDINGS3D), <i>Alberi 3D</i> e <i>Ponti, funivie 3D</i> (swissTLM3D), i modelli 3D di map.geo.admin.ch (<a href=\"https://docs.geo.admin.ch/visualize-data/3d-tiles.html\" target=\"_blank\" rel=\"noopener\">3D Tiles</a>). Sono disattivati a ogni passaggio al 3D; seleziona ciò che ti serve.",
+    "li9b": "Viene disegnato solo ciò che misura almeno alcuni pixel: su uno schermo normale gli edifici fino a circa 3,4 km e gli alberi fino a circa 1,4 km. Ingrandisci per vederli. Seguono l'esagerazione verticale e sono illuminati dal sole dell'ombreggiatura solare.",
+    "li9c": "Gli oggetti 3D richiedono una scheda grafica potente. Se la mappa diventa lenta, disattiva gli alberi oppure le ombre nelle impostazioni 3D.",
+    "li9d": "In 3D i nomi di località e cime fluttuano 50 m sopra il suolo, così alberi ed edifici non li coprono. I nomi di strade e fiumi restano al suolo, quelli dei laghi sull'acqua.",
+    "li9e": "Il modello altimetrico swissSURFACE3D contiene già edifici e alberi: con esso gli oggetti 3D si trovano in parte dentro la superficie."
   },
   "vis-base": {
     "p1": "Passa con il mouse sul pulsante dei livelli in alto a destra sulla mappa (a sinistra della <span class=\"key\">i</span>), come nel Copernicus Browser, per scegliere la <b>mappa di sfondo</b>: <i>Carta</i> (carta nazionale di swisstopo), <i>SWISSIMAGE</i> (foto aerea), <i>Carta grigia</i> o <i>Nessuna</i>; in 3D anche la <i>Carta swissTLM per il 3D</i>, lo sfondo della vista 3D di map.geo.admin.ch, con cui inizia il 3D. Sotto <i>Sovrapposizioni</i>, <b>Etichette</b> scrive i nomi di luoghi, strade, cime e laghi della carta di base di swisstopo sopra i dati satellitari, come testo nitido a ogni scala (in 3D diritto e rivolto verso di te). Scegliendo SWISSIMAGE le etichette si attivano. I nomi si fermano al confine della Svizzera e del Liechtenstein.",
@@ -324,17 +337,15 @@
     "title": "Highlights"
   },
   "vis-layers": {
-    "cap1": "<b>Fig. 9</b> Configurazione <i>Bosco</i>: il deficit VHI cumulato dal 1° aprile al 13 agosto 2026 sopra La Neuveville, con la sua descrizione.",
-    "img1": "Deficit VHI cumulato sopra La Neuveville",
+    "cap1": "<b>Fig. 9</b> Configurazione <i>Bosco</i>: lo swissEO VHI bosco del 13 agosto 2026 sopra La Neuveville, con la sua descrizione.",
+    "img1": "swissEO VHI bosco sopra La Neuveville",
     "p1": "Una <b>configurazione</b> (chiamata <i>tema</i> nel Copernicus Browser) è un elenco di livelli per un argomento:",
     "p2": "I colori naturali sono l'immagine fornita con ogni mosaico swissEO. Tutti gli altri livelli sono calcolati dalle bande nel tuo browser o letti dai prodotti swissEO (VHI, NDVIdiff, NDVIz). Quando più passaggi del satellite coprono lo stesso giorno, vengono uniti in un mosaico, il più recente sopra.",
     "td1": "Predefinita",
-    "td10": "colori naturali, NDVI, EVI, swissEO VHI foresta, deficit VHI cumulato, giorni VHI in stress estremo, swissEO NDVIdiff e NDVIz, differenza di NDVI rispetto a una data di riferimento, NBR, indice di umidità, classificazione dei disturbi forestali",
-    "td2": "compositi (colori naturali, falsi colori, urbano, colori naturali ottimizzati, SWIR, agricoltura, geologia, suolo nudo), indici (NDVI, NDWI, indice di umidità, NDSI, NBR, AOT, SAVI), swissEO VHI foresta e vegetazione, swissEO NDVIdiff, classificazione della scena, maschera delle nubi, terreno",
+    "td10": "colori naturali, swissEO VHI foresta, swissEO NDVIdiff e NDVIz, NDVI, EVI, indice di umidità, NBR",
+    "td2": "compositi (colori naturali, falsi colori, colori naturali ottimizzati), indici (swissEO VHI vegetazione, swissEO NDVIdiff e NDVIz, NDVI, EVI, indice di umidità, NDWI, NDSI, NBR), classificazione della scena, maschera delle nubi, terreno",
     "td3": "Agricoltura",
     "td4": "colori naturali, NDVI, EVI, NDRE, MTVI2 (gli indici raccomandati da Agroscope per le colture), sui terreni agricoli delle superfici di utilizzazione",
-    "td5": "Siccità",
-    "td6": "colori naturali, NDVI, EVI, indice di umidità, NDMI per lo stress idrico, swissEO VHI, swissEO NDVIdiff e NDVIz, NDDI e variazione dell'NDDI, differenza di NDVI rispetto a una data di riferimento",
     "td7": "Siccità 2026",
     "td8": "solo gli <a href=\"#vis-hl\">highlights</a>; ogni storia apre i colori naturali delle sue due date",
     "td9": "Bosco",
@@ -364,7 +375,7 @@
     "li2": "<b>Legenda</b> con una scala dei colori regolabile (min. / max.) e <i>Reimposta la scala dei colori</i>.",
     "li3": "<b>Maschere</b>: vedi le due sezioni successive.",
     "li4": "<b>Mostra effetti e opzioni avanzate</b>: guadagno, gamma, gli intervalli rosso / verde / blu e l'opacità. Per i compositi di bande anche <i>Resa</i> (stiramento standard o la curva tonale <i>True color optimized</i> del Copernicus Browser) e <i>Guadagno adattivo</i>, che evita neve e nubi saturate. <i>Reimposta gli effetti</i> annulla tutte le modifiche.",
-    "p1": "Scegliendo un livello si apre il suo menu (tranne per i colori naturali, il cui menu resta chiuso); la freccia sul livello attivo lo apre e lo chiude:",
+    "p1": "Scegliendo un livello si apre il suo menu (tranne per i colori naturali, il cui menu resta chiuso); la freccia sul livello attivo lo apre e lo chiude, e i livelli scelti in seguito mantengono questo stato:",
     "title": "Modificare una visualizzazione"
   },
   "vis-veg": {

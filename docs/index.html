@@ -215,7 +215,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
   <p data-i18n="t3.p1">Sentinel-2 passes over Switzerland every few days, so there are images for many, but not all days. At the top of
     the menu:</p>
   <ul>
-    <li data-i18n="[html]t3.li1"><span class="key">‹</span> and <span class="key">›</span> jump to the previous or next day <b>with data for the area you see</b>;</li>
+    <li data-i18n="[html]t3.li1"><span class="key">‹</span> and <span class="key">›</span> jump to the previous or next day <b>with data for the area you see</b>; so do the
+      <span class="key">←</span> and <span class="key">→</span> keys of the keyboard (outside text fields);</li>
     <li data-i18n="[html]t3.li2">the arrow button <span class="key">↗</span> jumps to the latest image;</li>
     <li data-i18n="[html]t3.li3">the round button opens the <b>calendar</b>: days with data are marked; the slider sets the maximum cloud cover.</li>
   </ul>
@@ -231,7 +232,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     the <i>NDVI</i> shows how green and vital plants are, the <i>Moisture index</i> shows water stress.</p>
   <ol class="steps">
     <li data-i18n="[html]t4.li1">Pick a <b>Configuration</b> in the pull-down: <i>Default</i> (all general layers), <i>Agriculture</i>,
-      <i>Drought</i>, <i>Drought 2026</i> (with stories) or <i>Forest</i>.</li>
+      <i>Forest</i> or, below the line <i>Events</i>, <i>Drought 2026</i> (with stories).</li>
     <li data-i18n="t4.li2">Click a layer in the list. It appears on the map and gets a check mark. Clicking it again hides it.</li>
     <li data-i18n="[html]t4.li3">Open the layer menu with the chevron <span class="key">⌄</span> on the active layer: you get a description,
       the legend and the settings.</li>
@@ -299,6 +300,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     <li data-i18n="[html]t8.li3">Three more buttons appear above the tools: the <b>3D settings</b> (gear), the <b>sun shading</b> (light bulb)
       and the <b>sun time</b> (sun). The terrain is lit by the sun at the time of the satellite image; with the sun time
       you can light the mountains as in the morning or the evening.</li>
+    <li data-i18n="[html]t8.li4">For towns and forests, open the layers button and tick <b>3D buildings</b> or <b>3D trees</b> under
+      <i>3D objects</i>, then zoom in: they are drawn near you only.</li>
   </ol>
   <figure><img data-i18n="[alt]t8.img1" src="img/terrain-3d.jpg" alt="The Great Aletsch Glacier in 3D with the true color image and labels" width="1400" height="900">
     <figcaption data-i18n="[html]t8.cap1"><b>Fig. 8</b> The Great Aletsch Glacier in 3D: true color of 13 August 2026 on swissALTIRegio, looking
@@ -330,17 +333,16 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
   <p data-i18n="[html]vis-layers.p1">A <b>configuration</b> (called <i>theme</i> in the Copernicus Browser) is a list of layers for a topic:</p>
   <table>
     <tr><th data-i18n="vis-layers.th1">Configuration</th><th data-i18n="vis-layers.th2">Layers</th></tr>
-    <tr><td data-i18n="vis-layers.td1">Default</td><td data-i18n="vis-layers.td2">composites (true color, false color, urban, Highlight Optimized Natural Color, SWIR, agriculture, geology, Barren Soil), indices (NDVI, NDWI, moisture index, NDSI, NBR, AOT, SAVI), swissEO VHI forest and vegetation, swissEO NDVIdiff, scene classification, cloud mask, terrain</td></tr>
+    <tr><td data-i18n="vis-layers.td1">Default</td><td data-i18n="vis-layers.td2">composites (true color, false color, Highlight Optimized Natural Color), indices (swissEO VHI vegetation, swissEO NDVIdiff and NDVIz, NDVI, EVI, moisture index, NDWI, NDSI, NBR), scene classification, cloud mask, terrain</td></tr>
     <tr><td data-i18n="vis-layers.td3">Agriculture</td><td data-i18n="vis-layers.td4">true color, NDVI, EVI, NDRE, MTVI2 (the indices Agroscope recommends for crops), on the farmland of the Nutzungsflächen</td></tr>
-    <tr><td data-i18n="vis-layers.td5">Drought</td><td data-i18n="vis-layers.td6">true color, NDVI, EVI, moisture index, Moisture Stress, swissEO VHI, swissEO NDVIdiff and NDVIz, NDDI and NDDI change, NDVI difference to a reference date</td></tr>
+    <tr><td data-i18n="vis-layers.td9">Forest</td><td data-i18n="vis-layers.td10">true color, swissEO VHI forest, swissEO NDVIdiff and NDVIz, NDVI, EVI, moisture index, NBR</td></tr>
     <tr><td data-i18n="vis-layers.td7">Drought 2026</td><td data-i18n="[html]vis-layers.td8">only the <a href="#vis-hl">highlights</a>; each story opens the true color of its two dates</td></tr>
-    <tr><td data-i18n="vis-layers.td9">Forest</td><td data-i18n="vis-layers.td10">true color, NDVI, EVI, swissEO VHI forest, VHI cumulative deficit, VHI days in extreme stress, swissEO NDVIdiff and NDVIz, NDVI difference to a reference date, NBR, moisture index, Forest Disturbance Classification</td></tr>
   </table>
   <p data-i18n="vis-layers.p2">The true color is the image delivered with each swissEO mosaic. All other layers are computed from the bands in
     your browser, or read from the swissEO products (VHI, NDVIdiff, NDVIz). When several satellite passes cover the
     same day, they are joined into one mosaic, the most recent on top.</p>
-  <figure><img data-i18n="[alt]vis-layers.img1" src="img/forest-vhi.jpg" alt="VHI cumulative deficit above La Neuveville" width="1400" height="900">
-    <figcaption data-i18n="[html]vis-layers.cap1"><b>Fig. 9</b> Configuration <i>Forest</i>: the VHI cumulative deficit from 1 April to 13 August 2026 above La Neuveville, with its description.</figcaption></figure>
+  <figure><img data-i18n="[alt]vis-layers.img1" src="img/forest-vhi.jpg" alt="swissEO VHI forest above La Neuveville" width="1400" height="900">
+    <figcaption data-i18n="[html]vis-layers.cap1"><b>Fig. 9</b> Configuration <i>Forest</i>: the swissEO VHI forest of 13 August 2026 above La Neuveville, with its description.</figcaption></figure>
 
   <h3 data-i18n="vis-date.title" id="vis-date">Date and cloud filter</h3>
   <p data-i18n="[html]vis-date.p1">A link without a date opens on the latest day with data. The arrows and the calendar only offer days whose
@@ -352,7 +354,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
 
   <h3 data-i18n="vis-menu.title" id="vis-menu">Modifying a visualization</h3>
   <p data-i18n="vis-menu.p1">Choosing a layer opens its menu (except True color, whose menu stays closed); the chevron on the
-    active layer opens and closes it:</p>
+    active layer opens and closes it, and the layers you choose afterwards keep the state you set:</p>
   <ul>
     <li data-i18n="[html]vis-menu.li1"><b>Description</b> and a <i>More info</i> link; the <span class="key">&lt;/&gt;</span> button shows the formula and the scaling used.</li>
     <li data-i18n="[html]vis-menu.li2"><b>Legend</b> with an adjustable colour scale (min / max) and <i>Reset colour scale</i>.</li>
@@ -516,6 +518,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
       Igor, multidirectional), the <i>shading strength</i> and the <i>shadow</i>, <i>highlight</i> and <i>accent
       colours</i>. The colours are partly transparent, so the satellite image stays visible.</li>
     <li data-i18n="[html]vis-3d.li6"><b>Vertical terrain scaling</b> from 50 to 300 %: values above 100 % make the relief steeper.</li>
+    <li data-i18n="[html]vis-3d.li6a"><b>Shadows of the 3D buildings, trees and bridges</b>: with the sun shading on, the 3D objects cast shadows on each
+      other and on the ground around the centre of the map.</li>
     <li data-i18n="[html]vis-3d.li7"><b>Reset values</b> returns all settings except the height model to their defaults.</li>
   </ul>
   <figure><img data-i18n="[alt]vis-3d.img1" src="img/3d-settings.jpg" alt="The 3D settings dialog next to the 3D view of the Aletsch Glacier" width="1400" height="900">
@@ -537,6 +541,19 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     <figcaption data-i18n="[html]vis-3d.cap2"><b>Fig. 18</b> Sun time set with the sliders to 13 August 2026, 16:45 UTC: the sun stands in the west,
     19° above the horizon, and lights the slopes facing it. <i>Scene time</i> returns to the time of the image
     (10:22 UTC that day).</figcaption></figure>
+  <h3 data-i18n="vis-3d.title4a" style="font-size:15px">3D buildings, trees, bridges and cableways</h3>
+  <ul>
+    <li data-i18n="[html]vis-3d.li9a">In 3D the layers button has a section <b>3D objects</b>: <i>3D buildings</i> (swissBUILDINGS3D), <i>3D trees</i> and
+      <i>3D bridges, cableways</i> (swissTLM3D), the 3D models of map.geo.admin.ch
+      (<a href="https://docs.geo.admin.ch/visualize-data/3d-tiles.html" target="_blank" rel="noopener">3D Tiles</a>). They are off
+      whenever you switch to 3D; tick what you need.</li>
+    <li data-i18n="vis-3d.li9b">Only what would be at least a few pixels large is drawn: on an ordinary screen buildings up to about 3.4 km and trees up to
+      about 1.4 km away. Zoom in to see them. They follow the vertical scaling and are lit by the sun of the sun shading.</li>
+    <li data-i18n="vis-3d.li9c">The 3D objects need a capable graphics card. If the map becomes slow, switch off the trees, or the shadows in the 3D settings.</li>
+    <li data-i18n="vis-3d.li9d">In 3D the names of places and peaks float 50 m above the ground, so that trees and buildings do not cover them. Street and
+      river names stay on the ground, lake names on the water.</li>
+    <li data-i18n="vis-3d.li9e">The height model swissSURFACE3D already contains buildings and trees: with it the 3D objects stand partly inside the surface.</li>
+  </ul>
   <h3 data-i18n="vis-3d.title5" style="font-size:15px">What works in 3D</h3>
   <ul>
     <li data-i18n="[html]vis-3d.li10">The <b>Basic</b> image download saves the 3D view as you see it (PNG or JPG, without scale bar, as a tilted view
@@ -544,13 +561,18 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     <li data-i18n="[html]vis-3d.li11">The split comparison needs the flat map, so in 3D the compare list uses the <i>Opacity</i> effect; the highlights
       open in 2D.</li>
     <li data-i18n="vis-3d.li12">Statistics, the analytical download, the print and the timelapse use the area around the centre of the view.</li>
-    <li data-i18n="vis-3d.li13">Links keep the 3D view with its tilt and direction, the height model and the vertical scaling.</li>
+    <li data-i18n="vis-3d.li13">Links keep the 3D view with its tilt and direction, the height model, the vertical scaling and the 3D objects.</li>
   </ul>
   <p data-i18n="vis-3d.p3">Not available, compared with the Copernicus Browser: a sky and atmosphere, shadows cast by mountains, a lens flare,
     anaglyph stereo and a 3D timelapse.</p>
 
   <h2 data-i18n="[html]tools.title" id="tools"><span class="n">2</span>Tools</h2>
   <p data-i18n="[html]tools.p1">The tools are the buttons at the top right of the map, below the <span class="key">i</span>.</p>
+  <p data-i18n="[html]tools.p2"><b>Statistical info</b>, the <b>spectral explorer</b>, <b>image download</b> and <b>timelapse</b> open in windows
+    over the map, which stays usable behind them. Drag a window by its title bar; the button next to <b>×</b> (or a double
+    click on the title) shrinks it to its title bar and back, and <b>×</b> or <span class="key">Esc</span> closes the window in
+    front. A minimised window keeps working; the download and the timelapse follow the view and the area of interest,
+    and the statistics compute the selected date again when the area changes.</p>
 
   <h3 data-i18n="tools-search.title" id="tools-search">Place search</h3>
   <p data-i18n="[html]tools-search.p1"><b>Go to Place</b> searches places, addresses, municipalities, districts and cantons with the location search of
@@ -562,7 +584,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
 
   <h3 data-i18n="tools-aoi.title" id="tools-aoi">Area of interest</h3>
   <p data-i18n="[html]tools-aoi.p1">The pentagon button opens three options: <b>import</b>, <b>rectangle</b> and <b>polygon</b>. A polygon is finished
-    with a double-click or a click on its first vertex. Drawing again adds another polygon. The vertices stay editable:
+    with a double-click or a click on its first vertex; on a phone or tablet, tap the corners or vertices and tap the
+    first or the last vertex to finish. Drawing again adds another polygon. The vertices stay editable:
     drag a white dot to move a vertex, drag or click a light dot on the middle of a side to add one, and right-click a
     vertex to remove it. The outline cannot cross itself. The import accepts:</p>
   <ul>
@@ -585,6 +608,14 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
       over your area, not over the whole scene; you can also exclude clouds with the scene classification, terrain
       shadow, and restrict the area with any <a href="#vis-veg">vegetation mask</a>. The chart and the values can be
       downloaded as CSV.</li>
+    <li data-i18n="[html]tools-stats.li5"><b>By year</b>: when the range spans more than one calendar year, <i>Display</i> switches the chart from one
+      date axis (<i>Continuous</i>) to one line per year on an axis from January to December, without reading again. The
+      year of the end of the range is the thick blue line (the ± σ band is in the continuous display only), the other
+      years are grey, and the <b>min</b> and <b>max</b> year are orange and green: the years with the lowest and highest mean of their valid dates from
+      1 January to the last date of the reference year, among the years that the range covers from 1 January and that have
+      at least 5 valid dates in that period (fewer for products with fewer maps a year). The note below the chart names
+      that day and the means. A line breaks where a year has no valid date for more than 31 days (the continuous
+      display joins such gaps with a straight line).</li>
   </ul>
   <p data-i18n="tools-stats.p2">Some layers report differently: the two-date layers (NDDI change, NDVI difference to a reference date) give the difference and, for the
     NDVI difference, its change report (method of the NDVI Analyst of the Canton of Aargau) with the masked area, the
@@ -599,7 +630,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     <li data-i18n="[html]tools-stats.li4"><b>Full resolution (10 m)</b>: the selected date and the time series are computed at 10 m, in pieces of
       1024 × 1024 cells (about 10 × 10 km). The selected date shows the pieces done; the time series shows its points as
       the dates are read, and <i>Stop</i> keeps them. A canton takes a few minutes, a time series longer; closing the
-      dialog or changing a setting stops it. Counts, mean, standard deviation, minimum and maximum are exact, the median
+      window or changing a setting stops it, minimising it does not. Counts, mean, standard deviation, minimum and maximum are exact, the median
       and percentiles to a fraction of a thousandth.</li>
   </ul>
   <p data-i18n="[html]tools-stats.p4"><b>Download CSV</b> below the statistics of the selected date saves them at the resolution used: the settings and
@@ -656,10 +687,10 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     model and vertical scaling) and the language. The <b>Copy link</b> button (chain icon) copies it. Links use Swiss coordinates (LV95)
     for the map centre, as map.geo.admin.ch does.</p>
   <h3 data-i18n="share.title3">Feedback and issues</h3>
-  <p data-i18n="[html]share.p2">At the top of the <b>Info</b> tab, below the <i>not for operational use</i> notice:</p>
+  <p data-i18n="[html]share.p2">At the top of the <b>Info</b> tab:</p>
   <ul>
     <li data-i18n="[html]share.li1"><b>Feedback</b> opens an e-mail to the swissEO team in the mail app of your computer, and a window with the
-      addresses and the prepared text to copy, in case no mail app is set up;</li>
+      address and the prepared text to copy, in case no mail app is set up;</li>
     <li data-i18n="[html]share.li2"><b>Report an issue / improvement</b> opens a GitHub issue form of one of four kinds: <i>Fix or change a layer</i>,
       <i>Change a text or translation</i>, <i>Report a general problem</i> or <i>Suggest an improvement</i>. This needs a
       free GitHub account.</li>
@@ -680,7 +711,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
     <tr><td data-i18n="data.td1">swissEO S2-SR</td><td data-i18n="data.td2">Sentinel-2 surface reflectance mosaics of Switzerland at 10 m, with cloud mask, terrain
       mask and true color image, since 2017: all Sentinel-2 layers</td>
       <td data-i18n="[html]data.td3"><a href="https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-s2-sr" target="_blank" rel="noopener">swisstopo</a>, data.geo.admin.ch</td></tr>
-    <tr><td data-i18n="data.td4">swissEO VHI</td><td data-i18n="data.td5">Daily Vegetation Health Index for forest and all vegetation, relative to 1991–2020; VHI season layers</td>
+    <tr><td data-i18n="data.td4">swissEO VHI</td><td data-i18n="data.td5">Vegetation Health Index for forest and all vegetation, relative to 1991–2020: monthly at 30 m from 1991, daily at 10 m since April 2017; VHI season layers (from 2017)</td>
       <td data-i18n="[html]data.td6"><a href="https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi" target="_blank" rel="noopener">swisstopo</a>, <a href="https://www.meteoswiss.admin.ch" target="_blank" rel="noopener">MeteoSwiss</a></td></tr>
     <tr><td data-i18n="data.td7">swissEO NDVIdiff and NDVIz</td><td data-i18n="data.td8">NDVI change compared with the previous year, and NDVI anomaly, for the
       forest, at the end of July, August and September</td>
@@ -692,6 +723,8 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padd
       <td data-i18n="[html]data.td12"><a href="https://www.geocat.ch/datahub/dataset/f7f058e9-288b-4c55-8f4e-6360880dbb59" target="_blank" rel="noopener">swisstopo, metadata on geocat.ch</a></td></tr>
     <tr><td data-i18n="data.td13">swissSURFACE3D, 10 m</td><td data-i18n="data.td14">Surface model of the 3D view (option), resampled to 10 m by swissEO</td>
       <td data-i18n="[html]data.td15"><a href="https://www.swisstopo.admin.ch/en/height-model-swisssurface3d" target="_blank" rel="noopener">swisstopo</a></td></tr>
+    <tr><td data-i18n="data.td15a">swissBUILDINGS3D, 3D vegetation, swissTLM3D</td><td data-i18n="data.td15b">3D buildings, trees, bridges and cableways of the 3D view (3D Tiles)</td>
+      <td data-i18n="[html]data.td15c">swisstopo, 3d.geo.admin.ch (<a href="https://docs.geo.admin.ch/visualize-data/3d-tiles.html" target="_blank" rel="noopener">3D Tiles</a>)</td></tr>
     <tr><td data-i18n="data.td16">Habitat maps of swissEO VHI</td><td data-i18n="data.td17">Vegetation masks (forest, all vegetation)</td>
       <td data-i18n="[html]data.td18">swisstopo, swissEO VHI processor (<a href="https://github.com/swisstopo/topo-satromo-v2" target="_blank" rel="noopener">topo-satromo-v2</a>)</td></tr>
     <tr><td data-i18n="data.td19">swissTLM3D forest</td><td data-i18n="data.td20">Vegetation mask (Wald, Wald offen, Gebüschwald), pixel inspector</td>

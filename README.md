@@ -11,11 +11,6 @@ It carries a red bar at the top and is **not for operational use**. The producti
 **Search and ask questions about this repository:** [DeepWiki](https://deepwiki.com/swisstopo/topo-swisseobrowser)
 generates browsable documentation from the code and this README and answers questions about them.
 
-> **Not for operational use.** This is an experimental beta prototype: values, renderings and statistics
-> are computed in the browser, are not validated and may be wrong or incomplete. For authoritative data use
-> the swisstopo products and services directly. Every layer is being checked in depth; see
-> [Layer verification](#layer-verification).
->
 > Please note that AI (Claude Code with the Opus 5.5 model, medium effort) was used extensively to prepare this
 > website, adapting it from the Copernicus Browser. The indices were edited and tested manually in QGIS or with
 > rasterio and GDAL.
@@ -37,13 +32,15 @@ the swisstopo WMS/WMTS services directly in the browser.
 | Product | Source | Used for |
 | --- | --- | --- |
 | [swissEO S2-SR v200](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-s2-sr) | COGs on `data.geo.admin.ch`, catalogue via the STAC API `data.geo.admin.ch/api/stac/v0.9` (collection `ch.swisstopo.swisseo_s2-sr_v200`) | Sentinel-2 L2A surface reflectance mosaics (B01–B12, B8A, AOT, SCL, cloud mask, terrain mask, true color image TCI), 10/20/60 m, LV95 |
-| [swissEO VHI v100](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi) | Own collection: `wms.geo.admin.ch` (`ch.swisstopo.swisseo_vhi_v100`, `…_vegetation`) for display; for AOI statistics and analytical downloads the `forest-10m` / `vegetation-10m` COGs, addressed through the STAC items of `ch.swisstopo.swisseo_vhi_v100` | Vegetation Health Index for forest and all vegetation, relative to 1991–2020; the daily `forest-10m` COGs also feed the VHI season layers (cumulative deficit, days in extreme stress) |
+| [swissEO VHI v100](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi) | Own collection: `wms.geo.admin.ch` (`ch.swisstopo.swisseo_vhi_v100`, `…_vegetation`) for display; for AOI statistics and analytical downloads the `forest-10m` / `vegetation-10m` COGs (daily since April 2017; before that a monthly map with only `forest-30m` / `vegetation-30m`), addressed through the STAC items of `ch.swisstopo.swisseo_vhi_v100` | Vegetation Health Index for forest and all vegetation, relative to 1991–2020; the daily `forest-10m` COGs also feed the VHI season layers (cumulative deficit, days in extreme stress) |
 | [swissEO NDVIdiff v100](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-ndvidiff) | `forest-10m` COGs of the STAC collection `ch.swisstopo.swisseo_ndvi_diff_v100` | NDVI change of the current year compared to the previous year, forest perimeter, 10 m; one product for the end of July, August and September each year (since 2018) |
 | [swissEO NDVIz v100](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-ndviz) | `forest-10m` COGs of the STAC collection `ch.swisstopo.swisseo_ndvi_z_v100` | NDVI anomaly as z-score, forest perimeter, 10 m; end of July, August and September (since 2017) |
 | swissEO NDVIdiff v200 **BETA** | 30 example COGs on `cms.geo.admin.ch/Topo/umweltbeobachtung/beispiele/NDVIDIFFV2/` (not in STAC; the item list is in the page) | Year-on-year NDVI change of two-month first-quartile cloud-free mosaics of S2-SR v200 (June/July, July/August, August/September, 2017–2026), forest, 10 m |
+| DiscoCH **BETA** (WSL) | COGs and static STAC catalogue of WSL on `zhc-c.s3.cloud.switch.ch/discoch/` ([collection](https://zhc-c.s3.cloud.switch.ch/discoch/discoch-retro/collection.json), CC BY 4.0) | Probability of early leaf discoloration of beech-dominated forest (Bloom et al. 2026, [doi:10.1016/j.jag.2026.105394](https://doi.org/10.1016/j.jag.2026.105394)), every 5 days from June to September 2026, 10 m |
 | Vegetation masks | Habitat map COGs v1-0 / v1-1 / v1-2 (forest, all vegetation) in `s3-topo-satromo-prod` (`data/MASKS/Vegetation/`, as used by the VHI processor), inside = value ≠ 0; the swissTLM3D forest (`wms.geo.admin.ch`, `ch.swisstopo.swisstlm3d-wald`); Forest Type NFI 2023 (WSL, probability of broadleaf trees per 10 m pixel for all vegetation above 3 m, Float32 COG in `s3-topo-satromo-prod` (`data/MASKS/Vegetation/waldmischungsgrad_2023_10m_2056_cog.tif`); Waser et al. 2025, [doi:10.16904/1000001.7](https://doi.org/10.16904/1000001.7)); the ETH tree species maps (broadleaf basal-area share and dominant species, 30 m, `ETH_forest_leaf_type_share_01_broadleaved.tif` and `ETH_forest_species_argmax.tif` in the same folder; Zhou et al. 2026, [arXiv:2611.08095](https://arxiv.org/abs/2611.08095), CC BY-NC 4.0); the agricultural land use (Nutzungsflächen, BLW from the data of the cantons, `wms.geo.admin.ch` layer `ch.blw.landwirtschaftliche-nutzungsflaechen`; [metadata on geocat.ch](https://www.geocat.ch/datahub/dataset/ae183bc4-5c91-467e-89bc-85f390340efb)) | Forest, vegetation, broadleaf / conifer or land-use mask for every S2-SR layer, statistics and exports |
 | Basemaps | `wmts.geo.admin.ch` (pixelkarte-farbe, swissimage, pixelkarte-grau, swisstlm3d-karte-farbe.3d) | Background maps *Map*, *SWISSIMAGE*, *Map Grey* and, in 3D, *swissTLM map for 3D* on the native LV95 grid |
 | 3D terrain | [swissALTI3D](https://www.swisstopo.admin.ch/en/height-model-swissalti3d): STAC collection `ch.swisstopo.swissalti3d` on `data.geo.admin.ch`, one COG per km² and release (0.5 m asset, else the 2 m one), LV95, near the camera; [swissALTIRegio](https://www.swisstopo.admin.ch/en/height-model-swissaltiregio): one COG on `data.geo.admin.ch` (STAC collection `ch.swisstopo.swissaltiregio`), 10 m, LV95, Switzerland and its border regions ([metadata on geocat.ch](https://www.geocat.ch/datahub/dataset/f7f058e9-288b-4c55-8f4e-6360880dbb59)); the surface model [swissSURFACE3D](https://www.swisstopo.admin.ch/en/height-model-swisssurface3d) resampled to 10 m, one COG in `s3-topo-satromo-prod` (`data/DSM/DSM_10m_EPSG2056_CH_clipped_10km_extended_9999_cog.tif`, Switzerland plus 10 km, no data −9999) | Heights of the optional 3D mode |
+| 3D objects | `3d.geo.admin.ch`: swisstopo's 3D Tiles `ch.swisstopo.swissbuildings3d.3d` (swissBUILDINGS3D), `ch.swisstopo.vegetation.3d` (trees) and `ch.swisstopo.swisstlm3d.3d` (swissTLM3D: bridges, cableways, …), v1, latest version ([docs.geo.admin.ch](https://docs.geo.admin.ch/visualize-data/3d-tiles.html)) | *3D buildings*, *3D trees* and *3D bridges, cableways* of the 3D mode (off by default) |
 | Labels | `vectortiles.geo.admin.ch`: swisstopo's base map vector tiles (`ch.swisstopo.base.vt`, Switzerland and Liechtenstein) with the label layers of its imagery base map style | *Labels*: place, road, peak and lake names above the data |
 | Place search | `api3.geo.admin.ch/rest/services/ech/SearchServer` with `type=locations`, as `searchLocation` in [web-mapviewer `search.api.js`](https://github.com/geoadmin/web-mapviewer/blob/3e5a2900/packages/mapviewer/src/api/search.api.js) | Municipalities, districts, cantons, place names and addresses |
 | WMS / WMTS | `wms.geo.admin.ch` (preset) and the external providers of map.geo.admin.ch ([`external-providers.json`](https://github.com/geoadmin/web-mapviewer/blob/3e5a2900/packages/mapviewer/src/modules/menu/components/advancedTools/ImportCatalogue/external-providers.json), read when the panel is opened), or any WMS / WMTS URL | Layers of other map services on the map and in the compare list |
@@ -173,6 +170,7 @@ sheets ([S2-SR v200](https://www.swisstopo.admin.ch/dam/en/sd-web/-i2Y10KmboPf/s
 | NDVIdiff (int16) | 0.001 | 0 | 32700 missing data (shown grey) · 32701 no data |
 | NDVIz (int16) | 0.01 | 0 | 32700 missing data (shown grey) · 32701 no data |
 | NDVIdiff v200 BETA (int16) | 0.001 | 0 | 32701 no data (values −2000…2000) |
+| DiscoCH (uint8) | 1 | 0 | 255 no data (values 0–100, %) |
 
 **NDVIdiff / NDVIz overviews:** the internal overviews of these COGs average the missing-data code 32700
 into valid values (e.g. 31630 or −9395 in the overviews, while the full resolution stays within
@@ -181,6 +179,11 @@ data; at full resolution (zoomed in, or AOI statistics on a grid finer than 14.8
 and the statistics then match a rasterio read of the COG exactly. The overviews should be rebuilt with
 32700 excluded (e.g. as an additional no-data value or a mask). The NDVIdiff v200 BETA COGs have clean
 overviews (no-data handled when they were built) and need no such filter.
+
+**DiscoCH overviews:** averages of the 10 m pixels that have a value, without the no-data code, so no filter is needed. A
+coarse pixel has a value as soon as one of its 10 m pixels has one: zoomed out the forest looks wider than it is (2026-08-29:
+3.4 % of the raster at 10 m, 20 % at 320 m), and the mean over an area changes a little (17.2 % at 10 m, 20.5 % at
+320 m). Statistics at *Full resolution (10 m)* are not affected.
 
 Indices (NDVI, NDWI, …) are computed from ρ after this scaling. Very dark pixels can fall slightly below
 0 after the −0.1 offset; such negative reflectance is set to 0 before an index is computed, so ratio
@@ -222,7 +225,7 @@ The swissEO Browser therefore always uses the physical reflectance.
 - **Basemap switcher** as in the Copernicus Browser: the layer button at the top right opens (on hover) *Basemaps* (*Map* =
   pixelkarte-farbe, *SWISSIMAGE*, *Map Grey* = pixelkarte-grau, *None*; in 3D also the *swissTLM map for 3D*,
   `ch.swisstopo.swisstlm3d-karte-farbe.3d`, the background of map.geo.admin.ch's 3D view) and *Map overlays* (*Labels*,
-  always drawn above the data). Defaults ([#18](https://github.com/swisstopo/topo-swisseobrowser/issues/18)): *Map* in 2D, the *swissTLM map for 3D* in 3D (back in 2D the basemap
+  always drawn above the data), and in 3D *3D objects* (see below). Defaults ([#18](https://github.com/swisstopo/topo-swisseobrowser/issues/18)): *Map* in 2D, the *swissTLM map for 3D* in 3D (back in 2D the basemap
   of before returns); *SWISSIMAGE* always brings the labels, however it becomes the basemap (the switcher, back from
   3D, a link without `labels`), and they can then be switched off; choosing another basemap in the switcher takes them
   away again unless they were changed by hand. A link carries the basemap and the labels only where they differ from these defaults.
@@ -247,7 +250,7 @@ The swissEO Browser therefore always uses the physical reflectance.
   320 px, so their pixels are those of its levels (256 px would give 5, 2.5, 1.25 and 0.625 m, and the nearest pixel
   doubled every fourth row and column would show as ripples in the sun shading); up to zoom 9 (10 m per pixel and
   coarser, far away) from swissALTIRegio. All heights are turned into terrain tiles of the map grid in the browser.
-  swissALTI3D is a bare-earth model: under bridges the image hangs down into the valley. In 3D the tools
+  swissALTI3D is a bare-earth model: under bridges the image hangs down into the valley (the 3D objects add the bridges). In 3D the tools
   of the Copernicus Browser's 3D view are added above the others, as far as MapLibre supports them, and *3D* becomes
   *2D*:
   - **3D settings** (gear): the height model, *swissALTI3D* (0.5 m near, swissALTIRegio far, the default),
@@ -270,13 +273,46 @@ The swissEO Browser therefore always uses the physical reflectance.
   in 2D they stay on (the layer button switches them off). A link with `3d=true` keeps its own `labels` setting. 3D starts
   with the *swissTLM map for 3D* as basemap ([#18](https://github.com/swisstopo/topo-swisseobrowser/issues/18)); back in 2D the basemap of before returns.
 
+  In 3D the **names of places and peaks float 50 m above the terrain** (`symbol-height-offset`, measured from the ground;
+  `LABEL_LIFT`), with or without the 3D objects, and are drawn after them, so trees and buildings do not cover them. The
+  labels along lines (streets, rivers) cannot be lifted: they stay on the ground and are drawn before the 3D objects, which
+  cover them where they stand in front; the lake names stay on the water (`arrangeLabels`). In 2D the offset is removed
+  and the style's label order restored.
+
+  - **3D objects** (layers button, section *3D objects*, only in 3D; ported from the former repository): *3D buildings*, *3D
+    trees* and *3D bridges, cableways*, the tilesets of map.geo.admin.ch's 3D view. They are **off whenever 3D is switched
+    on**; a link keeps them (`objects3d`). three.js and the Draco decoder are loaded with the first check box. The tilesets are
+    3D Tiles 1.0 in ECEF (buildings and bridges: Draco-compressed b3dm; trees: instances of three tree models, i3dm) with
+    Swiss heights in the place of ellipsoidal heights, so they stand on swissALTI3D without a geoid model. The page
+    traverses the tilesets itself (bounding regions, screen-space error, a request queue of 8 and a cache of 800 tiles; the
+    tiles not drawn for the longest time are dropped; a failed request is repeated after 5, 10 and 20 s) and draws them
+    with three.js in a custom MapLibre layer. Every tile gets its own affine ECEF → LV95 mapping at its centre (proj4, as
+    everywhere on the page), positions are relative to an anchor near the map centre so float32 stays precise, and
+    three.js works in a right-handed north-up frame (the MapLibre world square has y to the south). The *vertical terrain
+    scaling* takes the objects with it. Checked with 400 trees on the Gurten: the page's positions equal those of
+    GDAL / PROJ, the affine mapping deviates by at most 9 mm over 340 m, and the tree bases stand a median 7 cm above
+    swissALTI3D (p5 −0.40 m, p95 +0.59 m).
+    - **Distance limit**: objects that would be smaller than a few pixels are not drawn (a building of about 12 m below
+      4 px, a tree of about 6 m below 5 px): buildings beyond about 3.4 km, trees beyond about 1.4 km from the camera
+      on a screen 760 px high; the traversal stops there.
+    - **Shadows** (*3D settings*: *Shadows of the 3D buildings, trees and bridges*, on by default, with the sun shading): the
+      objects are lit by the sun of the sun shading and cast shadows on each other and, through a transparent grid on
+      the terrain heights (MapLibre draws the terrain, three.js cannot shade it), on the ground. The shadow map (2048²)
+      covers a box of 250 m to 2.5 km around the map centre, growing with the camera distance, and is drawn again only
+      when the box, the sun, the vertical scaling or the tiles shown change. A still map draws nothing.
+    - **Performance**: measured in the former repository on an integrated GPU of 2015 (Intel HD Graphics 530, 1400 × 900, Bern):
+      3D without objects 11.7 fps, with buildings and trees 6.5 fps, with their shadows 5.2 fps. Draco's WebAssembly decoder
+      takes about 5 ms per building tile in four workers; where the Content-Security-Policy blocks WebAssembly the page uses
+      the JavaScript decoder, about 31 ms (see [Libraries](#libraries-sbom)).
+    - The surface model swissSURFACE3D already contains buildings and trees: with it the objects stand partly inside it.
+
   In 3D the map can
   be tilted and turned (right-drag or Ctrl+drag, two fingers on touch screens, or the 3D navigation above the zoom
   buttons: a disc that moves the map and one that turns and tilts it, with a red tab pointing north, issue #43); the terrain beyond the basemaps takes the map's background colour. The split comparison needs the flat map, so 3D compares with opacity (switching 3D on turns a split into
   an opacity comparison; the highlights switch back to 2D). Statistics, analytical downloads, prints and the
   timelapse use the area around the centre of the view at its scale; the *Basic* download is the view as seen
-  (without scale bar, an AOI crop clips all of it). The link keeps `3d`, `pitch`, `bearing`, `terrain` and
-  `exaggeration`.
+  (without scale bar, an AOI crop clips all of it), 3D objects included. The link keeps `3d`, `pitch`, `bearing`, `terrain`,
+  `exaggeration` and `objects3d`.
 - **Place search** ("Go to Place", left of the basemap switcher, the width of the Copernicus Browser search field): the
   location search of map.geo.admin.ch, from two characters, results as you type (arrow keys and Enter work). A result
   zooms to its extent (municipality, district, canton) or to its point at the zoom of the result (1:25,000 when it has
@@ -287,13 +323,15 @@ The swissEO Browser therefore always uses the physical reflectance.
   order lies in Switzerland) or degrees, minutes, seconds with N / E, and MGRS; the single result names the point in
   LV95 and goes there at 1:25,000 with a pin. Points more than 50 km outside Switzerland are reported as outside the map.
 - **Date selection as in Copernicus Browser**: a link without a date opens on the latest date with data;
-  ‹ › jump to the previous / next date with data, the arrow button jumps to the latest one. The calendar,
+  ‹ › jump to the previous / next date with data, and so do the Left / Right keys of the keyboard everywhere
+  outside text fields, sliders and dialogs, also with the map focused (issue #80; Up / Down still pan the map);
+  the arrow button jumps to the latest one. The calendar,
   ‹ › and the grey "no data" date only consider acquisitions that **reach the map view**: the swath edge
   runs diagonally through each mosaic, so the data footprint of every relative orbit (`ORBIT_NR`) is read
   once from the coarsest B04 overview (≈ 640 m) and the calendar updates when the map moves.
   When a layer shows another day than the selected one (the nearest swissEO VHI day, the NDVIdiff / NDVIz product
   nearest to the date), the date is grey in the menu and in the date box at the top left of the map, and the box
-  names the day of the data below it (*swissEO VHI v100 11.11.2026*; issue #56).
+  names the day of the data below it (*swissEO VHI v100 11.11.2026*; issue #56). DiscoCH takes the nearest map of the same year.
   The calendar marks days with data, has month / year pull-downs and a maximum cloud-coverage slider
   (cloud cover of the whole mosaic, from its `metadata.json`, as the tile cloud cover in Copernicus). Several orbits acquired on the same day are mosaicked
   (most recent on top; a pixel that is masked or without data in one scene is taken from the next). The AOI statistics,
@@ -301,20 +339,25 @@ The swissEO Browser therefore always uses the physical reflectance.
 - **Configurations**: as the themes of the Copernicus Browser, the *Configuration* pull-down lists the
   layers for a task; each layer keeps its own data source, and the calendar shows the dates of the
   selected layer's source:
-  - *Default*: composites (true color, false color, urban, Highlight Optimized Natural Color, SWIR, agriculture, geology,
-    Barren Soil), indices (NDVI,
-    NDWI, moisture index, NDSI, NBR, AOT, SAVI, **swissEO VHI** forest and vegetation, **swissEO NDVIdiff**),
-    masks & quality (scene classification, cloud mask, terrain);
+  - *Default*: composites (true color, false color, Highlight Optimized Natural Color), indices (**swissEO VHI**
+    vegetation, **swissEO NDVIdiff**, swissEO NDVIz, NDVI, EVI, moisture index, NDWI, NDSI, NBR), masks & quality
+    (scene classification, cloud mask, terrain) and, apart in the group *BETA* (integration only), SWIR, SAVI,
+    false color (urban), geology, AOT, NDDI and NDDI change vs. the previous year;
   - *Agriculture* ([#52](https://github.com/swisstopo/topo-swisseobrowser/issues/52)): true color (TCI) and the
     indices Agroscope recommends for crops, NDVI, EVI, **NDRE** (red edge, B05 and B08) and **MTVI2** (B03, B04,
-    B08), masked by default to the farmland of the BLW Nutzungsflächen (every category but forest,
-    `lnf:a.dw.dp.r.o.dk.g.s.h.u.so.v`);
-  - *Drought*: true color (TCI), NDVI, EVI, moisture index, Moisture Stress, swissEO VHI forest / vegetation, swissEO NDVIdiff,
-    **swissEO NDVIdiff v200 BETA**, **swissEO NDVIdiff v200_MVC BETA**, **swissEO NDVIdiff v200_Median BETA**, swissEO NDVIz, NDDI, NDDI change vs. the previous year and the NDVI difference to a reference date;
-  - *Drought 2026*: only the **highlights** (no layer list); each story opens the true color of its two dates;
-  - *Forest*: true color (TCI), NDVI, EVI, swissEO VHI forest, **VHI cumulative deficit**, **VHI days in extreme
-    stress**, swissEO NDVIdiff, swissEO NDVIdiff v200 BETA, swissEO NDVIdiff v200_MVC BETA and _Median BETA, swissEO NDVIz, NDVI difference to a reference date, Normalized Burn
-    Ratio, moisture index and the **Forest Disturbance Classification**.
+    B08), then Barren Soil, agriculture and Moisture Stress (BETA), masked by default to the farmland of the BLW
+    Nutzungsflächen (every category but forest, `lnf:a.dw.dp.r.o.dk.g.s.h.u.so.v`);
+  - *Forest*: true color (TCI), swissEO VHI forest, swissEO NDVIdiff, swissEO NDVIz, NDVI, EVI, moisture index,
+    Normalized Burn Ratio, then, as BETA, the NDVI difference to a reference date, **DiscoCH probability of leaf
+    discoloration**, **VHI cumulative deficit**, **VHI days in extreme stress**, **swissEO NDVIdiff v200 BETA**,
+    v200_MVC BETA and v200_Median BETA and the **Forest Disturbance Classification**;
+  - *Drought 2026*: only the **highlights** (no layer list); each story opens the true color of its two dates. Such
+    events stand below the line `----- Events -----`, which cannot be chosen
+    ([#84](https://github.com/swisstopo/topo-swisseobrowser/issues/84); `section` in `catalog/configurations.yaml`).
+
+  The former configuration *Drought* was dissolved into these three
+  ([#85](https://github.com/swisstopo/topo-swisseobrowser/issues/85)); a link with `themeId=DROUGHT` opens its layer
+  in the first configuration that has it, without a warning.
 - **Highlights** (*Drought 2026*): story cards as in the Copernicus Browser (live thumbnail, title,
   dates, chevron). Clicking a card opens it on the map (the place at a fixed resolution and the TCI of the
   two dates as a split at 50 %, earlier date left, with a swipe handle) and the card turns blue; clicking
@@ -346,6 +389,10 @@ The swissEO Browser therefore always uses the physical reflectance.
   (Gitelson & Merzlyak 1994); MTVI2 = 1.5 × [1.2 × (ρ(B08) − ρ(B03)) − 2.5 × (ρ(B04) − ρ(B03))] /
   √[(2 × ρ(B08) + 1)² − (6 × ρ(B08) − 5 × √ρ(B04)) − 0.5] (Haboudane et al. 2004); both on the reflectance ρ with
   negative values set to 0, references and typical values in the layer description.
+  NDVI is drawn from 0 to 1 with batlowW of Fabio Crameri's
+  [Scientific colour maps](https://www.fabiocrameri.ch/colourmaps/), reversed (white at 0, dark blue at 1), and below 0
+  in grey: the green ramp of the EO Browser saturated above 0.6, so forest looked uniformly dark green
+  ([#89](https://github.com/swisstopo/topo-swisseobrowser/issues/89)); NDRE and MTVI2 keep that green ramp.
   VHI: forest and vegetation (WMS), and the season sums VHI cumulative deficit and VHI days in extreme stress
   (from the daily forest COGs). Layers are listed with a small raster preview as icon (the same in every configuration):
   the Copernicus Browser thumbnails, and for the swissEO-specific layers previews rendered by the page from swissEO data
@@ -354,11 +401,13 @@ The swissEO Browser therefore always uses the physical reflectance.
   layer's default settings in the configuration that offers it, pixels without data in light grey, then reduced:
   - Forest east of Brugg (2'664'200 / 1'262'700, 2.56 km, 2026-08-08): swissEO NDVIz, VHI cumulative deficit, VHI days
     in extreme stress, Forest Disturbance Classification.
-  - Open land in the Seetal (2'662'000 / 1'236'300, 2.56 km, 2026-07-04): NDRE, NDDI, NDDI change; MTVI2 likewise, with
+  - Open land in the Seetal (2'662'000 / 1'236'300, 2.56 km, 2026-07-04): NDVI, NDRE, NDDI, NDDI change; MTVI2 likewise, with
     an artificial lake (MTVI2 colours of water) so that it differs from NDRE.
   - Cloud mask: 20 km around Aarau (2'642'720 / 1'250'160), 2026-08-30. Terrain: Aletsch (2'645'000 / 1'143'000,
     2.56 km), 2026-08-13.
   - swissEO VHI forest, swissEO VHI vegetation and swissEO NDVIdiff v200_MVC: cut from views of the map.
+  - DiscoCH: Jura at the Weissenstein, Oberdorf SO (2'600'330 to 2'605'450 / 1'230'880 to 1'236'000, 5.12 km), 2026-08-29, computed
+    from the COG with the colours of the layer.
 
   Drawn from the colour legend (artificial rasters, each with its own pattern, as real data made them look alike):
   swissEO NDVIdiff (stable forest with spots of loss), v200 (a regional gradient of loss) and v200_Median (bands) on the
@@ -380,6 +429,23 @@ The swissEO Browser therefore always uses the physical reflectance.
     earlier ([test_reprocess_ndvidiff_csde.py](https://github.com/swisstopo/topo-satromo-v2/blob/dev-20261006/main_functions/test_reprocess_ndvidiff_csde.py)),
     clipped to forest. The window nearest to the selected date is shown; colours as swissEO NDVIdiff. Read
     with geotiff.js it matches a rasterio read exactly (test area near Aarau, 2026-08-31).
+  - *DiscoCH probability of leaf discoloration* (`discoch`): beta, data of WSL, not an official product. The probability
+    (0–100 %) of early leaf discoloration of beech-dominated forest, predicted by the DiscoCH model (Bloom et al. 2026,
+    [doi:10.1016/j.jag.2026.105394](https://doi.org/10.1016/j.jag.2026.105394)) from Sentinel-2 time series, every 5 days
+    from 5 June to 28 September 2026. Limited by WSL to the modelled distribution of European beech (Wüest et al.
+    2021), a broadleaf proportion above 75 % (Waser et al. 2021), a high continuity of the Sentinel-2 time series and no
+    likely forest management or disturbance in 2025/2026; everything else is no data. Retrospective: each date uses all
+    observations of the season within the interpolation kernel, also later ones. Colours and range of WSL: 0 % `#0A2F1F`,
+    25 % `#228B22`, 50 % `#5EAC2A`, 75 % `#9ACD32`, 100 % `#FFFF00`, linear between the stops.
+    **Dates:** the bucket has a *static* STAC catalogue, which cannot be searched; the page reads its `collection.json` once
+    and takes the dates from the item links, so maps that WSL adds appear without a change of the page. The COG is
+    addressed by its name (`cogs/discoch-retro/DiscoCH_RETRO_<YYYY-MM-DD>.tif`, the `href` of the item's asset). The map
+    nearest to the selected date **of the same year** is shown; a year without maps shows none, so that a comparison of
+    two years never shows the same map twice. ‹ ›, the arrow button and the calendar know all its dates.
+    Credit on the map and in the exports: *DiscoCH © WSL, CC BY 4.0*.
+    **Complete product** (`complete` in `SOURCES`): the maps are finished and masked by WSL, so the statistics have
+    no *masked* share and no *Min. valid pixels*: every map counts. The time series is drawn from 0 % to the highest value of the area
+    (mean + σ, the band kept within 0–100 %), the histogram has classes of 2 % (the values are whole percents).
   - *swissEO NDVIdiff v200_MVC BETA* (`ndvidiff22`) and *swissEO NDVIdiff v200_Median BETA* (`ndvidiff23`): tests computed
     in the page, not official products. The user picks a **window of 7, 16, 30 or 60 days** ending on the selected
     date (layer menu, link `days`, default 30); any day can be selected. Every S2-SR acquisition of the window that passes
@@ -415,7 +481,8 @@ The swissEO Browser therefore always uses the physical reflectance.
   - *VHI cumulative deficit* and *VHI days in extreme stress* (Forest): the
     two season indicators of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html),
     which shows them per warning region, computed here **per pixel** from the daily swissEO VHI v100 forest
-    COGs (10 m). For every day from 1 April to the selected day (at most 31 October), a VHI below 40
+    COGs (10 m, daily since April 2017, so the seasons start in 2017; the monthly 30 m maps before are not
+    counted). For every day from 1 April to the selected day (at most 31 October), a VHI below 40
     (*stressed*) adds 40 − VHI to the deficit, and a VHI below 10 (*extremely stressed*) counts as a day in
     extreme stress (in total, not consecutively). Only days with a VHI value count (110 and 255 are
     skipped): after long cloudy periods the VHI is missing once its 7-day window has passed, so the deficit
@@ -467,8 +534,8 @@ The swissEO Browser therefore always uses the physical reflectance.
 - **Layer list**: clicking a layer shows it (check mark). Clicking the active layer again hides it, so
   only the background map is shown (no check mark, a hint above the list); one more click shows it again.
   The layer menu (legend, masks, effects) opens and closes with the chevron; on start it is closed unless
-  the link opens it. Choosing a layer opens its menu, except True color, whose menu stays closed until the
-  chevron opens it.
+  the link opens it. Choosing a layer opens its menu, except True color's; once the chevron has closed or
+  opened a menu, every layer chosen afterwards keeps that state, True color included (issue #79).
 - **Layer pull-down**
   - the Copernicus Browser title, description and "More info" link (Sentinel Hub custom-scripts page;
     swisstopo product page for True color L2A and the swissEO-specific layers); `</>` shows the formula
@@ -485,7 +552,8 @@ The swissEO Browser therefore always uses the physical reflectance.
     ([#14](https://github.com/swisstopo/topo-swisseobrowser/issues/14): in November, with a low sun, 40 % of the pixels
     there are that dark and were left empty). The footprint comes from the TCI's internal mask at about 160 m;
     the edge zone is computed once per scene;
-  - masks: clouds and cloud shadows (OmniCloudMask), terrain shadow (terrain mask 200), **low illumination**
+  - masks (Sentinel-2 layers; the products read from their own COGs, swissEO NDVIdiff, NDVIz, NDVIdiff v200 BETA and DiscoCH,
+    are finished maps and offer only the custom mask): clouds and cloud shadows (OmniCloudMask), terrain shadow (terrain mask 200), **low illumination**
     ([#53](https://github.com/swisstopo/topo-swisseobrowser/issues/53): a solar incidence angle of the terrain mask
     at or above a threshold, default 70°, adjustable in the layer menu from 0 to 90°, so slopes the sun hardly
     lights are left out; off by default, also in the AOI statistics and the 32-bit export), a vegetation
@@ -511,7 +579,7 @@ The swissEO Browser therefore always uses the physical reflectance.
   remove and zoom to each entry (each titled with its layer name, prefixed by the data source only for
   the S2-SR layers). With the split effect a handle on the map swipes the top layer, with the
   date of each side next to it. **Each entry shows the date of the data it actually shows**, not the date it was added
-  with: the nearest product for swissEO NDVIdiff, NDVIz and NDVIdiff v200 BETA (e.g. *2026-07-31* for a layer added on
+  with: the nearest product for swissEO NDVIdiff, NDVIz, NDVIdiff v200 BETA and DiscoCH (e.g. *2026-07-31* for a layer added on
   2026-08-13), the VHI day (the nearest one if the chosen day has none; also the end of the VHI season sums) or the
   S2-SR date (*no data* when there is none). The same date is used next to the swipe handle and in the image downloads.
 - **WMS / WMTS** (button next to Compare in the configuration card, as the Copernicus Browser *WMS / WMTS* collection):
@@ -534,7 +602,9 @@ The swissEO Browser therefore always uses the physical reflectance.
     line and the layer's details say so);
   - permalink: `panel=wms` with `wmsUrl`, `wmsLayer` and `wmsOpacity`; external layers in the compare list keep their
     service URL, type and layer name in `compareLayers`.
-- **Area of interest**: draw a rectangle (axis-aligned in LV95) or polygon, or import KML/KMZ, GPX, WKT,
+- **Area of interest**: draw a rectangle (axis-aligned in LV95) or polygon (on a touch screen the tools read taps
+  from the touch events, as iOS may drop the click a tap would make; a tap on the first or the last vertex finishes
+  a polygon), or import KML/KMZ, GPX, WKT,
   GeoJSON, a zipped Shapefile, an MGRS / GEOREF cell or a bounding box (WGS84, LV95 and LV03 coordinates
   are detected). Files can be uploaded or **loaded from a URL** (KML, KMZ, GPX, GeoJSON / JSON including API or
   WFS URLs returning GeoJSON, WKT, zipped Shapefile; the type comes from the extension, otherwise from
@@ -552,7 +622,9 @@ The swissEO Browser therefore always uses the physical reflectance.
     read), and reports which dates were not reached by that day's orbit and which were fully masked. Clouds can additionally be excluded with the scene classification (SCL 3, 8, 9, 10),
     which catches clouds OmniCloudMask misses, and the area can be restricted to forest or to all
     vegetation (the share of valid pixels then refers to the masked area); a custom mask that is switched
-    on for the layer restricts the area in the same way. VHI, NDVIdiff and NDVIz statistics are read from
+    on for the layer restricts the area in the same way. When a product of
+    another day is shown (VHI, NDVIdiff, NDVIz, DiscoCH), the heading, the file name and the row `data_date` of the CSV name
+    that day. VHI, NDVIdiff, NDVIz and DiscoCH statistics are read from
     their COGs; the two-date layers report the difference (and the change
     report of the NDVI Analyst method) instead of a time series, the VHI season layers the season curve.
     For a large AOI the statistics use coarser grids read from the COG overviews: up to 320 cells across for the
@@ -568,7 +640,23 @@ The swissEO Browser therefore always uses the physical reflectance.
     independent rasterio computation (720,000 cells; mean, σ, minimum and maximum equal, median and percentiles within
     ±0.00025). The vegetation mask grids are kept (the last 24), so a series reads each mask once instead of once per
     date. The VHI season layers keep their season curve on the coarse grid.
+    The date axis is labelled with years, months or days, by the span. When the range covers more than one calendar
+    year, *Display* switches between *Continuous* and *By year* ([#71](https://github.com/swisstopo/topo-swisseobrowser/issues/71)):
+    one line per calendar year on a month-day axis (29 February between 28 February and 1 March), the year of the end
+    of the range thick and blue (no ± σ band, which only the continuous display has), the other years grey, the min and
+    max year orange and green. These
+    are the years with the lowest and highest mean of their valid dates from 1 January to the month-day of the last date
+    of the reference year, among the years that the range covers from 1 January and that have at least 5 valid dates in
+    that period (fewer when no year has 5, as for the products with three maps a year); a line breaks where a year has
+    no valid date for more than 31 days (the continuous display joins it; the monthly maps stay joined). Switching redraws what has been read, also
+    after Stop.
   - *Spectral explorer*: mean surface reflectance of all 12 bands (± σ), with CSV download.
+- **Windows** ([#62](https://github.com/swisstopo/topo-swisseobrowser/issues/62)): *Statistical info*, the spectral
+  explorer, the image download and the timelapse float over the map, which stays usable behind them (no backdrop).
+  They move by their title bar (mouse, pen or touch; the place is kept for the session) and shrink to it with the
+  button next to × or a double click on the title; minimised, they keep working. Escape closes the window in front.
+  The download and the timelapse follow the view and the AOI; a changed AOI computes the selected date of the
+  statistics and the spectral explorer again (the time series on *Compute*), and removing the AOI closes both.
 - **Image download**: three tabs as in the Copernicus Browser:
   - *Basic*: the current view as PNG or JPG, with captions (datasource, date, scale bar) and an optional
     description, map overlays, legend, crop to AOI and an optional AOI outline; works in compare mode and in 3D.
@@ -631,7 +719,7 @@ The swissEO Browser therefore always uses the physical reflectance.
   a clicked location; for the two-date layers the index
   on both sides and the difference; for the window composites (NDVIdiff v200_MVC / _Median BETA) both composites, the
   number of clear observations in each window and the difference; for the Forest Disturbance Classification the class; for VHI,
-  NDVIdiff, NDVIdiff v200 BETA and NDVIz the product value; for the VHI season layers the cumulative
+  NDVIdiff, NDVIdiff v200 BETA, NDVIz and DiscoCH the product value; for the VHI season layers the cumulative
   deficit, the days with VHI below 10 and the days with a VHI value.
 - **Coordinates**: positions are LV95 (EPSG:2056) everywhere: the map centre in the permalink
   (`center=2703331.08,1133878.99`, as on map.geo.admin.ch), the mouse position at the bottom right, the compare entries,
@@ -643,12 +731,12 @@ The swissEO Browser therefore always uses the physical reflectance.
   layers, the open WMS / WMTS service and layer, basemap and label overlay, AOI, 3D with tilt and direction); the *Copy link* icon (chain) at the top left of the map
   copies it. Areas and custom masks loaded from a URL are shared as that URL;
   areas imported from a file only when they are small, masks from a file never.
-- **Feedback and issues** (Info tab, end of the *not for operational use* notice), as in
+- **Feedback and issues** (Info tab, *Feedback* card), as in
   [topo-drought-briefing](https://github.com/swisstopo/topo-drought-briefing): every message carries the **permalink of the
   current view** and a one-line summary of what is on the map (layer, id, date of its data, BETA; the compare list or the
   WMS / WMTS layer), so a sentence or two is enough. A local copy links to the same view on the public website.
-  - *Feedback*: an e-mail to david.oesch@swisstopo.ch and joan.sturm@swisstopo.ch, opened in the mail app of the computer;
-    a dialog shows the addresses, the subject and the text to copy as well, since a browser cannot tell whether a mail
+  - *Feedback*: an e-mail to the team address geodata@swisstopo.ch (issue #81), opened in the mail app of the computer;
+    a dialog shows the address, the subject and the text to copy as well, since a browser cannot tell whether a mail
     app is set up (issue #44);
   - *Report an issue / improvement*: a new GitHub issue in this repository whose title and text the viewer writes
     (URL parameters `title` and `body`), with the permalink, the layer and, for problems, the browser already in it, and
@@ -794,41 +882,42 @@ the copy next to the page when it is served from the repository, otherwise (for 
 the README of `main` on GitHub.
 
 <!-- verification:start -->
-- [x] `true`: True color *(Default, Agriculture, Drought, Forest)*
+- [x] `true`: True color *(Default, Agriculture, Forest)*
 - [x] `nir`: False color *(Default)*
-- [x] `urban`: False color (urban) *(Default)*
-- [x] `swir`: SWIR *(Default)*
-- [ ] `agri`: Agriculture *(Default)*
+- [ ] `urban`: False color (urban) *(Default)*
+- [ ] `swir`: SWIR *(Default)*
+- [ ] `agri`: Agriculture *(Agriculture)*
 - [ ] `geo`: Geology 12, 8, 2 *(Default)*
-- [x] `ndvi`: NDVI *(Default, Agriculture, Drought, Forest)*
+- [x] `ndvi`: NDVI *(Default, Agriculture, Forest)*
 - [x] `ndwi`: NDWI *(Default)*
-- [x] `ndmi`: Moisture index *(Default, Drought, Forest)*
+- [x] `ndmi`: Moisture index *(Default, Forest)*
 - [x] `ndsi`: NDSI *(Default)*
 - [x] `nbr`: Normalized Burn Ratio (NBR) *(Default, Forest)*
 - [ ] `aot`: Aerosol optical thickness *(Default)*
 - [x] `scl`: Scene classification map *(Default)*
 - [x] `cloud`: Cloud mask *(Default)*
 - [x] `terrain`: Terrain / solar incidence *(Default)*
-- [x] `vhi`: swissEO VHI forest *(Default, Drought, Forest)*
-- [x] `vhiveg`: swissEO VHI vegetation *(Default, Drought)*
-- [x] `evi`: EVI *(Agriculture, Drought, Forest)*
-- [x] `savi`: SAVI *(Default)*
-- [ ] `ndre`: NDRE *(Agriculture)*
-- [ ] `mtvi2`: MTVI2 *(Agriculture)*
-- [x] `barren`: Barren Soil *(Default)*
-- [ ] `mstress`: Moisture Stress *(Drought)*
+- [x] `vhi`: swissEO VHI forest *(Forest)*
+- [x] `vhiveg`: swissEO VHI vegetation *(Default)*
+- [x] `evi`: EVI *(Default, Agriculture, Forest)*
+- [ ] `savi`: SAVI *(Default)*
+- [x] `ndre`: NDRE *(Agriculture)*, approved by Agroscope
+- [x] `mtvi2`: MTVI2 *(Agriculture)*, approved by Agroscope
+- [ ] `barren`: Barren Soil *(Agriculture)*
+- [ ] `mstress`: Moisture Stress *(Agriculture)*
 - [x] `hon`: Highlight Optimized Natural Color *(Default)*
-- [x] `ndvidiff`: swissEO NDVIdiff *(Default, Drought, Forest)*
-- [x] `ndviz`: swissEO NDVIz *(Drought, Forest)*
-- [ ] `ndvidiff2`: swissEO NDVIdiff v200 BETA *(Drought, Forest)*
-- [x] `vhidef`: VHI cumulative deficit *(Forest)*, checked by FOEN
-- [x] `vhiext`: VHI days in extreme stress *(Forest)*, checked by FOEN
+- [x] `ndvidiff`: swissEO NDVIdiff *(Default, Forest)*
+- [x] `ndviz`: swissEO NDVIz *(Default, Forest)*
+- [ ] `ndvidiff2`: swissEO NDVIdiff v200 BETA *(Forest)*
+- [ ] `discoch`: DiscoCH probability of leaf discoloration *(Forest)*
+- [ ] `vhidef`: VHI cumulative deficit *(Forest)*
+- [ ] `vhiext`: VHI days in extreme stress *(Forest)*
 - [ ] `fdc`: Forest Disturbance Classification *(Forest)*
-- [ ] `nddi`: NDDI *(Drought)*
-- [ ] `nddichg`: NDDI change vs. previous year *(Drought)*
-- [x] `analyst`: NDVI difference to a reference date *(Drought, Forest)*
-- [ ] `ndvidiff22`: swissEO NDVIdiff v200_MVC BETA *(Drought, Forest)*
-- [ ] `ndvidiff23`: swissEO NDVIdiff v200_Median BETA *(Drought, Forest)*
+- [ ] `nddi`: NDDI *(Default)*
+- [ ] `nddichg`: NDDI change vs. previous year *(Default)*
+- [ ] `analyst`: NDVI difference to a reference date *(Forest)*
+- [ ] `ndvidiff22`: swissEO NDVIdiff v200_MVC BETA *(Forest)*
+- [ ] `ndvidiff23`: swissEO NDVIdiff v200_Median BETA *(Forest)*
 <!-- verification:end -->
 
 ### Limits of the browser
@@ -972,22 +1061,22 @@ warnings. To see a translation, serve the folder (`python -m http.server`) and o
 `swisseo-browser.html?lang=de`; on non-production hosts every key missing in the current language is named
 once in the browser console.
 
-**Production** offers only the languages a native speaker has reviewed, today English and German. The list
-is the line `offered='["en","de"]'` in [`deploy-prod.yml`](.github/workflows/deploy-prod.yml) (step *The
-languages production offers*), which writes it into the page and the help page as `const LANGS_OFFERED`;
-[`tools/assemble-local.ps1`](tools/assemble-local.ps1) reads the same line for a local production build. All
-translation files are deployed anyway, and integration offers all four languages.
+**Production** offers the languages of one line, today all four: `offered='["en","de","fr","it"]'` in
+[`deploy-prod.yml`](.github/workflows/deploy-prod.yml) (step *The languages production offers*), which writes it
+into the page and the help page as `const LANGS_OFFERED`; [`tools/assemble-local.ps1`](tools/assemble-local.ps1)
+reads the same line for a local production build. All translation files are deployed anyway, and integration
+always offers all four languages.
 
-To offer **French or Italian** in production once a native speaker has reviewed it:
+To take a language out of production (e.g. while its translation is reworked) or put it back:
 
-1. Check the translation on integration (`?lang=fr`, the help page included) and run
+1. Before putting it back, check the translation on integration (`?lang=fr`, the help page included) and run
    `python tools/check-locales.py`: it must report no errors and no keys still to translate.
-2. Add the language to that one line, e.g. `offered='["en","de","fr"]'` or `offered='["en","de","fr","it"]'`.
+2. Edit that one line, e.g. `offered='["en","de","fr"]'` without Italian.
 3. Optionally check the result locally: `powershell -File tools/assemble-local.ps1 -Env prod -Out _prod`
    (it runs `tools/check-dist.sh`, which fails if a file of an offered language is missing).
 4. Commit on `int` and merge into `main` through the pull request; the production deploy does the rest.
 
-Taking a language out again is the same edit in reverse. With one language the selector shows only EN.
+With one language the selector shows only EN.
 
 **The help screenshots** are in `docs/img/` (English) and `docs/img/<lng>/` (the others, under the same
 names); a missing one falls back to English. [`tools/screenshots/`](tools/screenshots/screenshots.mjs) takes all
@@ -1100,7 +1189,20 @@ The pinned CDN URLs remain in the page only as the fallback when it is opened as
 the `lib/` folder. MapLibre GL JS is an ES module, so the page script is a module too; proj4, pbf,
 vector-tile and vt-pbf also run inside MapLibre's workers. The decision trees of the Forest Disturbance
 Classification are converted into a module as well, so the served page compiles no code at runtime and
-works under a Content-Security-Policy without `'unsafe-eval'` (it needs `worker-src 'self' blob:`).
+works under a Content-Security-Policy without `'unsafe-eval'`. The page needs no policy to run; if one is set (CloudFront),
+use this one, tested, for every path, `lib/` included (a worker has the policy of its own response):
+
+```
+default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: blob:; frame-ancestors 'none'
+```
+
+- `blob:` in `script-src` **and** `connect-src`: MapLibre's workers fetch and import two scripts the page writes (the LV95
+  projection of GeoJSON sources, the label tiles). Without either one the labels are missing and areas of interest are drawn
+  in the wrong place.
+- `'wasm-unsafe-eval'` allows compiling WebAssembly and nothing else (no `eval`): Draco's decoder of the 3D objects. Without it the
+  page takes Draco's JavaScript decoder, about six times slower (`wasmAllowed`).
+- `worker-src blob:`: Draco's workers. `img-src blob:`: the textures of the tree models, which are image elements, not fetched
+  `blob:` URLs.
 
 | Library | Version | Licence | Source | Used for |
 | --- | --- | --- | --- | --- |
@@ -1115,6 +1217,8 @@ works under a Content-Security-Policy without `'unsafe-eval'` (it needs `worker-
 | [shpjs](https://github.com/calvinmetcalf/shapefile-js) | 6.2.0 | MIT | npm `shpjs` | Shapefile import |
 | [mgrs](https://github.com/proj4js/mgrs) | 2.2.0 | MIT | npm `mgrs` | MGRS grid references |
 | [gifenc](https://github.com/mattdesl/gifenc) | 1.0.3 | MIT | npm `gifenc` | timelapse GIF export |
+| [three.js](https://github.com/mrdoob/three.js) | 0.170.0 | MIT | npm `three` | 3D objects (with its GLTFLoader and DRACOLoader), one tree-shaken bundle |
+| [Draco](https://github.com/google/draco) decoder | as in three.js 0.170.0 | Apache-2.0 | npm `three` (`examples/jsm/libs/draco/gltf/`: `draco_decoder.wasm` with `draco_wasm_wrapper.js`, and `draco_decoder.js`) | meshes of the 3D objects (WebAssembly build, or the JavaScript build where a policy blocks WebAssembly) |
 | [i18next](https://github.com/i18next/i18next) | 27.1.3 | MIT | npm `i18next` | languages of the page and the help page |
 | [Forest Disturbance Classification](https://github.com/sentinel-hub/custom-scripts) | commit `0a071cf` | CC BY-SA 4.0 | sentinel-hub/custom-scripts (Joanneum Research, EvoLand) | `fdc` layer model, 150 decision trees converted to a module |
 | [WMS / WMTS provider list](https://github.com/geoadmin/web-mapviewer) | commit `3e5a2900` | BSD-3-Clause | geoadmin/web-mapviewer | WMS / WMTS panel suggestions |
@@ -1160,12 +1264,13 @@ Parameter names follow the Copernicus Browser where an equivalent exists.
 | `zoom` | `17` | Zoom level of the swisstopo LV95 grid (8 to 27; about 17 to 18 for a region; fractional values give resolutions between the grid levels, interpolated in scale; written with three decimals) |
 | `3d`, `pitch`, `bearing` | `true`, `60`, `160` | 3D terrain mode, with the tilt (0–75°) and the direction of view (degrees from north) |
 | `terrain`, `exaggeration` | `dsm`, `1.5` | 3D height model (`alti3d` = swissALTI3D near and swissALTIRegio far, the default; `alti` = swissALTIRegio 10 m; `dsm` = swissSURFACE3D 10 m) and vertical terrain scaling (0.5–3) |
+| `objects3d` | `buildings,trees,tlm` | 3D objects shown in 3D, comma-separated: `buildings`, `trees`, `tlm` (swissTLM3D: bridges, cableways); none without it |
 | `fromTime`, `toTime` | `2026-10-05T00:00:00.000Z` | Selected date |
 | `cloudCoverage` | `30` | Maximum cloud coverage in % |
 | `layerMenu` | `open` | The menu of the active layer is open (default: closed) |
 | `showLayer` | `false` | The active layer is hidden, only the background map is shown |
-| `themeId` | `DROUGHT` | Configuration: `DEFAULT`, `AGRICULTURE`, `DROUGHT`, `DROUGHT2026`, `FOREST` (when missing or not containing the layer, the first configuration with the layer is used) |
-| `layerId` | `ndvi` | `true`, `nir`, `urban`, `swir`, `agri`, `geo`, `barren`, `hon`, `ndvi`, `ndwi`, `ndmi`, `ndsi`, `nbr`, `aot`, `evi`, `savi`, `ndre`, `mtvi2`, `mstress`, `nddi`, `nddichg`, `analyst`, `fdc`, `scl`, `cloud`, `terrain` (S2-SR); `vhi`, `vhiveg` (VHI); `vhidef`, `vhiext` (VHI season sums); `ndvidiff`, `ndvidiff2` (v200 BETA), `ndvidiff22`, `ndvidiff23` (v200_MVC / _Median BETA, computed in the page), `ndviz` |
+| `themeId` | `FOREST` | Configuration: `DEFAULT`, `AGRICULTURE`, `FOREST`, `DROUGHT2026` (when missing or not containing the layer, the first configuration with the layer is used; the former `DROUGHT` does so without a warning) |
+| `layerId` | `ndvi` | `true`, `nir`, `urban`, `swir`, `agri`, `geo`, `barren`, `hon`, `ndvi`, `ndwi`, `ndmi`, `ndsi`, `nbr`, `aot`, `evi`, `savi`, `ndre`, `mtvi2`, `mstress`, `nddi`, `nddichg`, `analyst`, `fdc`, `scl`, `cloud`, `terrain` (S2-SR); `vhi`, `vhiveg` (VHI); `vhidef`, `vhiext` (VHI season sums); `ndvidiff`, `ndvidiff2` (v200 BETA), `ndvidiff22`, `ndvidiff23` (v200_MVC / _Median BETA, computed in the page), `ndviz`; `discoch` (WSL, BETA) |
 | `valueRange` | `[0,0.9]` | Colour-scale min/max of index and continuous layers |
 | `threshold` | `0.5` | NDSI snow threshold (default 0.42; above it snow is shown in blue, otherwise true colour, as in the Copernicus Browser); NDVI difference to a reference date change threshold (default −0.08) |
 | `refDate` | `2025-07-01` | Reference date of the two-date layers (default: the same day one year earlier) |
@@ -1220,13 +1325,13 @@ Example:
   areas, long date ranges and large prints take a while. Imports and custom masks have size limits (see
   *Limits of the browser*); areas and masks from files are not shared through links.
 - swissEO NDVIdiff v200 BETA is beta data from example files outside STAC; its list of windows is fixed in the page.
+- DiscoCH is read from a bucket of WSL (SWITCH): when it is not reachable the layer shows *Catalogue request failed*, the other
+  layers are not affected.
 - WMS / WMTS: only services that allow cross-origin requests (CORS) can be read, and only over HTTPS; layers that the
   service offers in none of LV95, LV03, Web Mercator, UTM 32N and WGS84 cannot be shown. Layers not in LV95 are placed on
   the LV95 grid per tile (accurate to about a pixel), not reprojected per pixel. Services whose images come without
   CORS headers cannot be shown at all (WebGL); the timelapse, statistics and pixel inspector only work with the swissEO layers.
   Only the default style and the default time of a layer are used.
-- The French and Italian translations have not yet been reviewed by native speakers, so production offers
-  English and German only (see [Languages](#languages)).
 
 ## Credits and terms
 
@@ -1235,7 +1340,8 @@ Example:
   contain modified Copernicus Sentinel data. 3D terrain: [swissALTI3D](https://www.swisstopo.admin.ch/en/height-model-swissalti3d), [swissALTIRegio](https://www.geocat.ch/datahub/dataset/f7f058e9-288b-4c55-8f4e-6360880dbb59) and swissSURFACE3D
   © swisstopo. Masks: [Forest Type NFI](https://doi.org/10.16904/1000001.7) © WSL (Waser et al. 2025, funded by the BAFU);
   [ETH tree species](https://arxiv.org/abs/2611.08095) © Zhou et al. 2026 (ETH Zürich), CC BY-NC 4.0 (non-commercial use only);
-  [Nutzungsflächen](https://www.geocat.ch/datahub/dataset/ae183bc4-5c91-467e-89bc-85f390340efb) © BLW and the cantons. Layers of other WMS / WMTS services
+  [Nutzungsflächen](https://www.geocat.ch/datahub/dataset/ae183bc4-5c91-467e-89bc-85f390340efb) © BLW and the cantons. [DiscoCH](https://doi.org/10.1016/j.jag.2026.105394)
+  (BETA) © WSL (Bloom et al. 2026), CC BY 4.0. Layers of other WMS / WMTS services
   © their providers.
 - User-interface workflow modelled on the [Copernicus Browser](https://browser.dataspace.copernicus.eu/)
   by the Copernicus Data Space Ecosystem ([eu-cdse/copernicus-browser](https://github.com/eu-cdse/copernicus-browser):
@@ -1248,9 +1354,10 @@ Example:
   search, Confederation logo and Swiss flag, list of external WMS / WMTS providers), [RaffiBienz/ndvi_analyst](https://github.com/RaffiBienz/ndvi_analyst) (NDVI Analyst of
   the Canton of Aargau), [Open-EO/openeo-community-examples](https://github.com/Open-EO/openeo-community-examples)
   (NDDI drought notebook), the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html)
-  (cumulative VHI deficit and days in extreme stress), [sentinel-hub/custom-scripts](https://github.com/sentinel-hub/custom-scripts)
+  (cumulative VHI deficit and days in extreme stress), the [Scientific colour maps](https://doi.org/10.5281/zenodo.1243862)
+  by Fabio Crameri (batlowW for NDVI, MIT licence), [sentinel-hub/custom-scripts](https://github.com/sentinel-hub/custom-scripts)
   (index definitions and visualisations; Forest Disturbance Classification by Joanneum Research, EvoLand); libraries [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js),
-  [proj4js](https://github.com/proj4js/proj4js), [geotiff.js](https://github.com/geotiffjs/geotiff.js),
+  [proj4js](https://github.com/proj4js/proj4js), [three.js](https://github.com/mrdoob/three.js), [geotiff.js](https://github.com/geotiffjs/geotiff.js),
   [pbf](https://github.com/mapbox/pbf), [vector-tile-js](https://github.com/mapbox/vector-tile-js),
   [vt-pbf](https://github.com/maplibre/vt-pbf), [togeojson](https://github.com/placemark/togeojson), [shpjs](https://github.com/calvinmetcalf/shapefile-js),
   [mgrs](https://github.com/proj4js/mgrs), [JSZip](https://github.com/Stuk/jszip) and
@@ -1260,7 +1367,7 @@ Example:
   (Philipp Reich, 10 August 2026) and [SRF Meteo](https://www.srf.ch/meteo/meteo-stories/trockenheit-in-der-schweiz-die-duerre-aus-der-vogelperspektive)
   (Roman Brogli, Timothy Schwitter, 9 July 2026) and [Blick](https://www.blick.ch/schweiz/ostschweiz/thurgau/untersee-faellt-auf-tiefsten-august-wert-seit-1930/49bvg7s)
   (12 August 2026), shortened and translated; the images are swissEO S2-SR TCI.
-- Please note that AI (Claude Code with the Opus 5.5 model, medium effort) was used extensively to prepare this website, adapting it from the Copernicus Browser. The indices were edited and tested manually in QGIS or with rasterio and GDAL. Not for operational use.
+- Please note that AI (Claude Code with the Opus 5.5 model, medium effort) was used extensively to prepare this website, adapting it from the Copernicus Browser. The indices were edited and tested manually in QGIS or with rasterio and GDAL.
 - The repository keeps the upstream MIT license ([LICENSE.md](LICENSE.md)): the layer titles and
   descriptions in `COP_META` and the thumbnails in `public/previews/` come from the Copernicus Browser (except the
   `swisseo-*.png` previews, rendered from swissEO data).

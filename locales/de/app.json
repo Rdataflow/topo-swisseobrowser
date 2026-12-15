@@ -5,7 +5,9 @@
     "copyFailed": "Kopieren fehlgeschlagen: {{msg}}",
     "create": "Interessengebiet erstellen",
     "drawPoly": "Klicken, um Eckpunkte zu setzen; Doppelklick oder Klick auf den ersten Punkt beendet. Esc bricht ab.",
+    "drawPolyTouch": "Tippen, um Eckpunkte zu setzen; Tippen auf den ersten oder letzten Punkt beendet. Erneutes Tippen auf das Werkzeug bricht ab.",
     "drawRect": "Zwei gegenüberliegende Ecken anklicken. Esc bricht ab.",
+    "drawRectTouch": "Zwei gegenüberliegende Ecken antippen. Erneutes Tippen auf das Werkzeug bricht ab.",
     "remove": "Interessengebiet entfernen",
     "selfCross": "Der Umriss darf sich nicht selbst schneiden: Punkt anderswo setzen. Esc bricht ab."
   },
@@ -120,7 +122,6 @@
   "configurations": {
     "AGRICULTURE": "Landwirtschaft",
     "DEFAULT": "Standard",
-    "DROUGHT": "Trockenheit",
     "DROUGHT2026": "Trockenheit 2026",
     "FOREST": "Wald"
   },
@@ -130,9 +131,9 @@
     "goToTheLatest": "Zum neuesten Datum mit Daten",
     "maxCloudCoverage": "Max. Bewölkung:",
     "maximumCloudCoverage": "Maximale Bewölkung",
-    "nextDateWithData": "Nächstes Datum mit Daten",
+    "nextDateWithData": "Nächstes Datum mit Daten (→)",
     "nextMonth": "Nächster Monat",
-    "previousDateWithData": "Vorheriges Datum mit Daten",
+    "previousDateWithData": "Vorheriges Datum mit Daten (←)",
     "previousMonth": "Vorheriger Monat"
   },
   "dateInfo": {
@@ -145,6 +146,7 @@
     "noReference": "ohne Referenz verglichen (keine innerhalb von ±20 Tagen um den {{date}})",
     "none": "keine",
     "note2m": "Zweimonatsmosaike mit Ende 31. Juli, 31. August und 30. September",
+    "note5d": "alle 5 Tage eine Karte von Juni bis September",
     "noteMonthly": "veröffentlicht für Ende Juli, August und September",
     "seasonStart": "Die Saison beginnt am 1. April: Wählen Sie einen späteren Tag.",
     "seasonSums": "Saisonsummen vom 1. April bis {{day}}, über die täglichen VHI-Waldkarten (die erste Ansicht dauert eine Weile).",
@@ -237,8 +239,11 @@
       "vegetationMask": "Vegetationsmaske"
     },
     "statistics": {
+      "byYear": "Nach Jahr",
       "close": "Schliessen",
       "compute": "Berechnen",
+      "continuous": "Fortlaufend",
+      "display": "Darstellung",
       "downloadCsv": "CSV herunterladen",
       "excludeCloudsAndCloud": "Wolken und Wolkenschatten ausschliessen (OmniCloudMask 1–3)",
       "excludeCloudsFromThe": "Wolken aus der Szenenklassifikation ausschliessen (SCL 3, 8, 9, 10)",
@@ -275,7 +280,8 @@
       "standard": "Standard",
       "sunShadingOfThe": "Sonnenschattierung des Geländes (Glühbirnen-Schaltfläche)",
       "theShadingLightsThe": "Die Schattierung beleuchtet das Höhenmodell aus Richtung und Höhe der Sonne in der Kartenmitte (siehe <i>Sonnenzeit</i>). Himmel, von Bergen geworfene Schatten, Blendenflecke und Anaglyphen-Stereo sind in dieser Kartenbibliothek nicht verfügbar.<br>Quellen: <a href=\"https://www.swisstopo.admin.ch/de/hoehenmodell-swissalti3d\" target=\"_blank\" rel=\"noopener\">swissALTI3D</a> (0,5 m, in der Nähe; weiter weg und ausserhalb der Schweiz swissALTIRegio), <a href=\"https://www.geocat.ch/datahub/dataset/f7f058e9-288b-4c55-8f4e-6360880dbb59\" target=\"_blank\" rel=\"noopener\">swissALTIRegio</a> (Metadaten auf geocat.ch), <a href=\"https://www.swisstopo.admin.ch/de/hoehenmodell-swisssurface3d\" target=\"_blank\" rel=\"noopener\">swissSURFACE3D</a> (von swissEO auf 10 m umgerechnet).",
-      "verticalTerrainScaling": "Vertikale Überhöhung des Geländes"
+      "verticalTerrainScaling": "Vertikale Überhöhung des Geländes",
+      "objShadow": "Schatten der 3D-Gebäude, -Bäume und -Brücken (mit der Sonnenschattierung; Ebenen-Schaltfläche, <i>3D-Objekte</i>)"
     },
     "timelapse": {
       "adaptiveGainBrightScenes": "Adaptive Verstärkung (helle Szenen)",
@@ -319,9 +325,8 @@
     "feedback": {
       "title": "Rückmeldung per E-Mail",
       "close": "Schliessen",
-      "intro": "Ihr Mailprogramm sollte sich jetzt mit einer vorbereiteten Nachricht öffnen. Falls nichts geschieht (auf diesem Computer ist kein Mailprogramm eingerichtet), kopieren Sie die Adressen und den Text in ein beliebiges Mailprogramm.",
+      "intro": "Ihr Mailprogramm sollte sich jetzt mit einer vorbereiteten Nachricht öffnen. Falls nichts geschieht (auf diesem Computer ist kein Mailprogramm eingerichtet), kopieren Sie die Adresse und den Text in ein beliebiges Mailprogramm.",
       "to": "An",
-      "cc": "Cc",
       "subject": "Betreff",
       "copy": "Kopieren",
       "copyText": "Text kopieren",
@@ -336,6 +341,10 @@
       "post": "Hochformat-Beitrag 4:5 · 1080 × 1350 px",
       "square": "Quadrat 1:1 · 1080 × 1080 px",
       "landscape": "Querformat 16:9 · 1920 × 1080 px"
+    },
+    "window": {
+      "minimise": "Minimieren",
+      "restore": "Wiederherstellen"
     }
   },
   "env": {
@@ -389,6 +398,7 @@
     "wmsWmts": "WMS / WMTS:"
   },
   "groups": {
+    "beta": "BETA",
     "composites": "Komposite",
     "indices": "Indizes",
     "layers": "Ebenen",
@@ -510,7 +520,7 @@
     "openAGithubIssue": "Ein GitHub-Issue mit dem Link auf Ihre aktuelle Ansicht eröffnen",
     "reportAnIssueImprovement": "Problem oder Verbesserung melden",
     "selectedDate": "Gewähltes Datum",
-    "swisstopoOpenGovernmentData": "© swisstopo, <a href=\"https://www.swisstopo.admin.ch/ogd-conditions\" target=\"_blank\">Open Government Data</a>: die swissEO-Produkte, das 3D-Gelände (<a href=\"https://www.swisstopo.admin.ch/de/hoehenmodell-swissalti3d\" target=\"_blank\" rel=\"noopener\">swissALTI3D</a>, <a href=\"https://www.geocat.ch/datahub/dataset/f7f058e9-288b-4c55-8f4e-6360880dbb59\" target=\"_blank\" rel=\"noopener\">swissALTIRegio</a>, swissSURFACE3D), die Hintergrundkarten und die Beschriftungen; swissEO VHI gemeinsam mit <a href=\"https://www.meteoschweiz.admin.ch\" target=\"_blank\" rel=\"noopener\">MeteoSchweiz</a>. Die swissEO-Produkte enthalten modifizierte Copernicus-Sentinel-Daten. <a href=\"https://doi.org/10.16904/1000001.7\" target=\"_blank\" rel=\"noopener\">Waldmischungsgrad LFI</a> © WSL (Waser et al. 2025, finanziert vom BAFU). <a href=\"https://arxiv.org/abs/2611.08095\" target=\"_blank\" rel=\"noopener\">ETH-Baumarten</a> © Zhou et al. 2026 (ETH Zürich), lizenziert unter CC BY-NC 4.0: nur für nicht kommerzielle Nutzung. <a href=\"https://www.geocat.ch/datahub/dataset/ae183bc4-5c91-467e-89bc-85f390340efb\" target=\"_blank\" rel=\"noopener\">Nutzungsflächen</a> © BLW und die Kantone. Ebenen anderer WMS- / WMTS-Dienste: © die jeweiligen Anbieter. Nicht für den operationellen Einsatz. Quellcode, Dokumentation und Issues: <a href=\"https://github.com/swisstopo/topo-swisseobrowser\" target=\"_blank\" rel=\"noopener\">github.com/swisstopo/topo-swisseobrowser</a>.",
+    "swisstopoOpenGovernmentData": "© swisstopo, <a href=\"https://www.swisstopo.admin.ch/ogd-conditions\" target=\"_blank\">Open Government Data</a>: die swissEO-Produkte, das 3D-Gelände (<a href=\"https://www.swisstopo.admin.ch/de/hoehenmodell-swissalti3d\" target=\"_blank\" rel=\"noopener\">swissALTI3D</a>, <a href=\"https://www.geocat.ch/datahub/dataset/f7f058e9-288b-4c55-8f4e-6360880dbb59\" target=\"_blank\" rel=\"noopener\">swissALTIRegio</a>, swissSURFACE3D), die Hintergrundkarten und die Beschriftungen; swissEO VHI gemeinsam mit <a href=\"https://www.meteoschweiz.admin.ch\" target=\"_blank\" rel=\"noopener\">MeteoSchweiz</a>. Die swissEO-Produkte enthalten modifizierte Copernicus-Sentinel-Daten. <a href=\"https://doi.org/10.16904/1000001.7\" target=\"_blank\" rel=\"noopener\">Waldmischungsgrad LFI</a> © WSL (Waser et al. 2025, finanziert vom BAFU). <a href=\"https://arxiv.org/abs/2611.08095\" target=\"_blank\" rel=\"noopener\">ETH-Baumarten</a> © Zhou et al. 2026 (ETH Zürich), lizenziert unter CC BY-NC 4.0: nur für nicht kommerzielle Nutzung. <a href=\"https://www.geocat.ch/datahub/dataset/ae183bc4-5c91-467e-89bc-85f390340efb\" target=\"_blank\" rel=\"noopener\">Nutzungsflächen</a> © BLW und die Kantone. Ebenen anderer WMS- / WMTS-Dienste: © die jeweiligen Anbieter. Quellcode, Dokumentation und Issues: <a href=\"https://github.com/swisstopo/topo-swisseobrowser\" target=\"_blank\" rel=\"noopener\">github.com/swisstopo/topo-swisseobrowser</a>.",
     "terms": "Rechtliches",
     "theHelpPageExplains": "Die <a href=\"docs/index.html\" target=\"_blank\" rel=\"noopener\">Hilfeseite</a> erklärt jede Funktion mit Bildschirmfotos und enthält eine Anleitung für den ersten Besuch. Das <a href=\"https://github.com/swisstopo/topo-swisseobrowser#readme\" target=\"_blank\" rel=\"noopener\">README</a> beschreibt die Produkte und Dienste hinter den Ebenen, die Skalierung und die No-data-Werte jedes Assets, die Formeln, die Grenzen des Browsers und die <a href=\"https://github.com/swisstopo/topo-swisseobrowser#layer-verification\" target=\"_blank\" rel=\"noopener\">Ebenenprüfung</a>, die bestimmt, welche Ebenen die Marke <span class=\"ver\">BETA</span> tragen.",
     "writeAnEMail": "E-Mail mit dem Link auf Ihre aktuelle Ansicht schreiben (öffnet Ihr Mailprogramm)",
@@ -676,6 +686,11 @@
       "name": "Wolkenmaske",
       "subtitle": "Aus dem Wolkenmasken-Band OmniCloudMask"
     },
+    "discoch": {
+      "description": "# DiscoCH Wahrscheinlichkeit der Verfärbung\n\n**Betaversion, kein offizielles Produkt.** Wahrscheinlichkeit der frühen Laubverfärbung für buchendominierte Wälder der Schweiz mit 10 m Auflösung, alle 5 Tage von Juni bis September 2026, vorhergesagt mit dem Modell **DiscoCH** der WSL (Bloom et al. 2026) aus Sentinel-2-Zeitreihen: von 0 % (dunkelgrün) bis 100 % (gelb).\n\nDie Vorhersagen beschränken sich auf die modellierte Verbreitung der Buche (Wüest et al. 2021), auf Flächen mit einem Laubholzanteil über 75 % (Waser et al. 2021), auf Flächen mit durchgehenden Sentinel-2-Zeitreihen und auf Flächen, auf denen eine kürzliche (2025/2026) Bewirtschaftung oder Störung des Waldes unwahrscheinlich ist. Alles Übrige hat keine Daten.\n\nDas Produkt ist rückblickend: Jedes Datum verwendet alle Beobachtungen der Saison innerhalb des Interpolationskerns, auch spätere. Angezeigt wird die Karte desselben Jahres, die dem gewählten Datum am nächsten liegt; ein Jahr ohne Karten zeigt keine. Herausgezoomt wirkt der Wald breiter, als er ist, weil ein grobes Pixel gezeichnet wird, sobald eines seiner 10-m-Pixel einen Wert hat.\n\n**Quelle:** WSL, Eidgenössische Forschungsanstalt für Wald, Schnee und Landschaft, lizenziert unter CC BY 4.0. Publikation: [doi:10.1016/j.jag.2026.105394](https://doi.org/10.1016/j.jag.2026.105394). Daten: [STAC-Katalog der WSL](https://browser.moregeo.it/external/zhc-c.s3.cloud.switch.ch/discoch/discoch-retro/collection.json).",
+      "name": "DiscoCH Wahrscheinlichkeit der Verfärbung",
+      "subtitle": "Buchendominierter Wald, alle 5 Tage von Juni bis September (WSL)"
+    },
     "evi": {
       "description": "# Enhanced Vegetation Index (EVI)\n\nDer EVI ist ein «optimierter» Vegetationsindex, da er Bodenhintergrundsignale und atmosphärische Einflüsse korrigiert. Er ist besonders nützlich in Gebieten mit dichtem Kronendach. Der Wertebereich des EVI reicht von -1 bis 1, gesunde Vegetation liegt meist zwischen 0,20 und 0,80.\n\n\n\nMehr Informationen [hier](https://custom-scripts.sentinel-hub.com/sentinel-2/evi/) und [hier.](https://en.wikipedia.org/wiki/Enhanced_vegetation_index)",
       "name": "EVI",
@@ -727,7 +742,7 @@
       "subtitle": "Aus der Bandkombination (B3 - B11)/(B3 + B11)"
     },
     "ndvi": {
-      "description": "# Normalized Difference Vegetation Index (NDVI)\n\nDer NDVI ist ein einfacher, aber wirksamer Index zur Quantifizierung grüner Vegetation. Er misst den Zustand der Vegetation anhand der Art, wie Pflanzen Licht bestimmter Wellenlängen reflektieren. Der Wertebereich des NDVI reicht von -1 bis 1. Negative Werte (gegen -1) entsprechen Wasser. Werte nahe null (-0,1 bis 0,1) entsprechen in der Regel vegetationslosen Flächen aus Fels, Sand oder Schnee. Niedrige positive Werte stehen für Sträucher und Grasland (etwa 0,2 bis 0,4), hohe Werte für Wälder der gemässigten Zone und Regenwälder (gegen 1).\n\nMehr Informationen [hier](https://custom-scripts.sentinel-hub.com/sentinel-2/ndvi/).",
+      "description": "# Normalized Difference Vegetation Index (NDVI)\n\nDer NDVI ist ein einfacher, aber wirksamer Index zur Quantifizierung grüner Vegetation. Er misst den Zustand der Vegetation anhand der Art, wie Pflanzen Licht bestimmter Wellenlängen reflektieren. Der Wertebereich des NDVI reicht von -1 bis 1. Negative Werte (gegen -1) entsprechen Wasser. Werte nahe null (-0,1 bis 0,1) entsprechen in der Regel vegetationslosen Flächen aus Fels, Sand oder Schnee. Niedrige positive Werte stehen für Sträucher und Grasland (etwa 0,2 bis 0,4), hohe Werte für Wälder der gemässigten Zone und Regenwälder (gegen 1).\n\nFarben: batlowW (umgekehrt) aus den [Scientific colour maps](https://www.fabiocrameri.ch/colourmaps/) von Fabio Crameri.\n\nMehr Informationen [hier](https://custom-scripts.sentinel-hub.com/sentinel-2/ndvi/).",
       "name": "NDVI",
       "subtitle": "Aus der Bandkombination (B8 - B4)/(B8 + B4)"
     },
@@ -789,23 +804,23 @@
     "vhi": {
       "description": "Karte des Waldzustandes basierend auf dem VHI (Vegetation Health Index), der den aktuellen Zustand des Waldes im Verhältnis zu historischen Daten 1991-2020 abbildet. Der Index basiert auf Satellitendaten (Meteosat, Landsat 5,7,8 und Sentinel-2) unterschiedlicher räumlicher Auflösung zusammengefasst in einer aggregierten Auflösung von zehn respektive dreissig Metern. Der VHI setzt sich aus zwei Komponenten zusammen: der eine Teil (VCI - Vegetation Condition Index) bildet die lokalen biophysikalischen Gegebenheiten der Vegetation ab und der andere Teil (TCI - Thermal Condition Index) charakterisiert die klimatischen Bedingungen (Temperatur). Beide Teile stellen die aktuelle Situation im Verhältnis zu einer Referenzperiode dar. Kombiniert wird der VHI für die Beurteilung von Trockenheit und anderen Störungen oder Stressfaktoren benutzt - je tiefer der Wert, desto stärker der Stress und dessen Auswirkung auf die Vegetation. Werte von 100 runter auf 60 stehen für einen exzellenten Vegetationszustand, Werte bis 50 sind gut, Werte bis 40 normal einzuordnen. Unter 40 zeigt die Vegetation Stresssymptome, ist bis 30 leicht gestresst, bis 20 gestresst, bis 10 sehr gestresst und Werte unter 10 weisen einen extrem gestressten Vegetationszustand auf. In der Kartendarstellung wird die Waldfläche gezeigt, die einen robusten Indikator für den regionalen Vegetationszustand liefert. Der Datensatz wurde in Zusammenarbeit mit MeteoSchweiz für das Trockenheitsportal des Bundes entwickelt.Enthält geänderte Copernicus Sentinel-Daten.",
       "name": "swissEO VHI Wald",
-      "note": "Dargestellt von wms.geo.admin.ch. No-data = 110.",
+      "note": "Dargestellt von wms.geo.admin.ch. No-data = 110. Bis März 2017 eine monatliche Karte mit 30 m, seit April 2017 eine tägliche Karte mit 10 m.",
       "subtitle": "Vegetation Health Index über Wald, gegenüber 1991–2020"
     },
     "vhidef": {
-      "description": "# Kumuliertes VHI-Defizit\n\nDas kumulierte Waldzustandsdefizit des [Waldtrockenheit-Dashboards](https://waldtrockenheit-dashboard.vercel.app/vhi.html), hier **pro Pixel** statt pro Warnregion berechnet. Für jeden Tag vom 1. April bis zum gewählten Tag (höchstens 31. Oktober) trägt die tägliche swissEO-VHI-Waldkarte 40 − VHI bei, wo der VHI unter 40 liegt, der Schwelle für *gestresst*; ein VHI von 40 oder mehr trägt nichts bei. Ein sehr tiefer VHI erhöht die Summe daher stark, und die Summe kann während der Saison nur wachsen.\n\nNur Tage mit einem VHI-Wert zählen. In langen Perioden ohne Satellitenbilder fehlt der VHI, sobald sein 7-Tage-Fenster vorbei ist; diese Tage tragen nichts bei und das Defizit kann unterschätzt werden. Pixelabfrage und Statistik zeigen die Anzahl Tage mit Daten. Nur Pixel innerhalb der VHI-Waldmaske zählen (Nichtwald bleibt transparent). Das Dashboard bewertet jede Region gegenüber ihrer Klimatologie 2018 bis 2025; pro Pixel bräuchte dies acht Saisons täglicher Karten, deshalb verwenden die Farben hier eine feste Skala (einstellbar).\n\nDie Summen werden im Browser aus den täglichen COGs (rund 30 pro Monat) berechnet, deshalb dauert die erste Ansicht einer Saison eine Weile; die Summen bleiben für die Sitzung erhalten, und beim Vorwärtsblättern durch die Daten (oder in einem Zeitraffer) werden nur die Tage dazwischen gelesen.\n\nMehr Informationen [hier](https://www.swisstopo.admin.ch/de/satellitenbilder-swisseo-vhi).",
+      "description": "# Kumuliertes VHI-Defizit\n\nDas kumulierte Waldzustandsdefizit des [Waldtrockenheit-Dashboards](https://waldtrockenheit-dashboard.vercel.app/vhi.html), hier **pro Pixel** statt pro Warnregion berechnet. Für jeden Tag vom 1. April bis zum gewählten Tag (höchstens 31. Oktober) trägt die tägliche swissEO-VHI-Waldkarte 40 − VHI bei, wo der VHI unter 40 liegt, der Schwelle für *gestresst*; ein VHI von 40 oder mehr trägt nichts bei. Ein sehr tiefer VHI erhöht die Summe daher stark, und die Summe kann während der Saison nur wachsen.\n\nNur Tage mit einem VHI-Wert zählen. In langen Perioden ohne Satellitenbilder fehlt der VHI, sobald sein 7-Tage-Fenster vorbei ist; diese Tage tragen nichts bei und das Defizit kann unterschätzt werden. Pixelabfrage und Statistik zeigen die Anzahl Tage mit Daten. Tägliche Karten gibt es seit April 2017 (vorher ist der VHI eine monatliche Karte), deshalb beginnen die Saisons 2017. Nur Pixel innerhalb der VHI-Waldmaske zählen (Nichtwald bleibt transparent). Das Dashboard bewertet jede Region gegenüber ihrer Klimatologie 2018 bis 2025; pro Pixel bräuchte dies acht Saisons täglicher Karten, deshalb verwenden die Farben hier eine feste Skala (einstellbar).\n\nDie Summen werden im Browser aus den täglichen COGs (rund 30 pro Monat) berechnet, deshalb dauert die erste Ansicht einer Saison eine Weile; die Summen bleiben für die Sitzung erhalten, und beim Vorwärtsblättern durch die Daten (oder in einem Zeitraffer) werden nur die Tage dazwischen gelesen.\n\nMehr Informationen [hier](https://www.swisstopo.admin.ch/de/satellitenbilder-swisseo-vhi).",
       "name": "Kumuliertes VHI-Defizit",
       "subtitle": "Kumuliertes Waldzustandsdefizit Σ(40 − VHI) seit 1. April (Wald)"
     },
     "vhiext": {
-      "description": "# VHI-Tage in extremem Stress\n\nDie Anzahl Tage in extremem Stress des [Waldtrockenheit-Dashboards](https://waldtrockenheit-dashboard.vercel.app/vhi.html), berechnet **pro Pixel**: die Tage vom 1. April bis zum gewählten Tag (höchstens 31. Oktober), an denen die tägliche swissEO-VHI-Waldkarte unter 10 liegt (*extrem gestresst*). Wie im Dashboard werden die Tage insgesamt gezählt, nicht aufeinanderfolgend, denn ein Zähler aufeinanderfolgender Tage würde bei jeder kurzen kühlen oder nassen Phase zurückgesetzt, ohne dass sich der Wald tatsächlich erholt. Klassen wie im Dashboard: 0, 1 bis 5, 6 bis 15, 16 bis 30 und mehr als 30 Tage.\n\nTage ohne VHI-Wert zählen nicht (siehe *Kumuliertes VHI-Defizit*).\n\nMehr Informationen [hier](https://www.swisstopo.admin.ch/de/satellitenbilder-swisseo-vhi).",
+      "description": "# VHI-Tage in extremem Stress\n\nDie Anzahl Tage in extremem Stress des [Waldtrockenheit-Dashboards](https://waldtrockenheit-dashboard.vercel.app/vhi.html), berechnet **pro Pixel**: die Tage vom 1. April bis zum gewählten Tag (höchstens 31. Oktober), an denen die tägliche swissEO-VHI-Waldkarte unter 10 liegt (*extrem gestresst*). Wie im Dashboard werden die Tage insgesamt gezählt, nicht aufeinanderfolgend, denn ein Zähler aufeinanderfolgender Tage würde bei jeder kurzen kühlen oder nassen Phase zurückgesetzt, ohne dass sich der Wald tatsächlich erholt. Klassen wie im Dashboard: 0, 1 bis 5, 6 bis 15, 16 bis 30 und mehr als 30 Tage.\n\nTage ohne VHI-Wert zählen nicht, und die Saisons beginnen 2017 (siehe *Kumuliertes VHI-Defizit*).\n\nMehr Informationen [hier](https://www.swisstopo.admin.ch/de/satellitenbilder-swisseo-vhi).",
       "name": "VHI-Tage in extremem Stress",
       "subtitle": "Anzahl Tage mit VHI unter 10 seit 1. April (Wald)"
     },
     "vhiveg": {
       "description": "Karte des Vegetationszustandes basierend auf dem VHI (Vegetation Health Index), der den aktuellen Zustand der Vegetation im Verhältnis zu historischen Daten 1991-2020 abbildet. Der Index basiert auf Satellitendaten (Meteosat, Landsat 5,7,8 und Sentinel-2) unterschiedlicher räumlicher Auflösung zusammengefasst in einer aggregierten Auflösung von zehn respektive dreissig Metern. Der VHI setzt sich aus zwei Komponenten zusammen: der eine Teil (VCI - Vegetation Condition Index) bildet die lokalen biophysikalischen Gegebenheiten der Vegetation ab und der andere Teil (TCI - Thermal Condition Index) charakterisiert die klimatischen Bedingungen (Temperatur). Beide Teile stellen die aktuelle Situation im Verhältnis zu einer Referenzperiode dar. Kombiniert wird der VHI für die Beurteilung von Trockenheit und anderen Störungen oder Stressfaktoren benutzt - je tiefer der Wert, desto stärker der Stress und dessen Auswirkung auf die Vegetation. Werte von 100 runter auf 60 stehen für einen exzellenten Vegetationszustand, Werte bis 50 sind gut, Werte bis 40 normal einzuordnen. Unter 40 zeigt die Vegetation Stresssymptome, ist bis 30 leicht gestresst, bis 20 gestresst, bis 10 sehr gestresst und Werte unter 10 weisen einen extrem gestressten Vegetationszustand auf. In der Kartendarstellung wird die gesamte Vegetationsfläche gezeigt, um eine komplette Übersicht des regionalen Vegetationszustandes darzustellen. Der Datensatz wurde in Zusammenarbeit mit MeteoSchweiz für das Trockenheitsportal des Bundes entwickelt.Enthält geänderte Copernicus Sentinel-Daten.",
       "name": "swissEO VHI Vegetation",
-      "note": "Dargestellt von wms.geo.admin.ch. No-data = 110.",
+      "note": "Dargestellt von wms.geo.admin.ch. No-data = 110. Bis März 2017 eine monatliche Karte mit 30 m, seit April 2017 eine tägliche Karte mit 10 m.",
       "subtitle": "Vegetation Health Index über alle Vegetation, gegenüber 1991–2020"
     },
     "ndre": {
@@ -915,6 +930,12 @@
       "tiltDown": "Zur Ansicht senkrecht von oben kippen",
       "turnKnob": "Ziehen, um die Karte zu drehen und zu kippen; Doppelklick: Norden oben, Ansicht senkrecht von oben",
       "north": "Norden oben"
+    },
+    "obj3dTitle": "3D-Objekte",
+    "obj3d": {
+      "buildings": "3D-Gebäude",
+      "trees": "3D-Bäume",
+      "tlm": "3D-Brücken, Seilbahnen"
     }
   },
   "mask": {
@@ -996,7 +1017,8 @@
     "processor": "Prozessor",
     "product": "Produkt",
     "shift": "Mittlere Verschiebung (px)",
-    "stac": "Im swisstopo-STAC-Browser öffnen"
+    "stac": "Im swisstopo-STAC-Browser öffnen",
+    "stacOther": "Im STAC-Browser öffnen (Katalog des Anbieters)"
   },
   "search": {
     "coordinate": "Koordinate",
@@ -1016,20 +1038,36 @@
     "yDef": "Mittel Σ(40 − VHI)",
     "yExt": "mittlere Tage VHI < 10"
   },
+  "sections": {
+    "events": "Ereignisse"
+  },
   "series": {
+    "aoiChanged": "Das Interessengebiet hat sich geändert: Berechnen liest die Zeitreihe neu.",
     "badRange": "Wählen Sie einen gültigen Datumsbereich.",
     "cloudCover": "Wolkenbedeckung von {{got}} / {{n}} Szenen wird gelesen…",
     "coarse": "Eine Zelle von {{res}} m vermischt, was in ihr liegt, und die Masken werden in dieser Grösse angewendet: Wählen Sie oben Volle Auflösung (10 m).",
+    "coarseMix": "Eine Zelle von {{res}} m vermischt, was in ihr liegt: Wählen Sie oben Volle Auflösung (10 m).",
     "failed": "Zeitreihe fehlgeschlagen: {{msg}}",
+    "maxYear": "Max: {{year}}",
     "mean": "Mittel {{mean}} ± {{sd}}",
+    "meanOnly": "(Mittel)",
     "meanSd": "(Mittel ± σ)",
+    "minYear": "Min: {{year}}",
     "none": "Keine Aufnahmen in diesem Bereich.",
+    "otherYears": "Übrige Jahre",
     "progress": "{{n}} / {{total}} Daten werden gelesen (Raster {{res}} m) · bisher {{valid}} mit gültigen Pixeln. Stopp behält, was gelesen wurde.",
     "progressS2": "{{n}} / {{total}} Daten werden gelesen, die wolkenärmsten zuerst (Raster {{res}} m) · bisher {{valid}} mit gültigen Pixeln. Stopp behält, was gelesen wurde.",
     "summary": "{{n}} Daten auf einem Raster von {{res}} m: {{valid}} mit gültigen Pixeln, {{masked}} vollständig maskiert, {{notCov}} vom Orbit des Tages nicht erfasst.",
     "summaryHint": "Daten unter dem Mindestanteil gültiger Pixel werden ausgeblendet; für Details mit der Maus über einen Punkt fahren.",
+    "summaryProduct": "{{n}} Daten auf einem Raster von {{res}} m; für Details mit der Maus über einen Punkt fahren.",
+    "summaryProductStopped": "Gestoppt nach {{n}} von {{total}} Daten auf einem Raster von {{res}} m; für Details mit der Maus über einen Punkt fahren.",
     "summaryStopped": "Gestoppt nach {{n}} von {{total}} Daten auf einem Raster von {{res}} m: {{valid}} mit gültigen Pixeln, {{masked}} vollständig maskiert, {{notCov}} vom Orbit des Tages nicht erfasst.",
-    "valid": "gültig {{pct}} %"
+    "valid": "gültig {{pct}} %",
+    "yearsGap": "Eine Linie bricht ab, wo ein Jahr mehr als 31 Tage kein gültiges Datum hat.",
+    "yearsMeans": "Mittel: {{vals}}.",
+    "yearsNone": "Weniger als zwei Jahre erfüllen die Bedingung, daher gibt es kein Min- und Max-Jahr.",
+    "yearsRule_one": "Min und Max: die Jahre mit dem tiefsten und dem höchsten Mittel ihrer gültigen Daten vom 1. Januar bis {{day}}, dem letzten Datum von {{ref}}, unter den Jahren, die der Zeitraum ab dem 1. Januar abdeckt und die in dieser Zeit mindestens {{count}} gültiges Datum haben.",
+    "yearsRule_other": "Min und Max: die Jahre mit dem tiefsten und dem höchsten Mittel ihrer gültigen Daten vom 1. Januar bis {{day}}, dem letzten Datum von {{ref}}, unter den Jahren, die der Zeitraum ab dem 1. Januar abdeckt und die in dieser Zeit mindestens {{count}} gültige Daten haben."
   },
   "spectral": {
     "band": "Band",
@@ -1051,6 +1089,7 @@
     "cmaskOut": "Eigene Maske (ausserhalb der Polygone)",
     "computing10": "Berechnung in voller Auflösung…",
     "computing10Progress": "Berechnung in voller Auflösung: {{p}}",
+    "dataDay": "{{day}} (Daten, die dem {{date}} am nächsten liegen)",
     "diffHead": "{{date}} gegenüber der Referenz um den {{ref}} ({{dates}}, pro Zelle die erste klare) · verglichen werden Zellen, die auf beiden Seiten gültig sind (Wolken und Schatten wie oben gewählt maskiert).",
     "downloadCsv": "CSV herunterladen",
     "failed": "Lesen fehlgeschlagen: {{msg}}",
@@ -1062,6 +1101,7 @@
     "largeDiffer": "Die Werte können von einer 10-m-Analyse abweichen.",
     "largeEdge": "; der 3 × 3-Randfilter umfasst {{m}} m statt 30 m",
     "largeMix": "Eine Zelle vermischt, was in ihr liegt (zum Beispiel Wald und Feld), und die Masken werden in dieser Grösse angewendet",
+    "largeMixOnly": "Eine Zelle vermischt, was in ihr liegt (zum Beispiel Wald und Feld)",
     "largeTs": "<b>Grosses Gebiet:</b> Damit es schnell bleibt, verwendet die Statistik ein gröberes Raster aus den Übersichten der Daten (<b>{{gs}} m</b> für das gewählte Datum, <b>{{gt}} m</b> für die Zeitreihe).",
     "legendRange": "(Legendenbereich)",
     "mask": "Maske: {{name}}",
@@ -1080,6 +1120,7 @@
     "noTsDiff": "Für die Zwei-Daten-Ebenen gibt es keine Zeitreihen. Verwenden Sie für eine Zeitreihe den Index selbst (NDVI, NDDI).",
     "noTsSeason": "Die Saisonkurve oben ist die Zeitreihe dieser Ebene. Verwenden Sie swissEO VHI Wald für den täglichen VHI.",
     "noValid": "Keine gültigen Pixel (alle maskiert oder ausserhalb des Aufnahmestreifens).",
+    "noValue": "Kein Pixel mit einem Wert im Interessengebiet.",
     "noValues": "Noch keine gültigen Werte.",
     "note10Step": "; Median und Perzentile auf ±{{step}}",
     "note10_one": "{{cells}} Zellen von 10 m im Interessengebiet, verarbeitet in {{count}} Stück",
@@ -1111,13 +1152,15 @@
     "noDate": "Kein Datum mit Daten gefunden.",
     "noEarlier": "Kein früheres Datum mit Daten gefunden.",
     "noLater": "Kein späteres Datum mit Daten gefunden.",
+    "noProduct": "{{name}} hat keine Karte für {{year}}: Die Karten reichen vom {{from}} bis zum {{to}}.",
     "noVhi": "Kein VHI-Produkt innerhalb von ±45 Tagen um den {{date}}.",
     "searchLatest": "Das neueste Datum mit Daten wird gesucht…",
     "searchNext": "Nächstes Datum mit Daten wird gesucht…",
     "searchPrev": "Vorheriges Datum mit Daten wird gesucht…",
     "useArrows": "Mit ‹ › oder der Pfeil-Schaltfläche zu einem Datum mit Daten springen.",
     "vhiMaskFailed": "Die Waldmaske von swissEO VHI v100 konnte nicht geladen werden.",
-    "noAcqWindow": "Keine Aufnahme in den {{days}} Tagen bis <b>{{date}}</b>."
+    "noAcqWindow": "Keine Aufnahme in den {{days}} Tagen bis <b>{{date}}</b>.",
+    "obj3dFailed": "Konnte nicht geladen werden: {{name}}"
   },
   "sun": {
     "above": "Höhe {{alt}}° über dem Horizont.",

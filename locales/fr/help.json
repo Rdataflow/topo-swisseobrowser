@@ -45,7 +45,7 @@
     "td32": "Cartes de fond, noms sur la carte, Aller à un lieu",
     "td33": "swisstopo, map.geo.admin.ch",
     "td4": "swissEO VHI",
-    "td5": "Vegetation Health Index quotidien pour la forêt et toute la végétation, par rapport à 1991–2020 ; couches de saison VHI",
+    "td5": "Vegetation Health Index pour la forêt et toute la végétation, par rapport à 1991–2020 : mensuel à 30 m dès 1991, quotidien à 10 m depuis avril 2017 ; couches de saison VHI (dès 2017)",
     "td6": "<a href=\"https://www.swisstopo.admin.ch/fr/imagesatellite-swisseo-vhi\" target=\"_blank\" rel=\"noopener\">swisstopo</a>, <a href=\"https://www.meteosuisse.admin.ch\" target=\"_blank\" rel=\"noopener\">MétéoSuisse</a>",
     "td7": "swissEO NDVIdiff et NDVIz",
     "td8": "Changement du NDVI par rapport à l'année précédente et anomalie du NDVI, pour la forêt, fin juillet, août et septembre",
@@ -60,7 +60,10 @@
     "title5": "Limites",
     "td10a": "swissALTI3D",
     "td11a": "Modèle altimétrique de la vue 3D près de vous (par défaut), 0,5 m",
-    "td12a": "<a href=\"https://www.swisstopo.admin.ch/fr/modele-altimetrique-swissalti3d\" target=\"_blank\" rel=\"noopener\">swisstopo</a>"
+    "td12a": "<a href=\"https://www.swisstopo.admin.ch/fr/modele-altimetrique-swissalti3d\" target=\"_blank\" rel=\"noopener\">swisstopo</a>",
+    "td15a": "swissBUILDINGS3D, végétation 3D, swissTLM3D",
+    "td15b": "Bâtiments, arbres, ponts et téléphériques de la vue 3D (3D Tiles)",
+    "td15c": "swisstopo, 3d.geo.admin.ch (<a href=\"https://docs.geo.admin.ch/visualize-data/3d-tiles.html\" target=\"_blank\" rel=\"noopener\">3D Tiles</a>)"
   },
   "envbar": "<b>Version d'intégration pour les tests.</b> Pas pour un usage opérationnel : les couches et valeurs affichées ici ne sont pas validées et peuvent être fausses. La version officielle n'est pas encore publiée.",
   "footer": {
@@ -117,10 +120,10 @@
   "share": {
     "cap1": "<b>Fig. 22</b> Le retour et les quatre formulaires de signalement dans l'onglet Info.",
     "img1": "Onglet Info avec les boutons Retour et signalements",
-    "li1": "<b>Retour</b> ouvre un e-mail à l'équipe swissEO dans le programme de messagerie de votre ordinateur, ainsi qu'une fenêtre avec les adresses et le texte préparé à copier, au cas où aucune messagerie n'est configurée ;",
+    "li1": "<b>Retour</b> ouvre un e-mail à l'équipe swissEO dans le programme de messagerie de votre ordinateur, ainsi qu'une fenêtre avec l'adresse et le texte préparé à copier, au cas où aucune messagerie n'est configurée ;",
     "li2": "<b>Signaler un problème / une amélioration</b> ouvre un formulaire GitHub de l'un de quatre types : <i>Corriger ou modifier une couche</i>, <i>Modifier un texte ou une traduction</i>, <i>Signaler un problème général</i> ou <i>Proposer une amélioration</i>. Il faut pour cela un compte GitHub gratuit.",
     "p1": "La barre d'adresse est mise à jour à chaque modification : lieu, date, filtre de nuages, configuration et couche, le menu de couche ouvert, l'échelle de couleurs, les masques (aussi le masque de végétation avec ses classes, catégories, limites ou essences), les effets, la liste de comparaison, la couche WMS / WMTS, la carte de fond et les étiquettes, la zone d'intérêt, la vue 3D (inclinaison, direction, modèle altimétrique et exagération verticale) et la langue. Le bouton <b>Copier le lien</b> (icône de chaîne) la copie. Les liens utilisent des coordonnées suisses (LV95) pour le centre de la carte, comme map.geo.admin.ch.",
-    "p2": "En haut de l'onglet <b>Info</b>, sous l'avertissement <i>pas pour un usage opérationnel</i> :",
+    "p2": "En haut de l'onglet <b>Info</b> :",
     "p3": "Les deux contiennent déjà le lien vers exactement la vue que vous regardez et un résumé de ce qui est sur la carte : une ou deux phrases suffisent donc. Une valeur de l'inspecteur de pixels aide beaucoup quand quelque chose semble faux.",
     "p4": "<b>Protection des données.</b> Signaler un problème ouvre un formulaire prérempli sur GitHub, un service tiers aux États-Unis (GitHub, Inc.) ; tout ce que vous y soumettez est public, et le formulaire <i>problème général</i> contient la version de votre navigateur et la taille de la fenêtre. Le bouton <b>Retour</b> écrit plutôt un e-mail à swisstopo et n'implique aucun tiers en dehors de votre propre fournisseur de messagerie.",
     "title": "<span class=\"n\">3</span>Partage et retours",
@@ -159,7 +162,7 @@
     "box1": "<b>Astuce :</b> les nuages sont le plus grand obstacle. Si l'image est blanche, essayez un jour avant ou après, ou baissez le curseur des nuages pour que seuls les jours dégagés soient proposés.",
     "cap1": "<b>Fig. 3</b> Le calendrier marque les jours avec des images sur la vue actuelle de la carte.",
     "img1": "Calendrier avec les jours avec des données et le curseur des nuages",
-    "li1": "<span class=\"key\">‹</span> et <span class=\"key\">›</span> passent au jour précédent ou suivant <b>avec des données pour la zone visible</b> ;",
+    "li1": "<span class=\"key\">‹</span> et <span class=\"key\">›</span> passent au jour précédent ou suivant <b>avec des données pour la zone visible</b>, de même que les touches <span class=\"key\">←</span> et <span class=\"key\">→</span> du clavier (hors des champs de texte) ;",
     "li2": "le bouton fléché <span class=\"key\">↗</span> passe à l'image la plus récente ;",
     "li3": "le bouton rond ouvre le <b>calendrier</b> : les jours avec des données sont marqués ; le curseur fixe la couverture nuageuse maximale.",
     "p1": "Sentinel-2 survole la Suisse tous les quelques jours : il y a donc des images pour beaucoup de jours, mais pas pour tous. En haut du menu :",
@@ -170,7 +173,7 @@
     "box1": "<b>Que signifie BETA ?</b> Un <span class=\"beta\" style=\"margin:0\">BETA</span> rouge derrière le nom d'une couche signifie que cette couche n'a pas encore été vérifiée en profondeur. Ses valeurs peuvent être fausses. Les couches sans l'étiquette ont été vérifiées.",
     "cap1": "<b>Fig. 4</b> NDVI dans le Seeland le 13 août 2026, avec le menu de la couche ouvert (description, légende et échelle de couleurs).",
     "img1": "La couche NDVI avec son menu ouvert : description, légende et masques",
-    "li1": "Choisissez une <b>configuration</b> dans la liste déroulante : <i>Par défaut</i> (toutes les couches générales), <i>Agriculture</i>, <i>Sécheresse</i>, <i>Sécheresse 2026</i> (avec des récits) ou <i>Forêt</i>.",
+    "li1": "Choisissez une <b>configuration</b> dans la liste déroulante : <i>Par défaut</i> (toutes les couches générales), <i>Agriculture</i>, <i>Forêt</i> ou, sous la ligne <i>Événements</i>, <i>Sécheresse 2026</i> (avec des récits).",
     "li2": "Cliquez sur une couche dans la liste. Elle apparaît sur la carte et reçoit une coche. Un nouveau clic la masque.",
     "li3": "Ouvrez le menu de la couche avec le chevron <span class=\"key\">⌄</span> de la couche active : vous obtenez une description, la légende et les réglages.",
     "p1": "Une <b>couche</b> est une façon de regarder les données. <i>Couleurs naturelles</i> montre le paysage tel que vos yeux le verraient. D'autres couches rendent visible ce que l'œil ne voit pas : <i>Fausses couleurs</i> montre la végétation saine en rouge vif, le <i>NDVI</i> montre à quel point les plantes sont vertes et vitales, l'<i>Indice d'humidité</i> montre le stress hydrique.",
@@ -209,7 +212,8 @@
     "li2": "Faites glisser avec le <b>bouton droit de la souris</b> (ou maintenez <span class=\"key\">Ctrl</span> et faites glisser) pour incliner et tourner la vue ; sur un écran tactile, avec deux doigts. Sans bouton droit, utilisez la <b>navigation 3D</b> au-dessus des boutons de zoom : le disque du haut déplace la carte, celui du bas la tourne et l'incline ; son repère rouge indique le nord.",
     "li3": "Trois boutons de plus apparaissent au-dessus des outils : les <b>réglages 3D</b> (roue dentée), l'<b>ombrage solaire</b> (ampoule) et l'<b>heure solaire</b> (soleil). Le relief est éclairé par le soleil à l'heure de l'image satellite ; avec l'heure solaire, vous pouvez éclairer les montagnes comme le matin ou le soir.",
     "p1": "Le bouton <span class=\"key\">3D</span>, le dernier des outils, pose la carte et la couche satellite sur le relief.",
-    "title": "<span class=\"n\">8</span>Voir en 3D"
+    "title": "<span class=\"n\">8</span>Voir en 3D",
+    "li4": "Pour les localités et les forêts, ouvrez le bouton des couches et cochez <b>Bâtiments 3D</b> ou <b>Arbres 3D</b> sous <i>Objets 3D</i>, puis zoomez : ils ne sont dessinés qu'à proximité."
   },
   "t9": {
     "p1": "Le bouton image ouvre <b>Télécharger l'image</b>. <i>Simple</i> enregistre ce que vous voyez en PNG ou JPG, avec date, barre d'échelle et légende si vous le souhaitez (aussi une vue 3D). <i>Analytique</i> fournit des fichiers GeoTIFF avec les valeurs réelles pour un logiciel SIG comme QGIS. <i>Impression haute résolution</i> calcule la vue pour l'impression.",
@@ -217,6 +221,7 @@
   },
   "tools": {
     "p1": "Les outils sont les boutons en haut à droite de la carte, sous le <span class=\"key\">i</span>.",
+    "p2": "Les <b>statistiques</b>, l'<b>explorateur spectral</b>, le <b>téléchargement d'image</b> et le <b>timelapse</b> s'ouvrent dans des fenêtres au-dessus de la carte, qui reste utilisable derrière elles. Une fenêtre se déplace par sa barre de titre ; le bouton à côté de <b>×</b> (ou un double-clic sur le titre) la réduit à sa barre de titre et la rétablit, et <b>×</b> ou <span class=\"key\">Esc</span> ferme la fenêtre au premier plan. Une fenêtre réduite continue de travailler ; le téléchargement et le timelapse suivent la vue et la zone d'intérêt, et les statistiques recalculent la date choisie quand la zone change.",
     "title": "<span class=\"n\">2</span>Outils"
   },
   "tools-aoi": {
@@ -225,7 +230,7 @@
     "li1": "des fichiers : GeoJSON, KML / KMZ, GPX, WKT et Shapefiles zippés ;",
     "li2": "une URL vers un tel fichier (aussi des adresses d'API ou de WFS qui renvoient du GeoJSON) ; le serveur doit autoriser l'accès depuis d'autres sites web (CORS) ;",
     "li3": "une géométrie collée, une cellule de grille MGRS ou GEOREF, ou une emprise en coordonnées WGS84, LV95 ou LV03.",
-    "p1": "Le bouton pentagone ouvre trois options : <b>importer</b>, <b>rectangle</b> et <b>polygone</b>. Un polygone se termine par un double-clic ou un clic sur son premier sommet. Dessiner à nouveau ajoute un autre polygone. Les sommets restent modifiables : faites glisser un point blanc pour déplacer un sommet, faites glisser ou cliquez sur un point clair au milieu d'un côté pour en ajouter un, et cliquez avec le bouton droit sur un sommet pour le supprimer. Le contour ne peut pas se croiser. L'import accepte :",
+    "p1": "Le bouton pentagone ouvre trois options : <b>importer</b>, <b>rectangle</b> et <b>polygone</b>. Un polygone se termine par un double-clic ou un clic sur son premier sommet ; sur un smartphone ou une tablette, touchez les coins ou les sommets et touchez le premier ou le dernier sommet pour terminer. Dessiner à nouveau ajoute un autre polygone. Les sommets restent modifiables : faites glisser un point blanc pour déplacer un sommet, faites glisser ou cliquez sur un point clair au milieu d'un côté pour en ajouter un, et cliquez avec le bouton droit sur un sommet pour le supprimer. Le contour ne peut pas se croiser. L'import accepte :",
     "p2": "La barre d'outils de la zone copie la géométrie, affiche la surface, centre la carte, ouvre les <a href=\"#tools-stats\">statistiques</a> et l'<a href=\"#tools-spec\">explorateur spectral</a>, et télécharge la zone en GeoJSON. Les petites zones font partie des liens copiés ; les grandes zones issues d'un fichier non (la barre d'outils affiche alors <i>⚠ pas dans le lien</i>), tandis que les zones chargées depuis une URL sont partagées sous la forme de cette URL.",
     "title": "Zone d'intérêt"
   },
@@ -254,7 +259,8 @@
     "li1": "<b>Date choisie</b> : moyenne, écart type, médiane, percentiles et un histogramme aux couleurs de la légende ;",
     "li2": "<b>Série temporelle</b> : la moyenne sur une plage de dates, lue date par date (les moins nuageuses d'abord). Les nuages sont évalués sur votre zone, pas sur toute la scène ; vous pouvez aussi exclure les nuages avec la classification de la scène, l'ombre du relief, et restreindre la zone avec n'importe quel <a href=\"#vis-veg\">masque de végétation</a>. Le graphique et les valeurs peuvent être téléchargés en CSV.",
     "li3": "<b>Rapide (grille grossière)</b>, par défaut ;",
-    "li4": "<b>Pleine résolution (10 m)</b> : la date choisie et la série temporelle sont calculées à 10 m, par blocs de 1024 × 1024 cellules (environ 10 × 10 km). La date choisie montre les blocs terminés ; la série temporelle montre ses points au fur et à mesure de la lecture des dates, et <i>Arrêter</i> les conserve. Un canton prend quelques minutes, une série temporelle plus longtemps ; fermer la boîte de dialogue ou changer un réglage l'arrête. Les décomptes, la moyenne, l'écart type, le minimum et le maximum sont exacts, la médiane et les percentiles à une fraction de millième près.",
+    "li4": "<b>Pleine résolution (10 m)</b> : la date choisie et la série temporelle sont calculées à 10 m, par blocs de 1024 × 1024 cellules (environ 10 × 10 km). La date choisie montre les blocs terminés ; la série temporelle montre ses points au fur et à mesure de la lecture des dates, et <i>Arrêter</i> les conserve. Un canton prend quelques minutes, une série temporelle plus longtemps ; fermer la fenêtre ou changer un réglage l'arrête, la réduire non. Les décomptes, la moyenne, l'écart type, le minimum et le maximum sont exacts, la médiane et les percentiles à une fraction de millième près.",
+    "li5": "<b>Par année</b> : quand la période couvre plus d'une année civile, <i>Affichage</i> fait passer le graphique d'un axe des dates (<i>Continu</i>) à une ligne par année sur un axe de janvier à décembre, sans nouvelle lecture. L'année de la fin de la période est la ligne bleue épaisse (la bande ± σ n'existe que dans l'affichage continu), les autres années sont grises, et l'année <b>min</b> et l'année <b>max</b> sont en orange et en vert : les années dont la moyenne des dates valides du 1er janvier à la dernière date de l'année de référence est la plus basse et la plus haute, parmi les années que la période couvre dès le 1er janvier et qui ont au moins 5 dates valides sur cette période (moins pour les produits avec moins de cartes par an). La note sous le graphique indique ce jour et les moyennes. Une ligne s'interrompt là où une année n'a aucune date valide pendant plus de 31 jours (l'affichage continu relie ces lacunes par une droite).",
     "p1": "Pour la zone d'intérêt et la couche actuelle :",
     "p2": "Certaines couches présentent leurs résultats autrement : les couches à deux dates (changement de NDDI, différence de NDVI par rapport à une date de référence) donnent la différence et, pour la différence de NDVI, son rapport de changement (méthode du NDVI Analyst du canton d'Argovie) avec la surface masquée, la surface comparée et la surface touchée en hectares ; les couches de saison VHI donnent la courbe de la saison.",
     "p3": "Pour rester rapides, les statistiques d'une grande zone utilisent une grille plus grossière lue dans les aperçus des données, par exemple 133 m pour la date choisie et 200 m pour la série temporelle d'une zone large de 30 km. Une cellule mélange alors ce qu'elle contient, comme une prairie et la route voisine, et les masques sont appliqués à cette taille. Un encadré juste sous la ligne de la surface l'indique, nomme les deux grilles et propose un choix pour toute la boîte de dialogue :",
@@ -285,7 +291,7 @@
     "li10": "Le téléchargement d'image <b>Simple</b> enregistre la vue 3D telle que vous la voyez (PNG ou JPG, sans barre d'échelle, car une vue inclinée n'a pas d'échelle unique).",
     "li11": "La comparaison partagée nécessite la carte plane : en 3D, la liste de comparaison utilise donc l'effet <i>Opacité</i> ; les points forts s'ouvrent en 2D.",
     "li12": "Les statistiques, le téléchargement analytique, l'impression et le timelapse utilisent la zone autour du centre de la vue.",
-    "li13": "Les liens conservent la vue 3D avec son inclinaison et sa direction, le modèle altimétrique et l'exagération verticale.",
+    "li13": "Les liens conservent la vue 3D avec son inclinaison et sa direction, le modèle altimétrique, l'exagération verticale et les objets 3D.",
     "li2": "Faites glisser avec le <b>bouton droit de la souris</b>, ou maintenez <span class=\"key\">Ctrl</span> et faites glisser, pour incliner et tourner la vue ; sur un écran tactile, avec deux doigts. Déplacez et zoomez comme d'habitude. La <b>navigation 3D</b> au-dessus des boutons de zoom fait de même avec la souris seule : le disque du haut déplace la carte, celui du bas la tourne (gauche, droite) et l'incline (haut, bas). Cliquez sur une flèche pour un pas ou maintenez-la enfoncée ; faites glisser le bouton central, plus loin, plus vite. Le repère rouge indique toujours le nord : un clic dessus remet la carte vers le nord, un double-clic sur le bouton central du bas la remet aussi à plat (vue verticale d'en haut). Les boutons de zoom se trouvent sous les disques.",
     "li3": "Une première vue 3D prend quelques secondes : les altitudes sont lues dans le modèle altimétrique et transformées en relief dans votre navigateur.",
     "li4": "<b>Modèle altimétrique</b> : <i>swissALTI3D</i>, le modèle à 0,5 m de swisstopo du terrain nu, près de vous, et <i>swissALTIRegio</i>, le modèle à 10 m, plus loin et hors de Suisse (par défaut) ; <i>swissALTIRegio</i> seul ; ou <i>swissSURFACE3D 10 m</i>, la surface avec bâtiments et arbres, rééchantillonnée à 10 m par swissEO (hors de Suisse et dans ses lacunes, les altitudes de swissALTIRegio).",
@@ -301,7 +307,14 @@
     "title2": "Ouvrir et naviguer",
     "title3": "Réglages 3D (roue dentée)",
     "title4": "Ombrage solaire (ampoule) et heure solaire (soleil)",
-    "title5": "Ce qui fonctionne en 3D"
+    "title5": "Ce qui fonctionne en 3D",
+    "li6a": "<b>Ombres des bâtiments, arbres et ponts 3D</b> : avec l'ombrage solaire, les objets 3D projettent des ombres les uns sur les autres et sur le sol autour du centre de la carte.",
+    "title4a": "Bâtiments, arbres, ponts et téléphériques en 3D",
+    "li9a": "En 3D, le bouton des couches a une section <b>Objets 3D</b> : <i>Bâtiments 3D</i> (swissBUILDINGS3D), <i>Arbres 3D</i> et <i>Ponts, téléphériques 3D</i> (swissTLM3D), les modèles 3D de map.geo.admin.ch (<a href=\"https://docs.geo.admin.ch/visualize-data/3d-tiles.html\" target=\"_blank\" rel=\"noopener\">3D Tiles</a>). Ils sont désactivés à chaque passage en 3D ; cochez ce dont vous avez besoin.",
+    "li9b": "Seul ce qui mesure au moins quelques pixels est dessiné : sur un écran ordinaire, les bâtiments jusqu'à environ 3,4 km et les arbres jusqu'à environ 1,4 km. Zoomez pour les voir. Ils suivent l'exagération verticale et sont éclairés par le soleil de l'ombrage solaire.",
+    "li9c": "Les objets 3D demandent une carte graphique performante. Si la carte devient lente, désactivez les arbres, ou les ombres dans les réglages 3D.",
+    "li9d": "En 3D, les noms des lieux et des sommets flottent à 50 m au-dessus du sol, afin que les arbres et les bâtiments ne les cachent pas. Les noms des rues et des rivières restent au sol, ceux des lacs sur l'eau.",
+    "li9e": "Le modèle altimétrique swissSURFACE3D contient déjà les bâtiments et les arbres : avec lui, les objets 3D se trouvent en partie dans la surface."
   },
   "vis-base": {
     "p1": "Survolez le bouton des couches en haut à droite de la carte (à gauche du <span class=\"key\">i</span>), comme dans le Copernicus Browser, pour choisir la <b>carte de fond</b> : <i>Carte</i> (carte nationale de swisstopo), <i>SWISSIMAGE</i> (photo aérienne), <i>Carte grise</i> ou <i>Aucune</i> ; en 3D aussi la <i>Carte swissTLM pour la 3D</i>, le fond de la vue 3D de map.geo.admin.ch, par laquelle la 3D commence. Sous <i>Superpositions</i>, <b>Étiquettes</b> écrit les noms des lieux, routes, sommets et lacs de la carte de base de swisstopo au-dessus des données satellite, en texte net à toutes les échelles (en 3D droit et tourné vers vous). Choisir SWISSIMAGE active les étiquettes. Les noms s'arrêtent à la frontière de la Suisse et du Liechtenstein.",
@@ -324,17 +337,15 @@
     "title": "Points forts"
   },
   "vis-layers": {
-    "cap1": "<b>Fig. 9</b> Configuration <i>Forêt</i> : le déficit VHI cumulé du 1er avril au 13 août 2026 au-dessus de La Neuveville, avec sa description.",
-    "img1": "Déficit VHI cumulé au-dessus de La Neuveville",
+    "cap1": "<b>Fig. 9</b> Configuration <i>Forêt</i> : le swissEO VHI forêt du 13 août 2026 au-dessus de La Neuveville, avec sa description.",
+    "img1": "swissEO VHI forêt au-dessus de La Neuveville",
     "p1": "Une <b>configuration</b> (appelée <i>thème</i> dans le Copernicus Browser) est une liste de couches pour un sujet :",
     "p2": "Les couleurs naturelles sont l'image livrée avec chaque mosaïque swissEO. Toutes les autres couches sont calculées à partir des bandes dans votre navigateur, ou lues dans les produits swissEO (VHI, NDVIdiff, NDVIz). Quand plusieurs passages du satellite couvrent le même jour, ils sont assemblés en une mosaïque, le plus récent au-dessus.",
     "td1": "Par défaut",
-    "td10": "couleurs naturelles, NDVI, EVI, swissEO VHI forêt, déficit VHI cumulé, jours VHI en stress extrême, swissEO NDVIdiff et NDVIz, différence de NDVI par rapport à une date de référence, NBR, indice d'humidité, classification des perturbations forestières",
-    "td2": "composites (couleurs naturelles, fausses couleurs, urbain, couleurs naturelles optimisées, SWIR, agriculture, géologie, sol nu), indices (NDVI, NDWI, indice d'humidité, NDSI, NBR, AOT, SAVI), swissEO VHI forêt et végétation, swissEO NDVIdiff, classification de la scène, masque des nuages, relief",
+    "td10": "couleurs naturelles, swissEO VHI forêt, swissEO NDVIdiff et NDVIz, NDVI, EVI, indice d'humidité, NBR",
+    "td2": "composites (couleurs naturelles, fausses couleurs, couleurs naturelles optimisées), indices (swissEO VHI végétation, swissEO NDVIdiff et NDVIz, NDVI, EVI, indice d'humidité, NDWI, NDSI, NBR), classification de la scène, masque des nuages, relief",
     "td3": "Agriculture",
     "td4": "couleurs naturelles, NDVI, EVI, NDRE, MTVI2 (les indices recommandés par Agroscope pour les cultures), sur les terres agricoles des surfaces d'exploitation",
-    "td5": "Sécheresse",
-    "td6": "couleurs naturelles, NDVI, EVI, indice d'humidité, NDMI pour le stress hydrique, swissEO VHI, swissEO NDVIdiff et NDVIz, NDDI et changement de NDDI, différence de NDVI par rapport à une date de référence",
     "td7": "Sécheresse 2026",
     "td8": "uniquement les <a href=\"#vis-hl\">points forts</a> ; chaque histoire ouvre les couleurs naturelles de ses deux dates",
     "td9": "Forêt",
@@ -364,7 +375,7 @@
     "li2": "<b>Légende</b> avec une échelle de couleurs réglable (min. / max.) et <i>Réinitialiser l'échelle de couleurs</i>.",
     "li3": "<b>Masques</b> : voir les deux sections suivantes.",
     "li4": "<b>Afficher les effets et les options avancées</b> : gain, gamma, les plages rouge / vert / bleu et l'opacité. Pour les composites de bandes aussi <i>Rendu</i> (étirement standard ou la courbe tonale <i>True color optimized</i> du Copernicus Browser) et <i>Gain adaptatif</i>, qui évite la neige et les nuages saturés. <i>Réinitialiser les effets</i> annule toutes les modifications.",
-    "p1": "Choisir une couche ouvre son menu (sauf pour les couleurs naturelles, dont le menu reste fermé) ; le chevron de la couche active l'ouvre et le ferme :",
+    "p1": "Choisir une couche ouvre son menu (sauf pour les couleurs naturelles, dont le menu reste fermé) ; le chevron de la couche active l'ouvre et le ferme, et les couches choisies ensuite gardent cet état :",
     "title": "Modifier une visualisation"
   },
   "vis-veg": {

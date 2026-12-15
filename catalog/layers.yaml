@@ -37,11 +37,11 @@ layers:
     masks: { cloud: false, shadow: false, terrain: false }
   - id: "urban"
     label: "False color (urban)"
-    verified: true
+    verified: false
     masks: { cloud: false, shadow: false, terrain: false }
   - id: "swir"
     label: "SWIR"
-    verified: true
+    verified: false
     masks: { cloud: false, shadow: false, terrain: false }
   - id: "agri"
     label: "Agriculture"
@@ -97,19 +97,21 @@ layers:
     masks: { cloud: true, shadow: true, terrain: true, vegetation: "vegetation" }
   - id: "savi"
     label: "SAVI"
-    verified: true
+    verified: false
     masks: { cloud: true, shadow: true, terrain: true, vegetation: "vegetation" }
   - id: "ndre"
     label: "NDRE"
-    verified: false
+    verified: true
+    note: "approved by Agroscope"
     masks: { cloud: true, shadow: true, terrain: true, vegetation: "vegetation" }
   - id: "mtvi2"
     label: "MTVI2"
-    verified: false
+    verified: true
+    note: "approved by Agroscope"
     masks: { cloud: true, shadow: true, terrain: true, vegetation: "vegetation" }
   - id: "barren"
     label: "Barren Soil"
-    verified: true
+    verified: false
     masks: { cloud: true, shadow: true, terrain: true }
   - id: "mstress"
     label: "Moisture Stress"
@@ -128,14 +130,15 @@ layers:
   - id: "ndvidiff2"
     label: "swissEO NDVIdiff v200 BETA"
     verified: false
+  - id: "discoch"
+    label: "DiscoCH probability of leaf discoloration"
+    verified: false
   - id: "vhidef"
     label: "VHI cumulative deficit"
-    verified: true
-    note: "checked by FOEN"
+    verified: false
   - id: "vhiext"
     label: "VHI days in extreme stress"
-    verified: true
-    note: "checked by FOEN"
+    verified: false
   - id: "fdc"
     label: "Forest Disturbance Classification"
     verified: false
@@ -150,7 +153,7 @@ layers:
     masks: { cloud: true, shadow: true, terrain: true, vegetation: "vegetation" }
   - id: "analyst"
     label: "NDVI difference to a reference date"
-    verified: true
+    verified: false
     masks: { cloud: true, shadow: true, terrain: true, vegetation: "tlm" }
   - id: "ndvidiff22"
     label: "swissEO NDVIdiff v200_MVC BETA"

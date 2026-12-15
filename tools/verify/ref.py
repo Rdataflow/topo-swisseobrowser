@@ -190,6 +190,7 @@ COG = {  # COG products: url pattern, scale, fill, missing, validity
     "ndvidiff": dict(scale=0.001, fill=32701, missing=32700, valid=lambda v, res: (v < 32700) & (ovr_free(res) | ((v >= -1000) & (v <= 1000)))),
     "ndviz": dict(scale=0.01, fill=32701, missing=32700, valid=lambda v, res: (v < 32700) & (ovr_free(res) | ((v >= -2000) & (v <= 2000)))),
     "ndvidiff2": dict(scale=0.001, fill=32701, missing=None, valid=lambda v, res: (v >= -2000) & (v <= 2000)),
+    "discoch": dict(scale=1, fill=255, missing=None, valid=lambda v, res: v <= 100),
 }
 
 
@@ -200,6 +201,8 @@ def ovr_free(res):
 def cog_url(lid, item):
     if lid == "ndvidiff2":
         return "https://cms.geo.admin.ch/Topo/umweltbeobachtung/beispiele/NDVIDIFFV2/swisseo_s2-sr_v200_mosaic_" + item + "_ndvidiff-forest_10m.tif"
+    if lid == "discoch":
+        return "https://zhc-c.s3.cloud.switch.ch/discoch/cogs/discoch-retro/DiscoCH_RETRO_" + item[:10] + ".tif"
     prod = {"ndvidiff": "ndvi_diff", "ndviz": "ndvi_z"}[lid]
     coll = "ch.swisstopo.swisseo_" + prod + "_v100"
     for f in stac_day(coll, item[:10]):
@@ -211,13 +214,16 @@ def cog_url(lid, item):
 
 
 def vhi_url(item, kind="forest"):
+    # monthly maps at 30 m up to March 2017, daily maps at 10 m from April 2017
     coll = "ch.swisstopo.swisseo_vhi_v100"
     for f in stac_day(coll, item[:10]):
         if f["id"] == item:
-            for k, a in f["assets"].items():
-                if k.endswith("_" + kind + "-10m.tif") and "/" + coll + "/" in a["href"]:
-                    return a["href"]
-    return "https://data.geo.admin.ch/" + coll + "/" + item + "/" + coll + "_mosaic_" + item + "_" + kind + "-10m.tif"
+            for res in ("10m", "30m"):
+                for k, a in f["assets"].items():
+                    if k.endswith("_" + kind + "-" + res + ".tif") and "/" + coll + "/" in a["href"]:
+                        return a["href"]
+    res = "30m" if item < "2017-04" else "10m"
+    return "https://data.geo.admin.ch/" + coll + "/" + item + "/" + coll + "_mosaic_" + item + "_" + kind + "-" + res + ".tif"
 
 
 # ---------------------------------------------------------------- colours (Uint8ClampedArray: round half to even)
