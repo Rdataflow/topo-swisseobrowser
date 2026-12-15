@@ -156,7 +156,8 @@
     "daysWindow_other": "{{count}}-Tage-Fenster",
     "winCompared": "verglichen mit {{from}} bis {{to}}: {{n}}",
     "winRange": "{{from}} bis {{to}}",
-    "window": "Zeitfenster {{from}} bis {{to}} ({{days}} Tage): {{n}}"
+    "window": "Zeitfenster {{from}} bis {{to}} ({{days}} Tage): {{n}}",
+    "comparedWithDay": "verglichen mit dem {{day}}"
   },
   "dialogs": {
     "export": {
@@ -348,7 +349,7 @@
     }
   },
   "env": {
-    "bar": "<b>Integrationsversion zum Testen.</b> Nicht für den operationellen Einsatz: Die hier gezeigten Ebenen und Werte sind nicht validiert und können falsch sein. Die offizielle Version ist noch nicht veröffentlicht.",
+    "bar": "<b>Integrationsversion zum Testen.</b> Nicht für den operationellen Einsatz. Bitte verwenden Sie die offizielle Version <a href=\"https://swisseobrowser.swisstopo.admin.ch/\">https://swisseobrowser.swisstopo.admin.ch/</a>",
     "hideThisMessage": "Diese Meldung ausblenden"
   },
   "errors": {
@@ -388,7 +389,8 @@
     "vhiForest": "VHI Wald",
     "vhiVegetation": "VHI Vegetation",
     "vsRef": "gegenüber der Referenz um den {{date}}",
-    "vsWindow": "({{days}}-Tage-Fenster) gegenüber {{from}} bis {{to}}"
+    "vsWindow": "({{days}}-Tage-Fenster) gegenüber {{from}} bis {{to}}",
+    "vsRefDay": "gegenüber der Referenz {{date}}"
   },
   "external": {
     "chooseOrSearchA": "Dienst wählen oder suchen (Anbieter von geo.admin.ch)",
@@ -520,6 +522,7 @@
     "openAGithubIssue": "Ein GitHub-Issue mit dem Link auf Ihre aktuelle Ansicht eröffnen",
     "reportAnIssueImprovement": "Problem oder Verbesserung melden",
     "selectedDate": "Gewähltes Datum",
+    "statistics": "Nutzungsstatistik: Besuche sowie die verwendeten Ebenen und Werkzeuge werden mit Plausible gezählt, ohne Cookies und ohne die Orte, die Sie ansehen (<a href=\"docs/index.html#share-stats\" target=\"_blank\" rel=\"noopener\">Details</a>).",
     "swisstopoOpenGovernmentData": "© swisstopo, <a href=\"https://www.swisstopo.admin.ch/ogd-conditions\" target=\"_blank\">Open Government Data</a>: die swissEO-Produkte, das 3D-Gelände (<a href=\"https://www.swisstopo.admin.ch/de/hoehenmodell-swissalti3d\" target=\"_blank\" rel=\"noopener\">swissALTI3D</a>, <a href=\"https://www.geocat.ch/datahub/dataset/f7f058e9-288b-4c55-8f4e-6360880dbb59\" target=\"_blank\" rel=\"noopener\">swissALTIRegio</a>, swissSURFACE3D), die Hintergrundkarten und die Beschriftungen; swissEO VHI gemeinsam mit <a href=\"https://www.meteoschweiz.admin.ch\" target=\"_blank\" rel=\"noopener\">MeteoSchweiz</a>. Die swissEO-Produkte enthalten modifizierte Copernicus-Sentinel-Daten. <a href=\"https://doi.org/10.16904/1000001.7\" target=\"_blank\" rel=\"noopener\">Waldmischungsgrad LFI</a> © WSL (Waser et al. 2025, finanziert vom BAFU). <a href=\"https://arxiv.org/abs/2611.08095\" target=\"_blank\" rel=\"noopener\">ETH-Baumarten</a> © Zhou et al. 2026 (ETH Zürich), lizenziert unter CC BY-NC 4.0: nur für nicht kommerzielle Nutzung. <a href=\"https://www.geocat.ch/datahub/dataset/ae183bc4-5c91-467e-89bc-85f390340efb\" target=\"_blank\" rel=\"noopener\">Nutzungsflächen</a> © BLW und die Kantone. Ebenen anderer WMS- / WMTS-Dienste: © die jeweiligen Anbieter. Quellcode, Dokumentation und Issues: <a href=\"https://github.com/swisstopo/topo-swisseobrowser\" target=\"_blank\" rel=\"noopener\">github.com/swisstopo/topo-swisseobrowser</a>.",
     "terms": "Rechtliches",
     "theHelpPageExplains": "Die <a href=\"docs/index.html\" target=\"_blank\" rel=\"noopener\">Hilfeseite</a> erklärt jede Funktion mit Bildschirmfotos und enthält eine Anleitung für den ersten Besuch. Das <a href=\"https://github.com/swisstopo/topo-swisseobrowser#readme\" target=\"_blank\" rel=\"noopener\">README</a> beschreibt die Produkte und Dienste hinter den Ebenen, die Skalierung und die No-data-Werte jedes Assets, die Formeln, die Grenzen des Browsers und die <a href=\"https://github.com/swisstopo/topo-swisseobrowser#layer-verification\" target=\"_blank\" rel=\"noopener\">Ebenenprüfung</a>, die bestimmt, welche Ebenen die Marke <span class=\"ver\">BETA</span> tragen.",
@@ -645,7 +648,17 @@
     "windowHelpMax": "Höchster NDVI der klaren Aufnahmen, verglichen mit demselben Zeitfenster ein Jahr früher",
     "windowHelpMedian": "Median-NDVI der klaren Aufnahmen, verglichen mit demselben Zeitfenster ein Jahr früher",
     "windowInfo": "{{now}}: {{n}}; ein Jahr früher, {{ref}}: {{m}}. Die erste Ansicht liest alle und braucht eine Weile.",
-    "windowTitle": "Tage bis zum Datum"
+    "windowTitle": "Tage bis zum Datum",
+    "fillGaps": "Lücken mit benachbarten Daten füllen (±20 Tage)",
+    "fillGapsHelp": "Pro Pixel die erste klare von bis zu sechs Aufnahmen, die klarsten zuerst, statt eines einzigen Referenztags",
+    "refExact": "Referenz: nur der {{day}}. Bewölkte Pixel bleiben leer. Leeres Datum = gewählt um denselben Tag ein Jahr früher.",
+    "refFar": "Referenz: {{day}}. Kein Tag innerhalb von ±10 Tagen um den {{date}} hat höchstens 5 % der Ansicht (oder des Interessengebiets) bewölkt oder ohne Daten, deshalb wird der klarste Tag innerhalb von ±20 Tagen verwendet ({{pct}} % bewölkt oder ohne Daten). Bewölkte Pixel bleiben leer.",
+    "refMoved": "Referenz: {{day}}, der nächste Tag mit Daten in der Ansicht (oder im Interessengebiet), da der {{date}} dort keine hat. Bewölkte Pixel bleiben leer.",
+    "refNear": "Referenz: {{day}}, der nächste Tag innerhalb von ±10 Tagen um den {{date}}, an dem höchstens 5 % der Ansicht (oder des Interessengebiets) bewölkt oder ohne Daten sind (hier {{pct}} %). Bewölkte Pixel bleiben leer.",
+    "refNoData": "Referenz: {{day}}, der Tag mit Daten am nächsten beim {{date}}; die Ansicht hat keine S2-SR-Daten.",
+    "refAutoBtn": "Automatisch",
+    "refAutoTitle": "Den Referenztag automatisch um denselben Tag ein Jahr früher wählen",
+    "refAutoField": "Automatisch gewählt; ein Datum wählen, um einen anderen Referenztag zu verwenden"
   },
   "layerList": {
     "addCompare": "Zum Vergleich hinzufügen",
@@ -666,7 +679,7 @@
       "subtitle": "Aus den Bändern B11, B08, B02"
     },
     "analyst": {
-      "description": "# NDVI-Differenz zu einem Referenzdatum\n\nMethode des NDVI Analyst von Raffael Bienz (Kanton Aargau): die NDVI-Differenz zwischen zwei Daten (späteres minus früheres), mit der swissEO-S2-SR-Reflektanz, negative Werte auf 0 gesetzt, auf den Wald von swissTLM3D maskiert. Veränderungen sind Pixel mit einem NDVI-Rückgang unter dem Schwellenwert (Standard −0.08); ein 3 × 3-Mehrheitsfilter entfernt Randeffekte. *Erkannte Veränderung* zeigt das binäre Ergebnis. Die Statistik eines Interessengebiets gibt die Waldfläche und die betroffene Fläche in ha und % an, mit und ohne Entfernung der Randeffekte, wie das Originalskript.\n\nMehr Informationen [hier](https://github.com/RaffiBienz/ndvi_analyst).",
+      "description": "# NDVI-Differenz zu einem Referenzdatum\n\nMethode des NDVI Analyst von Raffael Bienz (Kanton Aargau): die NDVI-Differenz zwischen zwei Daten (späteres minus früheres), mit der swissEO-S2-SR-Reflektanz, negative Werte auf 0 gesetzt, auf den Wald von swissTLM3D maskiert. Beide Seiten sind einzelne Tage: das gewählte Datum und ein Referenztag, entweder das gewählte Referenzdatum oder standardmässig der nächste Tag innerhalb von ±10 Tagen um denselben Tag ein Jahr früher, an dem höchstens 5 % der Ansicht (oder des Interessengebiets) bewölkt oder ohne Daten sind; ohne einen solchen Tag der klarste Tag innerhalb von ±20 Tagen. Bewölkte Pixel der Referenz bleiben leer; *Lücken mit benachbarten Daten füllen* füllt sie stattdessen aus bis zu sechs Tagen innerhalb von ±20 Tagen. Veränderungen sind Pixel mit einem NDVI-Rückgang unter dem Schwellenwert (Standard −0.08); ein 3 × 3-Mehrheitsfilter entfernt Randeffekte. *Erkannte Veränderung* zeigt das binäre Ergebnis. Die Statistik eines Interessengebiets gibt die Waldfläche und die betroffene Fläche in ha und % an, mit und ohne Entfernung der Randeffekte, wie das Originalskript.\n\nMehr Informationen [hier](https://github.com/RaffiBienz/ndvi_analyst).",
       "name": "NDVI-Differenz zu einem Referenzdatum",
       "subtitle": "NDVI-Veränderung zwischen zwei Daten im Wald, mit Veränderungserkennung"
     },
@@ -727,7 +740,7 @@
       "subtitle": "Normalized Difference Drought Index (Gu et al. 2007)"
     },
     "nddichg": {
-      "description": "# NDDI-Veränderung gegenüber Vorjahr\n\nDifferenz zwischen dem NDDI des gewählten Datums und dem NDDI ein Jahr früher, wie im openEO-Notebook zur Trockenheit, das ein Trockenjahr mit einem Basisjahr vergleicht. Positive Werte (rot) bedeuten trockenere Verhältnisse als vor einem Jahr, negative Werte (blau) feuchtere. Der NDWI wird standardmässig aus NIR und SWIR berechnet (Gu et al. 2007); der grüne NDWI des Notebooks ist wählbar, sättigt aber. Die Referenz verwendet die Aufnahmen innerhalb von ±20 Tagen um denselben Tag ein Jahr früher (oder um ein selbst gewähltes Referenzdatum), die klarsten zuerst; jedes Pixel nimmt die erste mit klaren Daten. Anders als das Notebook, das Mai bis Juli mittelt, werden einzelne Daten verglichen, deshalb werden Wolken und Wolkenschatten standardmässig auf beiden Seiten maskiert.\n\nMehr Informationen [hier](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb).",
+      "description": "# NDDI-Veränderung gegenüber Vorjahr\n\nDifferenz zwischen dem NDDI des gewählten Datums und dem NDDI ein Jahr früher, wie im openEO-Notebook zur Trockenheit, das ein Trockenjahr mit einem Basisjahr vergleicht. Positive Werte (rot) bedeuten trockenere Verhältnisse als vor einem Jahr, negative Werte (blau) feuchtere. Der NDWI wird standardmässig aus NIR und SWIR berechnet (Gu et al. 2007); der grüne NDWI des Notebooks ist wählbar, sättigt aber. Die Referenz verwendet die Aufnahmen innerhalb von ±20 Tagen um denselben Tag ein Jahr früher (oder um ein selbst gewähltes Referenzdatum), die klarsten zuerst; jedes Pixel nimmt die erste mit klaren Daten. Ist *Lücken mit benachbarten Daten füllen* ausgeschaltet, wird ein einziger Referenztag verwendet, gewählt wie bei der NDVI-Differenz zu einem Referenzdatum. Anders als das Notebook, das Mai bis Juli mittelt, werden einzelne Daten verglichen, deshalb werden Wolken und Wolkenschatten standardmässig auf beiden Seiten maskiert.\n\nMehr Informationen [hier](https://github.com/Open-EO/openeo-community-examples/blob/main/python/50_thematic-notebooks/drought-nddi/drought-nddi.ipynb).",
       "name": "NDDI-Veränderung gegenüber Vorjahr",
       "subtitle": "NDDI des Datums minus NDDI ein Jahr früher"
     },
@@ -1136,7 +1149,8 @@
     "noBothWin": "Keine Pixel mit einer klaren Beobachtung in beiden Zeitfenstern.",
     "noTsWindow": "Für die Zeitfenster-Komposite gibt es keine Zeitreihen. Verwenden Sie NDVI für eine Zeitreihe.",
     "validBothWin": "In beiden Zeitfenstern gültig",
-    "winHead": "{{comp}} von {{now}} ({{n}}) gegenüber {{ref}} ({{m}}) · verglichen werden Zellen mit einer klaren Beobachtung in beiden Zeitfenstern."
+    "winHead": "{{comp}} von {{now}} ({{n}}) gegenüber {{ref}} ({{m}}) · verglichen werden Zellen mit einer klaren Beobachtung in beiden Zeitfenstern.",
+    "diffHeadDay": "{{date}} gegenüber der Referenz {{ref}} · verglichen werden Zellen, die auf beiden Seiten gültig sind (Wolken und Schatten wie oben gewählt maskiert)."
   },
   "status": {
     "catalogueFailed": "Katalogabfrage fehlgeschlagen: {{msg}}",

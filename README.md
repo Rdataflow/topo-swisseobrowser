@@ -3,9 +3,10 @@
 A minimal, browser-only viewer for swisstopo's **swissEO** satellite products, modelled on the
 [Copernicus Browser](https://browser.dataspace.copernicus.eu/) workflow.
 
-**Integration version (for testing): <https://swisstopo.github.io/topo-swisseobrowser/>**
-It carries a red bar at the top and is **not for operational use**. The production version will be
-`swisseobrowser.swisstopo.admin.ch`; it is not yet communicated and not yet reachable.
+**Official version: <https://swisseobrowser.swisstopo.admin.ch/>**
+
+Integration version (for testing): <https://swisstopo.github.io/topo-swisseobrowser/>. It carries a red bar at
+the top, is **not for operational use** and shows layers that are still being verified.
 
 [![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-Ask%20about%20this%20repo-003F6B)](https://deepwiki.com/swisstopo/topo-swisseobrowser)
 **Search and ask questions about this repository:** [DeepWiki](https://deepwiki.com/swisstopo/topo-swisseobrowser)
@@ -527,10 +528,18 @@ The swissEO Browser therefore always uses the physical reflectance.
     [#5](https://github.com/swisstopo/topo-swisseobrowser/issues/5): for the Canton of Aargau the 176 m grid gave
     13.7 % (13 Aug 2026) and 7.4 % (12 Sep 2026) after edge removal (VHI v100 forest mask), 10 m gives 11.1 % and
     11.7 % (habitat map v1-2 forest mask; 11.9 % and 12.3 % with the VHI v100 mask in an independent rasterio run).
-  - Reference of the two-date layers: the acquisitions within ±20 days of the same day one year earlier
-    (or of a chosen reference date, which goes first), clearest first; up to six days form a per-pixel
-    composite, each pixel taking the first acquisition that covers it without clouds, so orbit gaps and
-    clouds are filled. Clouds, cloud shadows and terrain shadows are masked on both sides by default.
+  - Reference of the two-date layers ([#86](https://github.com/swisstopo/topo-swisseobrowser/issues/86)): by default
+    the NDVI difference compares two single days. The reference is the chosen reference date (or, when none of its
+    acquisitions reaches the area, the nearest day with one that does), otherwise the nearest day within ±10 days of the same day one year earlier on
+    which at most 5 % of the area of interest (without one, the map view) is cloudy, thin cloud or cloud shadow
+    (`cloudmask_10m` 1–3) or without data, counted on a 64-cell grid over the cells any candidate day covers;
+    without such a day, the day within ±20 days with the largest clear share. It is looked up again when the view
+    or the area changes, and the layer is redrawn only when another day comes out; cloudy reference pixels stay
+    empty. The *Reference date* field shows the day in use (in grey when it was chosen automatically; *Automatic*
+    goes back to that after a date of your own). With *Fill gaps from nearby dates (±20 days)* on (link `fillGaps=true`; the default of *NDDI change*)
+    up to six days within ±20 days, clearest first by the scene cloud cover (a chosen reference date first), form
+    a per-pixel composite, each pixel taking the first acquisition that covers it without clouds, so orbit gaps
+    and clouds are filled. Clouds, cloud shadows and terrain shadows are masked on both sides by default.
 - **Layer list**: clicking a layer shows it (check mark). Clicking the active layer again hides it, so
   only the background map is shown (no check mark, a hint above the list); one more click shows it again.
   The layer menu (legend, masks, effects) opens and closes with the chevron; on start it is closed unless
@@ -997,7 +1006,7 @@ step.
 
 ## Running it
 
-Use the live version at <https://swisstopo.github.io/topo-swisseobrowser/>, or run it locally by serving the
+Use the official version at <https://swisseobrowser.swisstopo.admin.ch/>, or run it locally by serving the
 folder with any static web server:
 
 ```bash
@@ -1138,8 +1147,8 @@ Three things differ between the two environments:
 
 - **The red bar at the top.** The page and the help page decide at load time from the host name: every
   environment except production carries it, which includes GitHub Pages, a local server and a copy opened
-  as a file. The production hosts are the list in the small script in the head of both files; at go-live
-  the CloudFront host can be dropped from it, and the sentence can name the production address.
+  as a file. The production hosts are the list in the small script in the head of both files; the
+  CloudFront host can be dropped from it. The bar links to the production address.
 - **Search engines.** The committed files look like production, and the Pages deploy replaces the
   `robots:marker` comment with `<meta name="robots" content="noindex, nofollow">`, so only integration is
   kept out of search results. A failure of that step can at worst let the integration version be indexed,
@@ -1193,7 +1202,7 @@ works under a Content-Security-Policy without `'unsafe-eval'`. The page needs no
 use this one, tested, for every path, `lib/` included (a worker has the policy of its own response):
 
 ```
-default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: blob:; frame-ancestors 'none'
+default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://plausible.io; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: blob:; frame-ancestors 'none'
 ```
 
 - `blob:` in `script-src` **and** `connect-src`: MapLibre's workers fetch and import two scripts the page writes (the LV95
@@ -1201,6 +1210,7 @@ default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; 
   in the wrong place.
 - `'wasm-unsafe-eval'` allows compiling WebAssembly and nothing else (no `eval`): Draco's decoder of the 3D objects. Without it the
   page takes Draco's JavaScript decoder, about six times slower (`wasmAllowed`).
+- `https://plausible.io`: the script of the usage statistics (below); its requests are covered by `connect-src https:`.
 - `worker-src blob:`: Draco's workers. `img-src blob:`: the textures of the tree models, which are image elements, not fetched
   `blob:` URLs.
 
@@ -1274,6 +1284,7 @@ Parameter names follow the Copernicus Browser where an equivalent exists.
 | `valueRange` | `[0,0.9]` | Colour-scale min/max of index and continuous layers |
 | `threshold` | `0.5` | NDSI snow threshold (default 0.42; above it snow is shown in blue, otherwise true colour, as in the Copernicus Browser); NDVI difference to a reference date change threshold (default −0.08) |
 | `refDate` | `2025-07-01` | Reference date of the two-date layers (default: the same day one year earlier) |
+| `fillGaps` | `true` | Two-date layers: fill the reference from up to six days within ±20 days instead of one reference day (default `false` for the NDVI difference, `true` for the NDDI change) |
 | `displayMode` | `change` | NDVI difference to a reference date display: `diff` (default) or `change` |
 | `ndwi` | `green` | NDWI of the NDDI layers: `swir` (default, Gu et al. 2007) or `green` (openEO notebook) |
 | `days` | `60` | Window of the NDVIdiff v200_MVC / _Median BETA layers (`ndvidiff22`, `ndvidiff23`) in days up to the date: `7`, `16`, `30` (default, not written) or `60` |
@@ -1332,6 +1343,36 @@ Example:
   the LV95 grid per tile (accurate to about a pixel), not reprojected per pixel. Services whose images come without
   CORS headers cannot be shown at all (WebGL); the timelapse, statistics and pixel inspector only work with the swissEO layers.
   Only the default style and the default time of a layer are used.
+
+## Usage statistics
+
+The production site counts its use with [Plausible](https://plausible.io/data-policy) (hosted in the EU, no cookies).
+[`js/stats.js`](js/stats.js) loads its script **only** when the host is `swisseobrowser.swisstopo.admin.ch`; integration,
+localhost and a local copy load nothing and send nothing. It is the one script the page takes from another server, because
+Plausible builds it per site and keeps it up to date; where it is blocked, the page works the same.
+
+Visits, unique visitors, sources, countries and devices come from Plausible itself. The page adds:
+
+- **Virtual pages** (*Top pages*): `/<configuration>/<layer id>`, e.g. `/forest/vhi` (the ids of
+  [`catalog/layers.yaml`](catalog/layers.yaml), `true` as `true-color`), `/drought2026/<highlight>`, `/external` for a layer
+  of another WMS / WMTS service, `/help`, and `/` when the app did not start within ten seconds. A layer counts when it stays
+  for two seconds. Every change of layer is therefore a pageview: compare visits and unique visitors, not pageviews.
+- **Events**, each with the virtual page it happened on. Create them once in Plausible under *Site settings*, *Goals*, as
+  *Custom event*, spelled exactly like this:
+
+| Group | Events |
+| --- | --- |
+| Downloads (every time) | `Download: Image PNG`, `Download: Image JPG`, `Download: Analytical PNG`, `Download: Analytical JPG`, `Download: Analytical TIFF`, `Download: Print PNG`, `Download: Print JPG`, `Download: Timelapse GIF`, `Download: Timelapse Video`, `Download: Statistics CSV`, `Download: Time series CSV`, `Download: Spectrum CSV`, `Download: Area GeoJSON` |
+| Tools (once per load of the page) | `Tool: Statistics`, `Tool: Time series` (the *Compute* button), `Tool: Spectral explorer`, `Tool: Pixel inspector`, `Tool: Area drawn`, `Tool: Area imported` |
+| Views and sharing (once) | `View: Compare`, `View: 3D`, `Share: Link copied`, `Share: Feedback`, `Share: GitHub issue` |
+| Context (once) | `Language: en`, `Language: de`, `Language: fr`, `Language: it`, `Entry: Shared link` (opened with a view in the address: a shared link or a bookmark, not a reload) |
+
+**Never sent**: the address with its parameters (Plausible would send it by default, with the map centre and the area of
+interest), coordinates, zoom, dates, search texts, file names, addresses of other services. `clean()` in `js/stats.js`
+reduces every address and referrer to its path; only the campaign parameters `ref`, `source` and `utm_*` are kept.
+
+To leave your own visits out, run `localStorage.plausible_ignore = "true"` in the console of the production site, once per
+browser.
 
 ## Credits and terms
 
