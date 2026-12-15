@@ -1202,7 +1202,7 @@ works under a Content-Security-Policy without `'unsafe-eval'`. The page needs no
 use this one, tested, for every path, `lib/` included (a worker has the policy of its own response):
 
 ```
-default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: blob:; frame-ancestors 'none'
+default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://plausible.io; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: blob:; frame-ancestors 'none'
 ```
 
 - `blob:` in `script-src` **and** `connect-src`: MapLibre's workers fetch and import two scripts the page writes (the LV95
@@ -1210,6 +1210,7 @@ default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; 
   in the wrong place.
 - `'wasm-unsafe-eval'` allows compiling WebAssembly and nothing else (no `eval`): Draco's decoder of the 3D objects. Without it the
   page takes Draco's JavaScript decoder, about six times slower (`wasmAllowed`).
+- `https://plausible.io`: the script of the usage statistics (below); its requests are covered by `connect-src https:`.
 - `worker-src blob:`: Draco's workers. `img-src blob:`: the textures of the tree models, which are image elements, not fetched
   `blob:` URLs.
 
@@ -1342,6 +1343,36 @@ Example:
   the LV95 grid per tile (accurate to about a pixel), not reprojected per pixel. Services whose images come without
   CORS headers cannot be shown at all (WebGL); the timelapse, statistics and pixel inspector only work with the swissEO layers.
   Only the default style and the default time of a layer are used.
+
+## Usage statistics
+
+The production site counts its use with [Plausible](https://plausible.io/data-policy) (hosted in the EU, no cookies).
+[`js/stats.js`](js/stats.js) loads its script **only** when the host is `swisseobrowser.swisstopo.admin.ch`; integration,
+localhost and a local copy load nothing and send nothing. It is the one script the page takes from another server, because
+Plausible builds it per site and keeps it up to date; where it is blocked, the page works the same.
+
+Visits, unique visitors, sources, countries and devices come from Plausible itself. The page adds:
+
+- **Virtual pages** (*Top pages*): `/<configuration>/<layer id>`, e.g. `/forest/vhi` (the ids of
+  [`catalog/layers.yaml`](catalog/layers.yaml), `true` as `true-color`), `/drought2026/<highlight>`, `/external` for a layer
+  of another WMS / WMTS service, `/help`, and `/` when the app did not start within ten seconds. A layer counts when it stays
+  for two seconds. Every change of layer is therefore a pageview: compare visits and unique visitors, not pageviews.
+- **Events**, each with the virtual page it happened on. Create them once in Plausible under *Site settings*, *Goals*, as
+  *Custom event*, spelled exactly like this:
+
+| Group | Events |
+| --- | --- |
+| Downloads (every time) | `Download: Image PNG`, `Download: Image JPG`, `Download: Analytical PNG`, `Download: Analytical JPG`, `Download: Analytical TIFF`, `Download: Print PNG`, `Download: Print JPG`, `Download: Timelapse GIF`, `Download: Timelapse Video`, `Download: Statistics CSV`, `Download: Time series CSV`, `Download: Spectrum CSV`, `Download: Area GeoJSON` |
+| Tools (once per load of the page) | `Tool: Statistics`, `Tool: Time series` (the *Compute* button), `Tool: Spectral explorer`, `Tool: Pixel inspector`, `Tool: Area drawn`, `Tool: Area imported` |
+| Views and sharing (once) | `View: Compare`, `View: 3D`, `Share: Link copied`, `Share: Feedback`, `Share: GitHub issue` |
+| Context (once) | `Language: en`, `Language: de`, `Language: fr`, `Language: it`, `Entry: Shared link` (opened with a view in the address: a shared link or a bookmark, not a reload) |
+
+**Never sent**: the address with its parameters (Plausible would send it by default, with the map centre and the area of
+interest), coordinates, zoom, dates, search texts, file names, addresses of other services. `clean()` in `js/stats.js`
+reduces every address and referrer to its path; only the campaign parameters `ref`, `source` and `utm_*` are kept.
+
+To leave your own visits out, run `localStorage.plausible_ignore = "true"` in the console of the production site, once per
+browser.
 
 ## Credits and terms
 

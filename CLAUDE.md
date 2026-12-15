@@ -40,6 +40,11 @@
   deploys when they drift. GitHub Actions in the workflows are pinned to commit SHAs. geotiff.js' decoder worker
   (`lib/geotiff-decoder-worker-<version>.js`, the page's `decodePool`) is extracted from the package by `vendor.mjs`
   and self-tested there; after a geotiff.js bump, rename it in the page too.
+- **Usage statistics** (Plausible, README *Usage statistics*): `js/stats.js` loads the one external script, only on the
+  production host; it is the deliberate exception to the rule above. The page reports through `track("Group: Name", ONCE)`
+  and `trackPage()`. A new tool, download or view gets a `track` call and a row in the README table (the user creates the
+  goal in Plausible by that exact name; never rename one). Never send a place, date, search text, file name or URL. Tests
+  must intercept `plausible.io/api/event`, so that no test data reaches the real statistics.
 - **Releases**: the production deploy creates a GitHub release per merge into `main` (`tools/release.sh`: semver,
   minor by default, labels `release: patch` / `major` / `none` on the PR, notes from the commit subjects, so write
   subjects a reader of the release notes understands). The first release is v1.0.0.

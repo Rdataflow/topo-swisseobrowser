@@ -25,6 +25,8 @@
 document.documentElement.dataset.env =
   ["swisseobrowser.swisstopo.admin.ch", "d2i2rebzl46jfr.cloudfront.net"].indexOf(location.hostname) >= 0 ? "prod" : "int";
 </script>
+<!-- Usage statistics (Plausible, README): only on the production address; the page works without this file. -->
+<script src="js/stats.js"></script>
 <!-- official favicon of the Swiss Confederation (www.admin.ch/favicon.ico) -->
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACxElEQVR4nMVWz2vUUBCemfe2m2yabNcfVKEg7UEEvetZ8CL+CcL+ASqCoIee1ItQBAV7EI8KRQQPHvQPUBB7sL0Uqh7qr4PabevW3U26yUtGIrptNkmz3WbrBxPy5s3L972XyWQA/jNwJ8F87izUX722Cq47QszDQ8obCv2uLLQDhGZb0+r7Tp9p4NMnuxdgl4xDwnVPCg5OAfMxADiKzBPIrG0rEtFhxCUA+ACI73ykWb9YeFNq2T8y1TjF4oQnxA2FNBcABgEA52E+YKCI5jwS10OOVAGK6GFepGnmET3ayim7NBQyjyk8Zk0DKBajzo0NwHY7cy0Ci61j6prvHidjagqo/jNicPFSX2knu2aD3p6B8fzt9Xti4NQdI4APAwYjuKkCAgBn0ALCbEkVAADNQbMzYiM9BxCXI8GmCVAuxx9iGHFfGDc2FmdcWwO07U0KwPSC5AlRjRSQyUneLfxqNVoHhDif/goQv0WHkDsY8XuqAFfIzzBgeEJ+SRXgWOYSI/4aZAIqc/hjqoADtZrHiAudBfz30m3RWrIZnGD8J74jYLG8suJtq9IjcbOThETsSxkzNT0dSzZ19VpirI/YSUAlxG3Iqv2+FM/+3Yc/ZFQqblt21Ynl7Fgf6UWmAHH8xNuAaB5yRoC4ZFcqLzMFFObnICC6m7cAJnGvUltWmQJCtKzyTEC0CDmBEb86uv4gaY6SnJW1VeULeTk53cNy5gG321FTsc11oKS8YjUbm/W4V3hC3E9srYg4kDJqoS+pBRPicX3iCPSFplnWFNFs380o0ULDHDZhN3D00qiPuLhjcsRPG0W9z613wdb0w2Fb3Ts5vXc0bRzyhG2UrPB9ZpErQc8dXd8Pg8Dq+Di6slD1EWsJR153pbywfnA00nYPBC3DqHhC3vIR133EphLijq2XRmGv0bRGjJZlWXtOnCd+A9DAdAW2nwDLAAAAAElFTkSuQmCC">
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
@@ -779,6 +781,9 @@ table.kv td:first-child{color:var(--muted)}
             Layers of other WMS / WMTS services: © their providers.
             Source code, documentation and issues:
             <a href="https://github.com/swisstopo/topo-swisseobrowser" target="_blank" rel="noopener">github.com/swisstopo/topo-swisseobrowser</a>.</div>
+          <div data-i18n="[html]info.statistics" style="color:var(--muted);font-size:11.5px;margin-top:4px">Usage statistics: visits and the
+            layers and tools used are counted with Plausible, without cookies and without the places you look at
+            (<a href="docs/index.html#share-stats" target="_blank" rel="noopener">details</a>).</div>
           <div id="appVersion" style="color:var(--muted);font-size:11.5px;margin-top:4px"></div>
           <div data-i18n="[html]legal.links" class="legal">
             <a href="https://www.swisstopo.admin.ch/en/impressum-federal-office-of-topography" target="_blank" rel="noopener">Impressum</a>
@@ -1245,6 +1250,10 @@ const layerText = (rec, field) => rec.ext ? rec[field] :
    the production deploy writes only those that a native speaker has reviewed. */
 const LANGS_OFFERED = null; // replaced on deploy
 const APP_VERSION = null; // replaced on deploy
+/* Usage statistics (js/stats.js, README): an action by a fixed name, never with a place, a date or a file name.
+   ONCE: tools and views count once per load of the page, downloads every time. */
+const ONCE = { once: true };
+const track = (name, opts) => { if (window.swisseoStats) window.swisseoStats.event(name, opts); };
 await I18N.init({ namespace: "app", base: "./locales/", offered: LANGS_OFFERED });
 
 const $ = s => document.querySelector(s);
@@ -2069,6 +2078,7 @@ function splitFor3D() {
 $("#btn3d").onclick = () => {
   const on = !terrainOn;
   setTerrain3D(on);
+  if (on) track("View: 3D", ONCE);
   if (on && !labelsOn()) setLabels(true);
 };
 map.on("moveend", () => { if (terrainOn && t3d.shade) apply3D(); });   // the sun's position follows the map centre
@@ -5358,7 +5368,7 @@ const showCode = new Set();
 const advOpen = new Set();
 
 let compare = [];               // {layerId, date, cc, s, view:[E, N, zoom] in LV95, opacity, clip:[a,b]}
-let compareMode = false, compareEffect = "split";
+let compareMode = false, compareEffect = "split", trackViews = false;
 let cmpLayers = [];
 
 const statusEl = $("#status");
@@ -6614,6 +6624,7 @@ function setCompareMode(on, keepView) {
   if (on === compareMode) { renderCompare(); return; }
   compareMode = on;
   if (on) {
+    if (trackViews && !activeHl) track("View: Compare", ONCE);        // not the comparison of a highlight or of a link
     // Copernicus starts every layer at the full width; reveal the second one so the split is visible.
     if (compare.every(it => it.clip[0] === 0 && it.clip[1] === 1)) compare[0].clip = [0, 0.5];
     if (!keepView) showView("compare");
@@ -6981,6 +6992,7 @@ function stopDrawing() {
 /* A drawn shape is added to an existing AOI (MultiPolygon), as in Copernicus. */
 function finishDraw(g) {
   stopDrawing();
+  track("Tool: Area drawn", ONCE);
   setAoi(aoi ? { type: "MultiPolygon", coordinates: polysOf(aoi).concat(polysOf(g)) } : g, false);
 }
 /* Taps on a touch screen are read from the touch events themselves. iOS turns a tap into a mousemove and a click only
@@ -7107,9 +7119,12 @@ function downloadText(name, text, mime) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
-$("#aoiSave").onclick = () => downloadText("swissEO_aoi.geojson", JSON.stringify({
-  type: "Feature", properties: { name: "swissEO area of interest", area_km2: +(geomArea(aoi) / 1e6).toFixed(4) },
-  geometry: aoi }, null, 1), "application/geo+json");
+$("#aoiSave").onclick = () => {
+  downloadText("swissEO_aoi.geojson", JSON.stringify({
+    type: "Feature", properties: { name: "swissEO area of interest", area_km2: +(geomArea(aoi) / 1e6).toFixed(4) },
+    geometry: aoi }, null, 1), "application/geo+json");
+  track("Download: Area GeoJSON");
+};
 
 /* ---- modals ---- */
 let modalZ = 1500;
@@ -7354,7 +7369,8 @@ function openGeoModal(target) {
   openModal("aoiModal");
 }
 function acceptGeo(polys, label, src) {
-  if (geoTarget === "mask") acceptMask(polys, label, src, true); else acceptPolys(polys, label, src);
+  if (geoTarget === "mask") acceptMask(polys, label, src, true);
+  else { acceptPolys(polys, label, src); track("Tool: Area imported", ONCE); }
 }
 async function importGeo(src) {
   try {
@@ -7510,6 +7526,7 @@ $("#aoiGridGo").onclick = async () => {
       catch (e) { throw new Error(t("import.badGrid", "Not a valid MGRS or GEOREF reference.")); }
     }
     acceptPolys([bboxPoly(b[0], b[1], b[2], b[3])], ref.toUpperCase());
+    track("Tool: Area imported", ONCE);
   } catch (e) { aoiErr(e); }
 };
 $("#bbCrs").onchange = () => {
@@ -7535,6 +7552,7 @@ $("#aoiBbGo").onclick = () => {
     const [x0, x1] = [Math.min(v[0], v[2]), Math.max(v[0], v[2])], [y0, y1] = [Math.min(v[1], v[3]), Math.max(v[1], v[3])];
     if (x0 === x1 || y0 === y1) throw new Error(t("import.noBboxArea", "The bounding box has no area."));
     acceptPolys([bboxPoly(x0, y0, x1, y1)], t("import.bbox", "the bounding box"));
+    track("Tool: Area imported", ONCE);
   } catch (e) { aoiErr(e); }
 };
 
@@ -7897,6 +7915,7 @@ function openStats() {
   showModeRow();
   stRes = "coarse";
   openModal("statModal");
+  track("Tool: Statistics", ONCE);
   runCurrentStats();
   if (!noTs) runSeries();
 }
@@ -7946,8 +7965,11 @@ async function runCurrentStats() {
     if (out.csv) {
       const dl = el("button", "btn sec sm", t("stats.downloadCsv", "Download CSV"));
       dl.style.marginTop = "6px";
-      dl.onclick = () => downloadText("swissEO_" + rec.id + "_aoi_statistics_" + (ten ? 10 : grid.res) + "m_" + (stDay || state.date) + ".csv",
-                                      out.csv.map(csvLine).join("\n") + "\n", "text/csv");
+      dl.onclick = () => {
+        downloadText("swissEO_" + rec.id + "_aoi_statistics_" + (ten ? 10 : grid.res) + "m_" + (stDay || state.date) + ".csv",
+                     out.csv.map(csvLine).join("\n") + "\n", "text/csv");
+        track("Download: Statistics CSV");
+      };
       box.append(dl);
     }
   } catch (e) {
@@ -8546,7 +8568,7 @@ async function runSeries() {
     $("#stProg").textContent = t("series.failed", "Time series failed: {{msg}}", { msg: e.message || e });
   }
 }
-$("#stRun").onclick = runSeries;
+$("#stRun").onclick = () => { track("Tool: Time series", ONCE); runSeries(); };
 $("#stMinValid").onchange = drawSeries;
 /* The area of interest changed while the statistics are open (the map stays usable behind them): the selected date is
    computed again; a time series, which can take long, is read again on Compute. */
@@ -8574,6 +8596,7 @@ $("#stCsv").onclick = () => {
     else { const s = p.st[0]; rows.push(base.concat([s.mean, s.sd, s.median, s.min, s.max, s.p10, s.p90].map(v => v.toFixed(5)))); }
   });
   downloadText("swissEO_" + stRec.id + "_aoi_timeseries.csv", rows.map(r => r.join(",")).join("\n"), "text/csv");
+  track("Download: Time series CSV");
 };
 
 /* ---- spectral explorer: mean surface reflectance per band over the AOI ---- */
@@ -8612,12 +8635,16 @@ $("#aoiSpec").onclick = () => {
   spVeg = currentRec.source === "s2" ? S(currentRec).veg : "off";
   $("#spVeg").replaceChildren(vegSelect(spVeg, v => { spVeg = v; runSpectral(); }));
   openModal("specModal");
+  track("Tool: Spectral explorer", ONCE);
   runSpectral();
 };
 $("#spCloud").onchange = $("#spScl").onchange = runSpectral;
-$("#spCsv").onclick = () => downloadText("swissEO_aoi_spectrum_" + state.date + ".csv",
-  "band,wavelength_nm,mean,sd,min,max\n" + spRows.map(x => [x.band, x.nm, x.st.mean, x.st.sd, x.st.min, x.st.max]
-    .map(v => typeof v === "number" ? +v.toFixed(5) : v).join(",")).join("\n"), "text/csv");
+$("#spCsv").onclick = () => {
+  downloadText("swissEO_aoi_spectrum_" + state.date + ".csv",
+    "band,wavelength_nm,mean,sd,min,max\n" + spRows.map(x => [x.band, x.nm, x.st.mean, x.st.sd, x.st.min, x.st.max]
+      .map(v => typeof v === "number" ? +v.toFixed(5) : v).join(",")).join("\n"), "text/csv");
+  track("Download: Spectrum CSV");
+};
 
 /* ============================================================
    13c. Place search: the location search of map.geo.admin.ch (web-mapviewer search.api.js, searchLocation:
@@ -9446,6 +9473,16 @@ function writeUrl() {
   if (customMask && customMask.url) p.set("maskUrl", customMask.url);
   else if (!customMask && maskUrlPending) p.set("maskUrl", maskUrlPending);
   history.replaceState(null, "", location.pathname + "?" + p.toString() + location.hash);
+  trackPage();
+}
+/* What is on screen as a virtual page of the usage statistics: /<configuration>/<layer>, the highlight in place of the
+   layer, or /external for a layer of another service (never its address). */
+function trackPage() {
+  if (!window.swisseoStats) return;
+  const top = "/" + configId.toLowerCase(), id = currentRec.id;
+  window.swisseoStats.page(xp.sel || (xp.open && xp.boot && xp.boot.layer) ? "/external"
+    : activeHl ? top + "/" + activeHl.id
+    : groupLayers(configId).length ? top + "/" + (id === "true" ? "true-color" : id) : top);
 }
 map.on("moveend", writeUrlSoon);
 
@@ -9534,6 +9571,7 @@ async function copyLink(btn, label) {
   let ok = true;
   try { await navigator.clipboard.writeText(location.href); } catch (e) { ok = false; }
   const msg = ok ? t("link.copied", "Link copied") : t("link.copyFailed", "Copy failed"), title = btn.title, text = btn.textContent;
+  if (ok) track("Share: Link copied", ONCE);
   if (label) btn.textContent = msg;
   else { btn.innerHTML = ok ? UI.check : "!"; btn.title = msg; btn.classList.add("on"); }
   setTimeout(() => {
@@ -9679,6 +9717,7 @@ $("#btnFeedback").onclick = () => {
   $("#fbTo").value = FEEDBACK_TO; $("#fbSubj").value = FEEDBACK_SUBJ; $("#fbBody").value = body;
   $("#fbOpen").href = href;
   openModal("fbModal");
+  track("Share: Feedback", ONCE);
   location.href = href;
 };
 $$("#fbModal [data-copy]").forEach(b => b.onclick = async () => {
@@ -9694,6 +9733,7 @@ $("#btnIssue").onclick = e => {
   pop.hidden = true;
   if (open) { feedbackLinks(); pop.hidden = false; }
 };
+$$("#fbIssue a").forEach(a => a.addEventListener("click", () => track("Share: GitHub issue", ONCE)));
 document.addEventListener("click", e => { if (!e.target.closest(".fb-pop")) $$(".fb-pop").forEach(p => { p.hidden = true; }); });
 
 /* ============================================================
@@ -9703,6 +9743,7 @@ let inspecting = false, inspSeq = 0;
 $("#btnInspect").innerHTML = UI.inspect;
 $("#btnInspect").onclick = () => {
   inspecting = !inspecting;
+  if (inspecting) track("Tool: Pixel inspector", ONCE);
   inspectTitle();
   $("#btnInspect").setAttribute("aria-pressed", inspecting);
   $("#btnInspect").classList.toggle("on", inspecting);
@@ -10623,6 +10664,9 @@ $("#exGo").onclick = async () => {
     } else if (exTab === "analytical") note = await runAnalytical(ctrl.signal, prog);
     else note = await runPrint(ctrl.signal, prog);
     if (ctrl.signal.aborted) return;
+    const fmtOf = sel => $(sel).value.replace(/\d+$/, "").toUpperCase();       // tiff8, tiff16 and tiff32: TIFF
+    track(exTab === "basic" ? "Download: Image " + fmtOf("#exFmtB") : exTab === "analytical" ? "Download: Analytical " + fmtOf("#exFmtA")
+      : "Download: Print " + fmtOf("#exFmtP"));
     $("#exProg").textContent = note || t("export.ready", "Download ready.");
     if (!note) setTimeout(() => closeModal($("#expModal")), 600);
   } catch (err) {
@@ -11113,6 +11157,7 @@ $("#tlDl").onclick = async () => {
     const r = $("#tlFmt").value === "gif" ? await tlGif(prog) : await tlVideo(prog);
     saveBlob(r.blob, "swissEO_timelapse_" + currentRec.id + "_" + tl.frames[0].label.slice(0, 10) + "_" +
       tl.frames[tl.frames.length - 1].label.slice(0, 10) + "." + r.ext);
+    track("Download: Timelapse " + ($("#tlFmt").value === "gif" ? "GIF" : "Video"));
     prog(tl.frames.length + " frames · " + (r.blob.size / 1e6).toFixed(1) + " MB " + r.ext.toUpperCase() + " ready.");
   } catch (e) { prog(t("timelapse.downloadFailed", "Download failed: {{msg}}", { msg: e.message || e })); }
   finally { $("#tlPreview").disabled = $("#tlDl").disabled = false; }
@@ -11237,6 +11282,10 @@ if (boot.compareMode) setCompareMode(true, !!activeHl);       // a highlight lin
 else if (!boot.hasDate) gotoLatest();
 else applyLayer();
 writeUrl();
+trackViews = true;
+const trackLang = () => track("Language: " + I18N.lang(), { once: true, auto: true });
+trackLang();
+I18N.onChange(trackLang);
 </script>
 </body>
 </html>
