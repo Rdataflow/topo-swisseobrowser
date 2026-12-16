@@ -3617,7 +3617,7 @@ const LAYERS = [
     ramp:R_NDVIDIFF, min:-0.3, max:0.3, lim:[-1, 1], modal:true, unit:"ΔNDVI",
     def:{ thr:-0.08, mode:"diff" }, icon:"tree",
     sw:"linear-gradient(135deg,#b71c1c,#f5f5f5,#004d40)", fg:"#1a1206",
-    sub:"NDVI change between two dates in forest, with threshold-based change detection",
+    sub:"NDVI change between two dates, with threshold-based change detection",
     desc:"NDVI difference between the selected date and a reference date, masked to forest.",
     formula:"NDVI = (ρ(B08) − ρ(B04)) / (ρ(B08) + ρ(B04)), ρ < 0 → 0\nΔNDVI = NDVI(date) − NDVI(reference)\nreference = one day: the chosen reference date, or the nearest day within ±10 days of the same day one year earlier with ≤ 5 % of the view (or area of interest) cloudy or without data, else the clearest day within ±20 days; Fill gaps: per pixel the first clear one of up to six days within ±20 days\nchange = ΔNDVI < threshold (−0.08), then 3 × 3 majority filter (edge-effect removal)" },
 
