@@ -151,8 +151,8 @@ def vhi_check(web, tiles, port=8766):
         for tile in tiles:
             info = json.load(open(os.path.join(web, "new", tile, "info.json")))
             bbox = info["bbox"]
-            for lid, kind, wms in (("vhi", "forest", "ch.swisstopo.swisseo_vhi_v100"),
-                                   ("vhiveg", "vegetation", "ch.swisstopo.swisseo_vhi_v100_vegetation")):
+            for lid, kind, wms in (("vhi", "forest", "ch.swisstopo.swisseo_vhi_v200"),
+                                   ("vhiveg", "vegetation", "ch.swisstopo.swisseo_vhi_v200_vegetation")):
                 rec = info["layers"].get(lid + "_def")
                 if not rec or not rec.get("scenes"):
                     continue

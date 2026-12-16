@@ -214,16 +214,16 @@ def cog_url(lid, item):
 
 
 def vhi_url(item, kind="forest"):
-    # monthly maps at 30 m up to March 2017, daily maps at 10 m from April 2017
-    coll = "ch.swisstopo.swisseo_vhi_v100"
+    # monthly maps at 30 m up to December 2015, daily maps at 10 m from January 2016
+    coll = "ch.swisstopo.swisseo_vhi_v200"
     for f in stac_day(coll, item[:10]):
         if f["id"] == item:
             for res in ("10m", "30m"):
                 for k, a in f["assets"].items():
                     if k.endswith("_" + kind + "-" + res + ".tif") and "/" + coll + "/" in a["href"]:
                         return a["href"]
-    res = "30m" if item < "2017-04" else "10m"
-    return "https://data.geo.admin.ch/" + coll + "/" + item + "/" + coll + "_mosaic_" + item + "_" + kind + "-" + res + ".tif"
+    res = "30m" if item < "2016-01" else "10m"
+    return "https://data.geo.admin.ch/" + coll + "/" + item + "/swisseo_vhi_v200_mosaic_" + item + "_" + kind + "-" + res + ".tif"
 
 
 # ---------------------------------------------------------------- colours (Uint8ClampedArray: round half to even)
@@ -779,27 +779,15 @@ def wincomp(meta, lid, s, date, scenes, bbox, W, H):
 def vhi_items(frm, to):
     out, d = [], frm
     while d <= to:
-        out += [f["id"] for f in stac_day("ch.swisstopo.swisseo_vhi_v100", d)]
+        out += [f["id"] for f in stac_day("ch.swisstopo.swisseo_vhi_v200", d)]
         d = add_days(d, 1)
     return sorted(set(out))
-
-
-def vhi_newest():
-    import datetime as dt
-    d = dt.date.today().isoformat()
-    for _ in range(120):
-        fs = stac_day("ch.swisstopo.swisseo_vhi_v100", d)
-        if fs:
-            return sorted(f["id"] for f in fs)[-1]
-        d = add_days(d, -1)
-    raise RuntimeError("no VHI item")
 
 
 def vhi_season(end_day, bbox, W, H):
     y = end_day[:4]
     frm, to = y + "-04-01", min(end_day, y + "-10-31")
     ids = vhi_items(frm, to) if to >= frm else []
-    fm = read_grid(vhi_url(vhi_newest()), bbox, W, H, 255)[0] != 255
     dfc = np.zeros((H, W), np.float32)
     ext = np.zeros((H, W), np.uint16)
     days = np.zeros((H, W), np.uint16)
@@ -808,7 +796,7 @@ def vhi_season(end_day, bbox, W, H):
         if a is None:
             continue
         v = a[0]
-        ok = (v <= 100) & fm
+        ok = v <= 100                     # 110 = no VHI that day, 255 = not forest
         days += ok
         dfc += np.where(ok & (v < 40), 40 - v, 0).astype(np.float32)
         ext += ok & (v < 10)

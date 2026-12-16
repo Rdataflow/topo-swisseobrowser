@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does each layer show what its description says? Statistics of the web values (drive.py, masks off) per land
 cover, with the Sen2Cor scene classification (SCL 4 vegetation, 5 bare soil, 6 water, 11 snow / ice) of the same
-scene and the forest mask of swissEO VHI v100 (habitat map) as independent classes.
+scene and the forest mask of swissEO VHI (habitat map) as independent classes.
 
   python3 tools/verify/semantics.py --web DIR
 """
