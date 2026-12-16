@@ -33,7 +33,7 @@ the swisstopo WMS/WMTS services directly in the browser.
 | Product | Source | Used for |
 | --- | --- | --- |
 | [swissEO S2-SR v200](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-s2-sr) | COGs on `data.geo.admin.ch`, catalogue via the STAC API `data.geo.admin.ch/api/stac/v0.9` (collection `ch.swisstopo.swisseo_s2-sr_v200`) | Sentinel-2 L2A surface reflectance mosaics (B01–B12, B8A, AOT, SCL, cloud mask, terrain mask, true color image TCI), 10/20/60 m, LV95 |
-| [swissEO VHI v100](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi) | Own collection: `wms.geo.admin.ch` (`ch.swisstopo.swisseo_vhi_v100`, `…_vegetation`) for display; for AOI statistics and analytical downloads the `forest-10m` / `vegetation-10m` COGs (daily since April 2017; before that a monthly map with only `forest-30m` / `vegetation-30m`), addressed through the STAC items of `ch.swisstopo.swisseo_vhi_v100` | Vegetation Health Index for forest and all vegetation, relative to 1991–2020; the daily `forest-10m` COGs also feed the VHI season layers (cumulative deficit, days in extreme stress) |
+| [swissEO VHI v200](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-vhi) | Own collection: `wms.geo.admin.ch` (`ch.swisstopo.swisseo_vhi_v200`, `…_vegetation`) for display; for AOI statistics and analytical downloads the `forest-10m` / `vegetation-10m` COGs (daily since January 2016; before that a monthly map with only `forest-30m` / `vegetation-30m`), addressed through the STAC items of `ch.swisstopo.swisseo_vhi_v200` | Vegetation Health Index for forest and all vegetation, relative to 1991–2020; the daily `forest-10m` COGs also feed the VHI season layers (cumulative deficit, days in extreme stress) |
 | [swissEO NDVIdiff v100](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-ndvidiff) | `forest-10m` COGs of the STAC collection `ch.swisstopo.swisseo_ndvi_diff_v100` | NDVI change of the current year compared to the previous year, forest perimeter, 10 m; one product for the end of July, August and September each year (since 2018) |
 | [swissEO NDVIz v100](https://www.swisstopo.admin.ch/en/satelliteimage-swisseo-ndviz) | `forest-10m` COGs of the STAC collection `ch.swisstopo.swisseo_ndvi_z_v100` | NDVI anomaly as z-score, forest perimeter, 10 m; end of July, August and September (since 2017) |
 | swissEO NDVIdiff v200 **BETA** | 30 example COGs on `cms.geo.admin.ch/Topo/umweltbeobachtung/beispiele/NDVIDIFFV2/` (not in STAC; the item list is in the page) | Year-on-year NDVI change of two-month first-quartile cloud-free mosaics of S2-SR v200 (June/July, July/August, August/September, 2017–2026), forest, 10 m |
@@ -149,7 +149,7 @@ The mask options in the layer menu link to the sources of Forest Type NFI (DOI),
 Nutzungsflächen (geocat.ch).
 
 The two-date layers use the mask of the selected date on both dates, so a new mask version never shows up as a
-change. The VHI season sums keep the forest mask of swissEO VHI v100 itself (see below).
+change. The VHI season sums keep the forest mask of the swissEO VHI maps themselves (see below).
 
 ### Scaling and no-data
 
@@ -332,7 +332,7 @@ The swissEO Browser therefore always uses the physical reflectance.
   once from the coarsest B04 overview (≈ 640 m) and the calendar updates when the map moves.
   When a layer shows another day than the selected one (the nearest swissEO VHI day, the NDVIdiff / NDVIz product
   nearest to the date), the date is grey in the menu and in the date box at the top left of the map, and the box
-  names the day of the data below it (*swissEO VHI v100 11.11.2026*; issue #56). DiscoCH takes the nearest map of the same year.
+  names the day of the data below it (*swissEO VHI v200 11.11.2026*; issue #56). DiscoCH takes the nearest map of the same year.
   The calendar marks days with data, has month / year pull-downs and a maximum cloud-coverage slider
   (cloud cover of the whole mosaic, from its `metadata.json`, as the tile cloud cover in Copernicus). Several orbits acquired on the same day are mosaicked
   (most recent on top; a pixel that is masked or without data in one scene is taken from the next). The AOI statistics,
@@ -481,17 +481,15 @@ The swissEO Browser therefore always uses the physical reflectance.
     −1…1). The notebook compares May–July means of two years; here single dates are compared.
   - *VHI cumulative deficit* and *VHI days in extreme stress* (Forest): the
     two season indicators of the [Waldtrockenheit dashboard](https://waldtrockenheit-dashboard.vercel.app/vhi.html),
-    which shows them per warning region, computed here **per pixel** from the daily swissEO VHI v100 forest
-    COGs (10 m, daily since April 2017, so the seasons start in 2017; the monthly 30 m maps before are not
+    which shows them per warning region, computed here **per pixel** from the daily swissEO VHI v200 forest
+    COGs (10 m, daily since January 2016, so the seasons start in 2016; the monthly 30 m maps before are not
     counted). For every day from 1 April to the selected day (at most 31 October), a VHI below 40
     (*stressed*) adds 40 − VHI to the deficit, and a VHI below 10 (*extremely stressed*) counts as a day in
     extreme stress (in total, not consecutively). Only days with a VHI value count (110 and 255 are
     skipped): after long cloudy periods the VHI is missing once its 7-day window has passed, so the deficit
     can be underestimated; the pixel inspector and the statistics give the number of days with data. Only
-    pixels inside the forest mask of VHI v100 count (the mask of the most recent item; non-forest stays
-    transparent): the overviews of the daily forest COGs of 2026-04-26 to 2026-05-08
-    also hold values outside the forest (at 10 m their mask is the usual one), which would otherwise colour
-    meadows and fields when zoomed out. The
+    pixels inside the forest mask of swissEO VHI count: each daily map is 255 outside the habitat map of its date (v1-1
+    replaces v1-0 on 2024-07-12, so in the 2024 season a pixel that is forest in only one of them has fewer days). The
     dashboard rates each region against its 2018–2025 climatology; per pixel this would need eight seasons
     of daily maps, so the deficit uses a fixed colour scale (0 to 2500, adjustable) and the extreme days the
     dashboard classes (0, 1–5, 6–15, 16–30, more than 30 days). The browser reads one COG per day: a
@@ -500,9 +498,8 @@ The swissEO Browser therefore always uses the physical reflectance.
     one, so stepping forward through the dates or a timelapse only reads the days in between (31 August
     after 31 July: 4 s instead of 15 s; 27 weekly frames of a season at 480 px in 24 s). The AOI statistics
     show the histogram and the season curve (mean cumulative value over the area per day) instead of a
-    time series. Checked against an independent rasterio read of the same 141 COGs (2 × 2 km near Aarau,
-    1 April to 31 August 2026): the same sums of deficit, extreme days and days with data over all 40,000
-    pixels, and the same values at the centre pixel (1509, 24 and 115).
+    time series. Checked against an independent rasterio read of the same 153 COGs (2 × 2 km near Aarau,
+    1 April to 31 August 2026): the same deficit and the same extreme days in all 6,873 forest pixels (mean 1181 and 18.2).
   - *Forest Disturbance Classification*: the [Sentinel Hub custom script](https://custom-scripts.sentinel-hub.com/sentinel-2/forest_disturbance_classification/)
     by Jonas Viehweger and Martin Puhm (Joanneum Research, EvoLand project), run in the browser. A LightGBM
     model of 150 gradient-boosted trees classifies every pixel of a single date from B02, B05, B06, B8A, B11
