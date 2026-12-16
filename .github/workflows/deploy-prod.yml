@@ -123,6 +123,14 @@ jobs:
             { echo "::error::APP_VERSION was not written in $f"; exit 1; }
           echo "this deploy shows version $ver"
 
+      # Search engines (README, Search engines): the canonical address of the page and the help page, the
+      # addresses in the structured data, robots.txt and sitemap.xml. The official address is fixed here and is
+      # not PROD_URL, which can still be the CloudFront domain: a canonical address on a second host would
+      # split the ranking. It runs before the link preview step, which then finds no integration address left
+      # in the canonical link or the structured data.
+      - name: Search engine files and canonical address
+        run: python3 tools/seo.py _site https://swisseobrowser.swisstopo.admin.ch
+
       # The link preview (Open Graph) needs absolute addresses. They are committed with the integration
       # address, so a local copy and the integration site preview correctly; here they become this site's
       # own address. Without PROD_URL the committed addresses stay: the preview then shows the
@@ -239,6 +247,11 @@ jobs:
           # the help page is reached as docs/index.html, and only that name is uploaded
           curl -fsS -o /dev/null "$PROD_URL/docs/index.html" ||
             { echo "::error::the help page is missing from the deployed site"; exit 1; }
+          # the search engine files (tools/seo.py): robots.txt names the sitemap, the sitemap lists the page
+          curl -fsS "$PROD_URL/robots.txt" | grep -q '^Sitemap: ' ||
+            { echo "::error::robots.txt is missing from the deployed site"; exit 1; }
+          curl -fsS "$PROD_URL/sitemap.xml" | grep -q '<loc>' ||
+            { echo "::error::sitemap.xml is missing from the deployed site"; exit 1; }
           # a translation file: present, served as JSON, and valid
           curl -fsS "$PROD_URL/locales/de/app.json" -o de.json -D jheaders.txt ||
             { echo "::error::locales/de/app.json is missing from the deployed site"; exit 1; }
