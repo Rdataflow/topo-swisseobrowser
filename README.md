@@ -349,7 +349,7 @@ The swissEO Browser therefore always uses the physical reflectance.
     B08), then Barren Soil, agriculture and Moisture Stress (BETA), masked by default to the farmland of the BLW
     Nutzungsflächen (every category but forest, `lnf:a.dw.dp.r.o.dk.g.s.h.u.so.v`);
   - *Forest*: true color (TCI), swissEO VHI forest, swissEO NDVIdiff, swissEO NDVIz, NDVI, EVI, moisture index,
-    Normalized Burn Ratio, then, as BETA, the NDVI difference to a reference date, **DiscoCH probability of leaf
+    Normalized Burn Ratio, the NDVI difference to reference date, then, as BETA, **DiscoCH probability of leaf
     discoloration**, **VHI cumulative deficit**, **VHI days in extreme stress**, **swissEO NDVIdiff v200 BETA**,
     v200_MVC BETA and v200_Median BETA and the **Forest Disturbance Classification**;
   - *Drought 2026*: only the **highlights** (no layer list); each story opens the true color of its two dates. Such
@@ -412,7 +412,7 @@ The swissEO Browser therefore always uses the physical reflectance.
 
   Drawn from the colour legend (artificial rasters, each with its own pattern, as real data made them look alike):
   swissEO NDVIdiff (stable forest with spots of loss), v200 (a regional gradient of loss) and v200_Median (bands) on the
-  NDVIdiff colour range; Aerosol optical thickness (a haze plume over 0…0.6); NDVI difference to a reference date as
+  NDVIdiff colour range; Aerosol optical thickness (a haze plume over 0…0.6); NDVI difference to reference date as
   *Detected change* (forest grey, change red).
 - **Drought and forest layers**
   - *swissEO NDVIdiff* and *swissEO NDVIz* are read from their COGs with the colour ranges of the content
@@ -516,10 +516,11 @@ The swissEO Browser therefore always uses the physical reflectance.
     baseline 04.00, e.g. the script's 2019 example), so the browser passes `max(0, DN − 1000)` of the swissEO
     bands, which equals 10000 × ρ. The port was checked against the original script (run in QuickJS): the same
     class for all 3000 test vectors. A 256 px tile takes about 0.2 s with the forest mask.
-  - *NDVI difference to a reference date* (formerly *NDVI Analyst*): port of [RaffiBienz/ndvi_analyst](https://github.com/RaffiBienz/ndvi_analyst) (Canton of Aargau):
+  - *NDVI difference to reference date* (formerly *NDVI Analyst*): port of [RaffiBienz/ndvi_analyst](https://github.com/RaffiBienz/ndvi_analyst) (Canton of Aargau):
     ΔNDVI = NDVI(date) − NDVI(reference) (negative reflectance set to 0), forest mask by default, change =
     ΔNDVI below a threshold (default −0.08) followed by a 3 × 3 majority filter against edge effects.
-    *Display*: the difference, or the detected change. The AOI statistics add the report of the original
+    *Display*: the difference, or the detected change (the *Threshold* slider is shown only with the detected
+    change, the only display it acts on). The AOI statistics add the report of the original
     script: forest area, compared area and affected area in ha and %, with and without edge-effect removal.
     Both dates take, per pixel, the first clear scene (as the map and the 32-bit export). For a large AOI the report first uses a coarser
     grid (up to 320 cells across, read from the COG overviews) and warns that its shares can differ strongly from a
@@ -533,13 +534,14 @@ The swissEO Browser therefore always uses the physical reflectance.
     acquisitions reaches the area, the nearest day with one that does), otherwise the nearest day within ±10 days of the same day one year earlier on
     which at most 5 % of the area of interest (without one, the map view) is cloudy, thin cloud or cloud shadow
     (`cloudmask_10m` 1–3) or without data, counted on a 64-cell grid over the cells any candidate day covers;
-    without such a day, the day within ±20 days with the largest clear share. It is looked up again when the view
+    without such a day, the single day within ±20 days with the largest clear share (still one day, not a
+    composite: only the switch below makes one). It is looked up again when the view
     or the area changes, and the layer is redrawn only when another day comes out; cloudy reference pixels stay
     empty. The *Reference date* field shows the day in use (in grey when it was chosen automatically; *Automatic*
     goes back to that after a date of your own). With *Fill gaps from nearby dates (±20 days)* on (link `fillGaps=true`; the default of *NDDI change*)
-    up to six days within ±20 days, clearest first by the scene cloud cover (a chosen reference date first), form
-    a per-pixel composite, each pixel taking the first acquisition that covers it without clouds, so orbit gaps
-    and clouds are filled. Clouds, cloud shadows and terrain shadows are masked on both sides by default.
+    up to six days within ±20 days form a composite. The scenes are ordered by their scene cloud cover, clearest
+    first (a chosen reference date first), and each pixel comes from the first scene that covers it without
+    clouds, so orbit gaps and clouds are filled. Clouds, cloud shadows and terrain shadows are masked on both sides by default.
 - **Layer list**: clicking a layer shows it (check mark). Clicking the active layer again hides it, so
   only the background map is shown (no check mark, a hint above the list); one more click shows it again.
   The layer menu (legend, masks, effects) opens and closes with the chevron; on start it is closed unless
@@ -828,7 +830,7 @@ layer menu, and a link carries only what differs from these defaults:
   `vegetationMask` URL parameter, e.g. `tlm` or `lfi-broad:30.85`.
 - A layer without `masks` starts without any.
 - A configuration can set its own vegetation mask, `masks: { vegetation: "forest" }` in
-  `catalog/configurations.yaml` (Forest; Agriculture has the Nutzungsflächen without forest): it replaces the layer's vegetation mask wherever that is the habitat map (`forest` or `vegetation`); a layer that starts with `off` or a specific mask, such as `tlm` for *NDVI difference to a reference date*, keeps it in every configuration. Switching
+  `catalog/configurations.yaml` (Forest; Agriculture has the Nutzungsflächen without forest): it replaces the layer's vegetation mask wherever that is the habitat map (`forest` or `vegetation`); a layer that starts with `off` or a specific mask, such as `tlm` for *NDVI difference to reference date*, keeps it in every configuration. Switching
   the configuration changes a vegetation mask the user has not touched and keeps one they chose.
 
 Today:
@@ -839,7 +841,7 @@ Today:
 | Agriculture, Geology 12, 8, 2, Barren Soil, NDWI, NDSI | on | off |
 | NDVI, Moisture index, EVI, SAVI, NDRE, MTVI2, Moisture Stress, NDDI, NDDI change, NBR | on | *All vegetation* (*Forest* in the Forest configuration, the Nutzungsflächen without forest in Agriculture) |
 | Forest Disturbance Classification | on | *Forest* |
-| NDVI difference to a reference date | on | *Forest, swissTLM3D* (in every configuration) |
+| NDVI difference to reference date | on | *Forest, swissTLM3D* (in every configuration) |
 | Terrain / solar incidence | clouds and cloud shadows (not the terrain mask, which it shows) | off |
 
 Links made before these defaults (November 2026) that carry no mask parameters open with the masks on.
@@ -924,7 +926,7 @@ the README of `main` on GitHub.
 - [ ] `fdc`: Forest Disturbance Classification *(Forest)*
 - [ ] `nddi`: NDDI *(Default)*
 - [ ] `nddichg`: NDDI change vs. previous year *(Default)*
-- [ ] `analyst`: NDVI difference to a reference date *(Forest)*
+- [x] `analyst`: NDVI difference to reference date *(Forest)*
 - [ ] `ndvidiff22`: swissEO NDVIdiff v200_MVC BETA *(Forest)*
 - [ ] `ndvidiff23`: swissEO NDVIdiff v200_Median BETA *(Forest)*
 <!-- verification:end -->
@@ -1282,10 +1284,10 @@ Parameter names follow the Copernicus Browser where an equivalent exists.
 | `themeId` | `FOREST` | Configuration: `DEFAULT`, `AGRICULTURE`, `FOREST`, `DROUGHT2026` (when missing or not containing the layer, the first configuration with the layer is used; the former `DROUGHT` does so without a warning) |
 | `layerId` | `ndvi` | `true`, `nir`, `urban`, `swir`, `agri`, `geo`, `barren`, `hon`, `ndvi`, `ndwi`, `ndmi`, `ndsi`, `nbr`, `aot`, `evi`, `savi`, `ndre`, `mtvi2`, `mstress`, `nddi`, `nddichg`, `analyst`, `fdc`, `scl`, `cloud`, `terrain` (S2-SR); `vhi`, `vhiveg` (VHI); `vhidef`, `vhiext` (VHI season sums); `ndvidiff`, `ndvidiff2` (v200 BETA), `ndvidiff22`, `ndvidiff23` (v200_MVC / _Median BETA, computed in the page), `ndviz`; `discoch` (WSL, BETA) |
 | `valueRange` | `[0,0.9]` | Colour-scale min/max of index and continuous layers |
-| `threshold` | `0.5` | NDSI snow threshold (default 0.42; above it snow is shown in blue, otherwise true colour, as in the Copernicus Browser); NDVI difference to a reference date change threshold (default −0.08) |
+| `threshold` | `0.5` | NDSI snow threshold (default 0.42; above it snow is shown in blue, otherwise true colour, as in the Copernicus Browser); NDVI difference to reference date change threshold (default −0.08) |
 | `refDate` | `2025-07-01` | Reference date of the two-date layers (default: the same day one year earlier) |
 | `fillGaps` | `true` | Two-date layers: fill the reference from up to six days within ±20 days instead of one reference day (default `false` for the NDVI difference, `true` for the NDDI change) |
-| `displayMode` | `change` | NDVI difference to a reference date display: `diff` (default) or `change` |
+| `displayMode` | `change` | NDVI difference to reference date display: `diff` (default) or `change` |
 | `ndwi` | `green` | NDWI of the NDDI layers: `swir` (default, Gu et al. 2007) or `green` (openEO notebook) |
 | `days` | `60` | Window of the NDVIdiff v200_MVC / _Median BETA layers (`ndvidiff22`, `ndvidiff23`) in days up to the date: `7`, `16`, `30` (default, not written) or `60` |
 | `gain`, `gamma` | `1.2` | Effects for the composites (1 = default) |
@@ -1327,7 +1329,7 @@ Example:
   notebook's green NDWI the NDDI saturates (see above); the default SWIR NDWI does not.
 - The Forest Disturbance Classification is a single-date model trained outside Switzerland; expect
   misclassifications, use it on forest only and validate the results.
-- The NDVI difference to a reference date layer (NDVI Analyst method) works on the swissEO S2-SR mosaics instead of the original script's own Sentinel-2
+- The NDVI difference to reference date layer (NDVI Analyst method) works on the swissEO S2-SR mosaics instead of the original script's own Sentinel-2
   processing.
 - AOI statistics use a grid of at least 10 m (coarser for large areas, which the dialog states); the statistics of
   the selected date and the time series can be computed at 10 m for any layer and AOI size (*Full resolution (10 m)*),
