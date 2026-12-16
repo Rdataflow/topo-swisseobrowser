@@ -89,5 +89,33 @@ if [ -n "$env" ]; then
         sed -E 's#^https?://[^/]+/##; s#^topo-swisseobrowser/##')
   [ -f "$site/$img" ] ||
     { echo "::error::the link preview image $img is referenced but missing from the site"; exit 1; }
+  # search engines (README, Search engines): the page and the help page name their canonical address, the page
+  # carries structured data; production serves robots.txt and sitemap.xml and names its own host in all of them
+  # (tools/seo.py), integration has none of the two files (it is not at a root crawlers read)
+  for f in "$page" "$site/docs/index.html"; do
+    [ -f "$f" ] || continue
+    grep -q '<link rel="canonical" href="https://[^"]*"' "$f" ||
+      { echo "::error::$f has no canonical link"; exit 1; }
+  done
+  grep -q '<script type="application/ld+json">' "$page" ||
+    { echo "::error::the page has no structured data (JSON-LD)"; exit 1; }
+  if [ "$env" = prod ]; then
+    host=https://swisseobrowser.swisstopo.admin.ch
+    grep -q "<link rel=\"canonical\" href=\"$host/\"" "$page" ||
+      { echo "::error::the canonical link of the page is not $host/"; exit 1; }
+    grep -q "<link rel=\"canonical\" href=\"$host/docs/index.html\"" "$site/docs/index.html" ||
+      { echo "::error::the canonical link of the help page is not $host/docs/index.html"; exit 1; }
+    ! grep -q 'swisstopo.github.io' <(sed -n '/<script type="application\/ld+json">/,/<\/script>/p' "$page") ||
+      { echo "::error::the structured data still names the integration address"; exit 1; }
+    grep -qx "Sitemap: $host/sitemap.xml" "$site/robots.txt" ||
+      { echo "::error::robots.txt is missing or does not name the sitemap"; exit 1; }
+    ! grep -qiE '^disallow: */ *$' "$site/robots.txt" ||
+      { echo "::error::robots.txt blocks the whole site"; exit 1; }
+    grep -q "<loc>$host/</loc>" "$site/sitemap.xml" ||
+      { echo "::error::sitemap.xml is missing or does not list the page"; exit 1; }
+  else
+    [ ! -e "$site/robots.txt" ] ||
+      { echo "::error::the integration site must not carry a robots.txt"; exit 1; }
+  fi
   echo "environment check OK ($env)"
 fi
