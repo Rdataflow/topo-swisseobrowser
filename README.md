@@ -1376,6 +1376,24 @@ reduces every address and referrer to its path; only the campaign parameters `re
 To leave your own visits out, run `localStorage.plausible_ignore = "true"` in the console of the production site, once per
 browser.
 
+## Search engines
+
+Production is open to search engines; the integration site carries a `noindex` tag ([`pages.yml`](.github/workflows/pages.yml)).
+What the page does so that it is found:
+
+- **In the page**: a descriptive `<title>` and `description`, a `canonical` link, Open Graph tags, structured data
+  ([schema.org](https://schema.org/WebApplication) `WebApplication` as JSON-LD, with the publisher, the free use, the languages
+  and the open data set it builds on) and a `<noscript>` text with links to the help and the documentation. The help page has its own `canonical` link.
+- **In the production deploy** ([`tools/seo.py`](tools/seo.py)): the canonical links and the addresses of the structured data are
+  pointed at the official address `https://swisseobrowser.swisstopo.admin.ch` (fixed in the workflow, not `PROD_URL`, which can still be the
+  CloudFront domain), and `robots.txt` and `sitemap.xml` are written at the root of the site. [`tools/check-dist.sh`](tools/check-dist.sh) fails the deploy
+  when one of them is missing; the integration site must not carry a `robots.txt`.
+- **Outside the repository** (not part of the deploy): register the site in the Google Search Console and the Bing Webmaster Tools
+  (URL-prefix property, sitemap `https://swisseobrowser.swisstopo.admin.ch/sitemap.xml`), and have the product pages of swisstopo, the
+  data sets on opendata.swiss and geocat.ch and the STAC collection link to the browser: links from these sites help most.
+- The page translates itself in the browser, so a crawler reads the English text; static pages per language with `hreflang` are not
+  done yet.
+
 ## Credits and terms
 
 - Data © [swisstopo](https://www.swisstopo.admin.ch),
