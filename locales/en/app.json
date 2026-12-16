@@ -681,7 +681,7 @@
     "analyst": {
       "description": "# NDVI difference to reference date\n\nMethod of the NDVI Analyst by Raffael Bienz (Canton of Aargau): the NDVI difference between two dates (later minus earlier), using swissEO S2-SR reflectance with negative values set to 0.\n\nTwo single days are compared: the selected date and a reference day. By default this is the day nearest to the same day one year earlier, within ±10 days, on which at most 5 % of the view (or of the area of interest) is cloudy or without data. Without such a day, the clearest single day within ±20 days is used. A reference date of your own can be chosen in the *Reference date* field. Cloudy pixels of the reference stay empty.\n\nWhen few acquisitions are usable, switch on *Fill gaps from nearby dates*: instead of one day, a composite of up to six acquisitions within ±20 days is made. The scenes are ordered by their cloud cover (clearest first), and each pixel comes from the first scene in which it is cloud-free.\n\nChanges are pixels with an NDVI drop below the threshold (default −0.08). A 3 × 3 majority filter removes edge effects. *Detected change* shows the binary result. The statistics of an area of interest report the forest area and the affected area in ha and %, with and without edge-effect removal, like the original script.\n\nMore info [here](https://github.com/RaffiBienz/ndvi_analyst).",
       "name": "NDVI difference to reference date",
-      "subtitle": "NDVI change between two dates in forest, with change detection"
+      "subtitle": "NDVI change between two dates in forest, with threshold-based change detection"
     },
     "aot": {
       "description": "Aerosol optical thickness at 550 nm (unitless) delivered with the mosaic, 60 m.",
